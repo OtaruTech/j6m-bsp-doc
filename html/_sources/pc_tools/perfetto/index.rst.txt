@@ -1,0 +1,9 @@
+.. generated toc file
+
+J6X hbperfetto工具使用指南
+===========================
+
+.. toctree::
+   :caption: Contents:
+
+   ./pc_tools_perfetto.rst

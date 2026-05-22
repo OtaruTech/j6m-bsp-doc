@@ -1,0 +1,89 @@
+开发环境准备
+===============
+
+PlatformSDK源码仅支持使用docker容器进行编译和打包，工具链在docker镜像中集成，需准备运行docker容器的宿主机以及docker镜像。
+
+客户源码使用AppSDK编译应用程序时，可以使用AppSDK里面带的工具链
+
+开发环境版本推荐：
+
+- 宿主机版本：>= ubuntu22.04
+
+- docker版本：>= 24.0.0
+
+Docker 宿主机环境准备
+---------------------
+
+以ubuntu22.04操作系统的宿主机为例，需更新apt源并安装相关工具：
+
+.. code:: bash
+
+    apt update
+    apt install -y repo make gcc docker.io qemu-user-static
+
+将用户加入docker组:
+
+.. code:: bash
+
+    sudo usermod -aG docker xxxx
+ 
+
+Docker 镜像准备
+---------------
+
+外部客户需根据Dockerfile构建docker镜像，SDK中提供的Dockerfile位于device/common/dockerfiles/Dockerfile。
+
+Docker 镜像构建方法为：
+
+.. code:: bash
+
+    cp ./device/common/dockerfiles/Dockerfile ./
+    docker build -f Dockerfile -t <docker_img>:<tag> .
+
+如果组织内有docker镜像源可以管理docker镜像，建议将编译好的docker镜像上传到镜像源，然后修改配置文件更换镜像源。
+
+以j6e_release_defconfig为例，配置文件路径位于SDK的device/horizon/j6/defconfig/j6e_release_defconfig，需修改DOCKER_IMG的值以指向正确的docker路径：
+
+.. code:: bash
+
+    # j6e_release_defconfig
+
+    #
+    # Docker configurations
+    #
+    export DOCKER_IMG="docker.hobot.cc/systemsoft/devenv/ubuntu22.04:latest"
+
+如果不想修改配置文件，可以构建同名docker镜像：
+
+.. code:: bash
+
+    docker build -f Dockerfile -t docker.hobot.cc/systemsoft/devenv/ubuntu22.04:latest .
+
+AppSDK编译应用程序
+---------------------
+
+以下是以ubuntu 22.04环境gcc-aarch64-linux-gnu 11.4交叉编译工具链编译出来的AppSDK目录结构：
+
+..
+
+    ├── appuser
+
+    │   ├── hbrootfs-sdk_0.0.1.20240603_all.deb
+
+    │   └── rootfs-sdk-focal_0.0.1.20240603_all.deb
+
+    ├── README.md
+
+    └── toolchain
+
+        └── aarch64-linux-hb-gcc_11.4.0_amd64.deb
+
+其中hbrootfs-sdk_0.0.1.20240603_all.deb是地平线自己的库和头文件，rootfs-sdk-focal_0.0.1.20240603_all.deb是系统库，aarch64-linux-hb-gcc_11.4.0_amd64.deb是gcc 11.4.0工具链，目前在ubuntu22.04环境下运行正常。其它环境不能保证。
+
+工具链和库都可以通过dpkg-deb -x命令进行解压，以下是工具链的解压和环境变量的设置
+
+.. code:: bash
+
+    dpkg-deb -x aarch64-linux-hb-gcc_11.4.0_amd64.deb ./
+    export CROSS_COMPILE=${PWD}/usr/hobot/bin/aarch64-linux-gnu-
+

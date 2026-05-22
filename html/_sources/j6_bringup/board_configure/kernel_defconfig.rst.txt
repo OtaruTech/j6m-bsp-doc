@@ -1,0 +1,13 @@
+Kernel config定义
+********************
+
+kernel编译使用defconfig选择由hobot_${HR_TARGET_PROJECT}_${HR_BASE_BOARD_TYPE}_defconfig决定，可以查看lunch编译选项对应的defconfig，如$TOPDIR/device/horizon/j6/defconfig/j6e_debug_defconfig中下所示：
+
+.. code:: bash
+
+	# kernel
+	export HR_TARGET_PROJECT="j6e"
+	export HR_BASE_BOARD_TYPE="evm"
+
+那么kernel的defconfig将是hobot_j6e_evm_defconfig，该文件在$TOPDIR/hobot-drivers/configs/
+

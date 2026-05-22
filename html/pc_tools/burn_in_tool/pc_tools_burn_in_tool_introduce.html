@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>6.1. 老化测试工具介绍</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="7. J6X HSM烧录工具使用指南" href="../hsm_burning/index.html" />
+    <link rel="prev" title="6. J6X老化工具使用指南" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#pc_tools/burn_in_tool/pc_tools_burn_in_tool_introduce" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 6.1. 老化测试工具介绍 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X平台PC工具使用手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">6. </span>J6X老化工具使用指南</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_mcalcdd/index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../download_tool/index.html" class="md-nav__link">1. J6X升级工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../monitor_tool/index.html" class="md-nav__link">2. J6X 监控工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log_tool/index.html" class="md-nav__link">3. J6X log抓取工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../perfetto/index.html" class="md-nav__link">4. J6X hbperfetto工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../factory_tool/index.html" class="md-nav__link">5. J6X产测工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">6. J6X老化工具使用指南</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 6.1. 老化测试工具介绍 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">6.1. 老化测试工具介绍</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pc-tools-burn-in-tool-pc-tools-burn-in-tool-introduce--page-root" class="md-nav__link">6.1. 老化测试工具介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">6.1.1. 工具包获取</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">6.1.2. 工具使用</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">6.1.3. 脚本调用关系</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#execute" class="md-nav__link">6.1.3.1. execute脚本执行</a>
+        </li>
+        <li class="md-nav__item"><a href="#getdata" class="md-nav__link">6.1.3.2. getdata脚本执行</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">6.1.4. 定制化测试项添加</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">6.1.5. 标准测试脚本使用说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#cpu" class="md-nav__link">6.1.5.1. CPU 压力测试</a>
+        </li>
+        <li class="md-nav__item"><a href="#bpu" class="md-nav__link">6.1.5.2. BPU 压力测试</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">6.1.5.3. 温度监测</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">6.1.1. 工具包获取</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">6.1.2. 工具使用</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">6.1.3. 脚本调用关系</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">6.1.4. 定制化测试项添加</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id6" class="md-nav__link">6.1.5. 标准测试脚本使用说明</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_burning/index.html" class="md-nav__link">7. J6X HSM烧录工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../tuning_tool/index.html" class="md-nav__link">8. 摄像头调优工具</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc_convert_tool/index.html" class="md-nav__link">9. ConvertTool工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc_gui_tool/index.html" class="md-nav__link">10. GDC GUI工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../camera_tool/index.html" class="md-nav__link">11. J6X Camera接入评估工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hobotplayer/index.html" class="md-nav__link">12. hbplayer使用介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vdsp_cadence_tool/index.html" class="md-nav__link">13. VDSP Cadence 工具</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pc-tools-burn-in-tool-pc-tools-burn-in-tool-introduce--page-root" class="md-nav__link">6.1. 老化测试工具介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">6.1.1. 工具包获取</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">6.1.2. 工具使用</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">6.1.3. 脚本调用关系</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#execute" class="md-nav__link">6.1.3.1. execute脚本执行</a>
+        </li>
+        <li class="md-nav__item"><a href="#getdata" class="md-nav__link">6.1.3.2. getdata脚本执行</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">6.1.4. 定制化测试项添加</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">6.1.5. 标准测试脚本使用说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#cpu" class="md-nav__link">6.1.5.1. CPU 压力测试</a>
+        </li>
+        <li class="md-nav__item"><a href="#bpu" class="md-nav__link">6.1.5.2. BPU 压力测试</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">6.1.5.3. 温度监测</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="pc-tools-burn-in-tool-pc-tools-burn-in-tool-introduce--page-root"><span class="section-number">6.1. </span>老化测试工具介绍<a class="headerlink" href="#pc-tools-burn-in-tool-pc-tools-burn-in-tool-introduce--page-root" title="此标题的永久链接">¶</a></h1>
+<section id="id2">
+<h2 id="id2"><span class="section-number">6.1.1. </span>工具包获取<a class="headerlink" href="#id2" title="此标题的永久链接">¶</a></h2>
+<p>请联系地平线销服人员获取工具包。老化工具在windows_cmd目录下。</p>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">6.1.2. </span>工具使用<a class="headerlink" href="#id3" title="此标题的永久链接">¶</a></h2>
+<p>使用前请配置板子IP为192.168.1.10</p>
+<ol class="arabic simple">
+<li><p>开始测试</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>start.exe<span class="w"> </span>start<span class="w"> </span><span class="nv">$time</span>
+</pre></div>
+</div>
+<p>time为时间（min）。程序结束自动获取日志到result目录下。</p>
+<ol class="arabic simple" start="2">
+<li><p>也可提前结束手动获取日志</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>start.exe<span class="w"> </span>getdata<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+<p>板端测试使用方法</p>
+</section>
+<hr class="docutils"/>
+<section id="id4">
+<h2 id="id4"><span class="section-number">6.1.3. </span>脚本调用关系<a class="headerlink" href="#id4" title="此标题的永久链接">¶</a></h2>
+<p>app.tar.gz在板端的/userdata/路径下解压。</p>
+<section id="execute">
+<h3 id="execute"><span class="section-number">6.1.3.1. </span>execute脚本执行<a class="headerlink" href="#execute" title="此标题的永久链接">¶</a></h3>
+<p>在J6芯片侧，pc执行execute的入口脚本是j6_stress.sh，之后会调用如下的测试脚本</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>j6_stress.sh
+<span class="w"> </span><span class="p">|</span>--j6-stress-test.sh
+<span class="w">     </span><span class="p">|</span>--j6-stress-time.sh
+<span class="w">         </span><span class="p">|</span>--j6-stress.sh
+<span class="w">         </span><span class="p">|</span><span class="w">   </span><span class="p">|</span>--stressapptest
+<span class="w">         </span><span class="p">|</span><span class="w">   </span><span class="p">|</span>--run-portion.sh
+<span class="w">         </span><span class="p">|</span>--j6-temperature.sh
+</pre></div>
+</div>
+<p>其中j6-stress-time.sh是后台执行的。</p>
+</section>
+<section id="getdata">
+<h3 id="getdata"><span class="section-number">6.1.3.2. </span>getdata脚本执行<a class="headerlink" href="#getdata" title="此标题的永久链接">¶</a></h3>
+<p>在J6芯片侧，pc执行getdata的入口脚本是j6_get_clean.sh，主要的结果分析工作在j6_analysis.sh中</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>j6_get_clean.sh
+<span class="w"> </span><span class="p">|</span>--j6_analysis.sh
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">6.1.4. </span>定制化测试项添加<a class="headerlink" href="#id5" title="此标题的永久链接">¶</a></h2>
+<p>客户可以在j6-stress-time.sh中增加自己的测试case，输出自己的log。</p>
+<p>同时要在j6_analysis.sh中增加log分析，并将结果输出到/userdata/burn_in.txt中。</p>
+</section>
+<section id="id6">
+<h2 id="id6"><span class="section-number">6.1.5. </span>标准测试脚本使用说明<a class="headerlink" href="#id6" title="此标题的永久链接">¶</a></h2>
+<section id="cpu">
+<h3 id="cpu"><span class="section-number">6.1.5.1. </span>CPU 压力测试<a class="headerlink" href="#cpu" title="此标题的永久链接">¶</a></h3>
+<p><strong>使用说明</strong></p>
+<p>执行的命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>nohup<span class="w"> </span>/userdata/app/bin/stressapptest<span class="w"> </span>-s<span class="w"> </span><span class="m">172800</span><span class="w"> </span>-M<span class="w"> </span><span class="m">100</span><span class="w"> </span>-f<span class="w"> </span>/tmp/sat.io1<span class="w"> </span>-f<span class="w"> </span>/tmp/sat.io2<span class="w"> </span>-i<span class="w"> </span><span class="m">4</span><span class="w"> </span>-m<span class="w"> </span><span class="m">8</span><span class="w"> </span>-C<span class="w"> </span><span class="m">2</span><span class="w"> </span>-W<span class="w"> </span>&gt;/userdata/cpu-stress.log<span class="w"> </span><span class="p">&amp;</span>
+</pre></div>
+</div>
+<p>可使用stressapptest –help查看参数说明
+参数说明：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>-f:<span class="w"> </span>add<span class="w"> </span>a<span class="w"> </span>disk<span class="w"> </span>thread<span class="w"> </span>with<span class="w"> </span>tempfile<span class="w"> </span>‘filename’<span class="w"> </span>利用临时文件做测试
+-s:<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>second<span class="w"> </span>to<span class="w"> </span>run<span class="w"> </span>the<span class="w"> </span>application<span class="w"> </span>测试时间
+-m:<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>memory<span class="w"> </span>copy<span class="w"> </span>threads<span class="w"> </span>to<span class="w"> </span>run<span class="w"> </span>复制线程数<span class="w"> </span><span class="o">(</span>Memory<span class="w"> </span>Copy<span class="o">)</span>
+-i:<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>memory<span class="w"> </span>invert<span class="w"> </span>threads<span class="w"> </span>to<span class="w"> </span>run<span class="w"> </span>反转线程数<span class="w"> </span><span class="o">(</span>Invert<span class="w"> </span>Copy<span class="o">)</span>
+-c:<span class="w"> </span>CRC<span class="w"> </span>check<span class="w"> </span>CRC校验<span class="w"> </span><span class="o">(</span>Data<span class="w"> </span>Check<span class="o">)</span>
+-C:<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>memory<span class="w"> </span>CPU<span class="w"> </span>stress<span class="w"> </span>threads<span class="w"> </span>to<span class="w"> </span>run<span class="w"> </span>CPU压力线程数
+-M:<span class="w"> </span>Megabytes<span class="w"> </span>of<span class="w"> </span>ram<span class="w"> </span>to<span class="w"> </span>run
+尽可能测试最大的可用存储空间，（设置超过了memfree，就会被kill）
+</pre></div>
+</div>
+<p><strong>log分析</strong></p>
+<blockquote>
+<div><p>cpu通过老化测试cpu-stress.log格式如下:</p>
+</div></blockquote>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>......
+<span class="m">1970</span>/01/01-08:01:41<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span>Commandline<span class="w"> </span>-<span class="w"> </span>/app/bin/stressapptest<span class="w"> </span>-s<span class="w"> </span><span class="m">172800</span><span class="w"> </span>-M<span class="w"> </span><span class="m">100</span><span class="w"> </span>-f<span class="w"> </span>/tmp/sat.io1<span class="w"> </span>-f<span class="w"> </span>/tmp/sat.io2<span class="w"> </span>-i<span class="w"> </span><span class="m">4</span><span class="w"> </span>-m<span class="w"> </span><span class="m">8</span><span class="w"> </span>-C<span class="w"> </span><span class="m">2</span><span class="w"> </span>-W
+<span class="m">1970</span>/01/01-08:01:41<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Stats:<span class="w"> </span>SAT<span class="w"> </span>revision<span class="w"> </span><span class="m">1</span>.0.9_autoconf,<span class="w"> </span><span class="m">64</span><span class="w"> </span>bit<span class="w"> </span>binary
+<span class="m">1970</span>/01/01-08:01:41<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span>xxxxxxxxxx<span class="w"> </span>@<span class="w"> </span>sysgbj2<span class="w"> </span>on<span class="w"> </span>Fri<span class="w"> </span>Apr<span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="m">03</span>:40:44<span class="w"> </span>EDT<span class="w"> </span><span class="m">2019</span><span class="w"> </span>from<span class="w"> </span>open<span class="w"> </span><span class="nb">source</span><span class="w"> </span>release
+<span class="m">1970</span>/01/01-08:01:41<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span><span class="m">1</span><span class="w"> </span>nodes,<span class="w"> </span><span class="m">4</span><span class="w"> </span>cpus.
+<span class="m">1970</span>/01/01-08:01:41<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span>Prefer<span class="w"> </span>plain<span class="w"> </span>malloc<span class="w"> </span>memory<span class="w"> </span>allocation.
+<span class="m">1970</span>/01/01-08:01:41<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span>Using<span class="w"> </span>mmap<span class="o">()</span><span class="w"> </span>allocation<span class="w"> </span>at<span class="w"> </span>0x7f81c00000.
+<span class="m">1970</span>/01/01-08:01:41<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Stats:<span class="w"> </span>Starting<span class="w"> </span>SAT,<span class="w"> </span>100M,<span class="w"> </span><span class="m">172800</span><span class="w"> </span>seconds
+<span class="m">1970</span>/01/01-08:01:41<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span>region<span class="w"> </span>number<span class="w"> </span><span class="m">11</span><span class="w"> </span>exceeds<span class="w"> </span>region<span class="w"> </span>count<span class="w"> </span><span class="m">1</span>
+<span class="m">1970</span>/01/01-08:01:41<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span>Region<span class="w"> </span>mask:<span class="w"> </span>0x1
+<span class="m">1970</span>/01/01-08:01:51<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span>Seconds<span class="w"> </span>remaining:<span class="w"> </span><span class="m">172790</span>
+<span class="m">1970</span>/01/01-08:02:01<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span>Seconds<span class="w"> </span>remaining:<span class="w"> </span><span class="m">172780</span>
+<span class="m">1970</span>/01/01-08:02:11<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span>Seconds<span class="w"> </span>remaining:<span class="w"> </span><span class="m">172770</span>
+<span class="m">1970</span>/01/01-08:02:21<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span>Seconds<span class="w"> </span>remaining:<span class="w"> </span><span class="m">172760</span>
+<span class="m">1970</span>/01/01-08:02:31<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span>Seconds<span class="w"> </span>remaining:<span class="w"> </span><span class="m">172750</span>
+<span class="m">1970</span>/01/01-08:02:41<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Log:<span class="w"> </span>Seconds<span class="w"> </span>remaining:<span class="w"> </span><span class="m">172740</span>
+......
+cpu不通过老化测试，cpu-stress.log格式如下：
+......
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Report<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>:<span class="w"> </span>DIMM<span class="w"> </span>Unknown<span class="w"> </span>:<span class="w"> </span><span class="m">1</span><span class="w"> </span>:<span class="w"> </span>2s
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Hardware<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>on<span class="w"> </span>CPU<span class="w"> </span><span class="m">0</span><span class="o">(</span>0xF<span class="o">)</span><span class="w"> </span>at<span class="w"> </span>0x7f97f386d0<span class="o">(</span>0x73a086d2:DIMM<span class="w"> </span>Unknown<span class="o">)</span>:<span class="w"> </span>read:0xaaaaffff5555ffff,<span class="w"> </span>reread:0xaaaaffff5555ffff<span class="w"> </span>expected:0xffffffffffffffff
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Report<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>:<span class="w"> </span>DIMM<span class="w"> </span>Unknown<span class="w"> </span>:<span class="w"> </span><span class="m">1</span><span class="w"> </span>:<span class="w"> </span>2s
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Hardware<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>on<span class="w"> </span>CPU<span class="w"> </span><span class="m">0</span><span class="o">(</span>0xF<span class="o">)</span><span class="w"> </span>at<span class="w"> </span>0x7f97f386d8<span class="o">(</span>0x73a086da:DIMM<span class="w"> </span>Unknown<span class="o">)</span>:<span class="w"> </span>read:0xaaaaffff5555ffff,<span class="w"> </span>reread:0xaaaaffff5555ffff<span class="w"> </span>expected:0xffffffffffffffff
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Report<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>:<span class="w"> </span>DIMM<span class="w"> </span>Unknown<span class="w"> </span>:<span class="w"> </span><span class="m">1</span><span class="w"> </span>:<span class="w"> </span>2s
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Hardware<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>on<span class="w"> </span>CPU<span class="w"> </span><span class="m">0</span><span class="o">(</span>0xF<span class="o">)</span><span class="w"> </span>at<span class="w"> </span>0x7f97f386e0<span class="o">(</span>0x73a086e2:DIMM<span class="w"> </span>Unknown<span class="o">)</span>:<span class="w"> </span>read:0xaaaa000055550000,<span class="w"> </span>reread:0xaaaa000055550000<span class="w"> </span>expected:0x0000000000000000
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Report<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>:<span class="w"> </span>DIMM<span class="w"> </span>Unknown<span class="w"> </span>:<span class="w"> </span><span class="m">1</span><span class="w"> </span>:<span class="w"> </span>2s
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Hardware<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>on<span class="w"> </span>CPU<span class="w"> </span><span class="m">0</span><span class="o">(</span>0xF<span class="o">)</span><span class="w"> </span>at<span class="w"> </span>0x7f97f386e8<span class="o">(</span>0x73a086ea:DIMM<span class="w"> </span>Unknown<span class="o">)</span>:<span class="w"> </span>read:0xaaaa000055550000,<span class="w"> </span>reread:0xaaaa000055550000<span class="w"> </span>expected:0x0000000000000000
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Report<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>:<span class="w"> </span>DIMM<span class="w"> </span>Unknown<span class="w"> </span>:<span class="w"> </span><span class="m">1</span><span class="w"> </span>:<span class="w"> </span>2s
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Hardware<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>on<span class="w"> </span>CPU<span class="w"> </span><span class="m">3</span><span class="o">(</span>0xF<span class="o">)</span><span class="w"> </span>at<span class="w"> </span>0x7f9b305140<span class="o">(</span>0x77ab5142:DIMM<span class="w"> </span>Unknown<span class="o">)</span>:<span class="w"> </span>read:0xaaaa5555aaaa5555,<span class="w"> </span>reread:0xaaaa5555aaaa5555<span class="w"> </span>expected:0x5555555555555555
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Report<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>:<span class="w"> </span>DIMM<span class="w"> </span>Unknown<span class="w"> </span>:<span class="w"> </span><span class="m">1</span><span class="w"> </span>:<span class="w"> </span>2s
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Hardware<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>on<span class="w"> </span>CPU<span class="w"> </span><span class="m">3</span><span class="o">(</span>0xF<span class="o">)</span><span class="w"> </span>at<span class="w"> </span>0x7f9b305148<span class="o">(</span>0x77ab514a:DIMM<span class="w"> </span>Unknown<span class="o">)</span>:<span class="w"> </span>read:0xaaaa5555aaaa5555,<span class="w"> </span>reread:0xaaaa5555aaaa5555<span class="w"> </span>expected:0x5555555555555555
+<span class="m">1970</span>/01/01-08:05:48<span class="o">(</span>CST<span class="o">)</span><span class="w"> </span>Report<span class="w"> </span>Error:<span class="w"> </span>miscompare<span class="w"> </span>:<span class="w"> </span>DIMM<span class="w"> </span>Unknown<span class="w"> </span>:<span class="w"> </span><span class="m">1</span><span class="w"> </span>:<span class="w"> </span>2s
+......
+</pre></div>
+</div>
+<p>在cpu-stress.log任意一个log中检索到“Error”字符，就可以判定该J6芯片老化测试不通过。</p>
+</section>
+<section id="bpu">
+<h3 id="bpu"><span class="section-number">6.1.5.2. </span>BPU 压力测试<a class="headerlink" href="#bpu" title="此标题的永久链接">¶</a></h3>
+<p><strong>使用说明</strong></p>
+<p>执行命令</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/userdata/hrt_model_exec/script/<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>nohup<span class="w"> </span>sh<span class="w"> </span>test.sh<span class="w"> </span>-s<span class="w"> </span><span class="nv">$totaltime</span><span class="w"> </span>-t<span class="w"> </span><span class="m">2</span><span class="w"> </span>model.hbm<span class="w"> </span>&gt;/userdata/bpu-stress.log<span class="w"> </span><span class="p">&amp;</span>
+</pre></div>
+</div>
+<p><strong>log分析</strong></p>
+<p>bpu通过老化测试，bpu-stress.log格式如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>......
+Frame<span class="w"> </span>count:<span class="w"> </span><span class="m">31000</span>,<span class="w">  </span>Thread<span class="w"> </span>Average:<span class="w"> </span><span class="m">10</span>.854760<span class="w"> </span>ms,<span class="w">  </span>thread<span class="w"> </span>max<span class="w"> </span>latency:<span class="w"> </span><span class="m">19</span>.761000<span class="w"> </span>ms,<span class="w">  </span>thread<span class="w"> </span>min<span class="w"> </span>latency:<span class="w"> </span><span class="m">6</span>.507000<span class="w"> </span>ms,<span class="w">  </span>FPS:<span class="w"> </span><span class="m">176</span>.098404
+Frame<span class="w"> </span>count:<span class="w"> </span><span class="m">31200</span>,<span class="w">  </span>Thread<span class="w"> </span>Average:<span class="w"> </span><span class="m">10</span>.853810<span class="w"> </span>ms,<span class="w">  </span>thread<span class="w"> </span>max<span class="w"> </span>latency:<span class="w"> </span><span class="m">19</span>.761000<span class="w"> </span>ms,<span class="w">  </span>thread<span class="w"> </span>min<span class="w"> </span>latency:<span class="w"> </span><span class="m">6</span>.507000<span class="w"> </span>ms,<span class="w">  </span>FPS:<span class="w"> </span><span class="m">176</span>.099716
+Frame<span class="w"> </span>count:<span class="w"> </span><span class="m">31400</span>,<span class="w">  </span>Thread<span class="w"> </span>Average:<span class="w"> </span><span class="m">10</span>.849421<span class="w"> </span>ms,<span class="w">  </span>thread<span class="w"> </span>max<span class="w"> </span>latency:<span class="w"> </span><span class="m">19</span>.761000<span class="w"> </span>ms,<span class="w">  </span>thread<span class="w"> </span>min<span class="w"> </span>latency:<span class="w"> </span><span class="m">6</span>.507000<span class="w"> </span>ms,<span class="w">  </span>FPS:<span class="w"> </span><span class="m">176</span>.191147
+Frame<span class="w"> </span>count:<span class="w"> </span><span class="m">31600</span>,<span class="w">  </span>Thread<span class="w"> </span>Average:<span class="w"> </span><span class="m">10</span>.845063<span class="w"> </span>ms,<span class="w">  </span>thread<span class="w"> </span>max<span class="w"> </span>latency:<span class="w"> </span><span class="m">19</span>.761000<span class="w"> </span>ms,<span class="w">  </span>thread<span class="w"> </span>min<span class="w"> </span>latency:<span class="w"> </span><span class="m">6</span>.507000<span class="w"> </span>ms,<span class="w">  </span>FPS:<span class="w"> </span><span class="m">176</span>.282074
+......
+</pre></div>
+</div>
+<p>在bpu-stress.log任意一个log中检索到“timeout”或者“error”字符串，就可以判定该J6芯片老化测试不通过。</p>
+</section>
+<section id="id7">
+<h3 id="id7"><span class="section-number">6.1.5.3. </span>温度监测<a class="headerlink" href="#id7" title="此标题的永久链接">¶</a></h3>
+<p><strong>使用说明</strong></p>
+<p>就是将/sys/class/thermal/中所有thermal_zone节点中的温度值输出到/userdata/j6a_temperature.txt中</p>
+<p><strong>log分析</strong></p>
+<p>log就是保存每分钟不同节点下的温度信息，温度检测的log需要客户根据需求自行解析。</p>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="6. J6X老化工具使用指南"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">6. </span>J6X老化工具使用指南 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../hsm_burning/index.html" title="7. J6X HSM烧录工具使用指南"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">7. </span>J6X HSM烧录工具使用指南 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+SBL 方案设计
+====================
+
+概述
+-------------
+
+在SBL的执行流程时：
+
+1. 首先需要完成一些必要模块的初始化；
+
+2. 然后根据BootInfo解析启动方式；
+
+3. 再根据启动方式选择镜像的加载方式；
+
+4. 完成镜像的加载后，对镜像进行校验，校验通过则执行镜像，否则进入到错误处理流程。
+
+模块初始化
+-----------------
+
+相关模块以及初始化功能说明：
+
+- Syscnt：开启系统时钟源。
+- Uart：初始化Uart模块。
+- MCUsysClk：MCU 外设时钟配置。
+- ADC：根据ADC接口获取Boardid。
+- PmicGpio：根据Boardid识别板子类型，对相关PmicGpio进行配置。
+- CrcHw：硬件Crc初始化。
+- Fls：初始化Flash模块。
+- Gic：初始化Gic（Secure模式才会执行）。
+- Ipc_Irq：注册Secure模式下使用到的Ipc的中断处理函数（Secure模式才会执行）。
+- Ipc：初始化Ipc模块（Secure模式才会执行）。
+- Crypto：初始化Crypto模块（Secure模式才会执行）。
+- Usb：初始化Usb模块（Usb下载方式才会执行）。
+
+获取BootInfo
+-----------------
+
+SBL获取BootInfo流程如下图所示：
+
+.. image:: media/BootInfo.png
+    :align: center
+
+BootStrap根据硬件拨码配置；AonBootInfo的值存放Aon寄存器，默认无效；BootCount的值也是存放在Aon寄存器，由BootRom进行累加。
+
+BootMode1情况下，只要Efuse或BootStrap设置为Secure，SBL的BootInfo就会设置为Secure。
+
+加载镜像
+-----------------
+
+根据BootInfo选择加载镜像的方式：
+
+- BootDownloadSrc分为 Flash、Serial两种；
+
+- Serial模式根据BootSrc分为：Uart和Usb两种。
+
+校验、执行镜像
+-----------------
+
+NonSecure（Flash）、Secure模式下需要校验镜像。
+
+NonSecure Flash模式需要对分别镜像的Header和Code做Crc校验。
+
+Secure模式下：
+
+- 先对镜像的Header做Crc校验；再计算Header的Hash；最后对Header的Hash进行验签。
+
+- 镜像的Header校验通过后，再对镜像的Code做一遍上述操作。
+
+- 镜像Header和Code的校验都通过之后，跳转到镜像的执行地址，执行对应的镜像。

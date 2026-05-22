@@ -1,0 +1,176 @@
+老化测试工具介绍
+====================
+
+工具包获取
+--------------
+
+请联系地平线销服人员获取工具包。老化工具在windows_cmd目录下。
+
+工具使用
+--------------
+
+使用前请配置板子IP为192.168.1.10
+
+1. 开始测试
+
+.. code:: shell
+
+   start.exe start $time
+
+time为时间（min）。程序结束自动获取日志到result目录下。
+
+2. 也可提前结束手动获取日志
+
+.. code:: shell
+
+   start.exe getdata 0
+
+板端测试使用方法
+
+====================
+
+脚本调用关系
+----------------
+app.tar.gz在板端的/userdata/路径下解压。
+
+execute脚本执行
+~~~~~~~~~~~~~~~~~~~
+在J6芯片侧，pc执行execute的入口脚本是j6_stress.sh，之后会调用如下的测试脚本
+
+.. code:: shell
+
+   j6_stress.sh
+    |--j6-stress-test.sh
+        |--j6-stress-time.sh
+            |--j6-stress.sh
+            |   |--stressapptest
+            |   |--run-portion.sh
+            |--j6-temperature.sh
+
+其中j6-stress-time.sh是后台执行的。
+
+getdata脚本执行
+~~~~~~~~~~~~~~~~~~~
+在J6芯片侧，pc执行getdata的入口脚本是j6_get_clean.sh，主要的结果分析工作在j6_analysis.sh中
+
+.. code:: shell
+
+   j6_get_clean.sh
+    |--j6_analysis.sh
+
+定制化测试项添加
+--------------------
+
+客户可以在j6-stress-time.sh中增加自己的测试case，输出自己的log。
+
+同时要在j6_analysis.sh中增加log分析，并将结果输出到/userdata/burn_in.txt中。
+
+标准测试脚本使用说明
+------------------------
+
+CPU 压力测试
+~~~~~~~~~~~~~~~~
+
+**使用说明**
+
+执行的命令：
+
+.. code:: shell
+
+   nohup /userdata/app/bin/stressapptest -s 172800 -M 100 -f /tmp/sat.io1 -f /tmp/sat.io2 -i 4 -m 8 -C 2 -W >/userdata/cpu-stress.log &
+
+可使用stressapptest –help查看参数说明
+参数说明：
+
+.. code:: shell
+
+        -f: add a disk thread with tempfile ‘filename’ 利用临时文件做测试
+        -s: number of second to run the application 测试时间
+        -m: number of memory copy threads to run 复制线程数 (Memory Copy)
+        -i: number of memory invert threads to run 反转线程数 (Invert Copy)
+        -c: CRC check CRC校验 (Data Check)
+        -C: number of memory CPU stress threads to run CPU压力线程数
+        -M: Megabytes of ram to run
+        尽可能测试最大的可用存储空间，（设置超过了memfree，就会被kill）
+
+**log分析**
+
+   cpu通过老化测试cpu-stress.log格式如下:
+
+.. code:: shell
+
+   ......
+   1970/01/01-08:01:41(CST) Log: Commandline - /app/bin/stressapptest -s 172800 -M 100 -f /tmp/sat.io1 -f /tmp/sat.io2 -i 4 -m 8 -C 2 -W
+   1970/01/01-08:01:41(CST) Stats: SAT revision 1.0.9_autoconf, 64 bit binary
+   1970/01/01-08:01:41(CST) Log: xxxxxxxxxx @ sysgbj2 on Fri Apr 19 03:40:44 EDT 2019 from open source release
+   1970/01/01-08:01:41(CST) Log: 1 nodes, 4 cpus.
+   1970/01/01-08:01:41(CST) Log: Prefer plain malloc memory allocation.
+   1970/01/01-08:01:41(CST) Log: Using mmap() allocation at 0x7f81c00000.
+   1970/01/01-08:01:41(CST) Stats: Starting SAT, 100M, 172800 seconds
+   1970/01/01-08:01:41(CST) Log: region number 11 exceeds region count 1
+   1970/01/01-08:01:41(CST) Log: Region mask: 0x1
+   1970/01/01-08:01:51(CST) Log: Seconds remaining: 172790
+   1970/01/01-08:02:01(CST) Log: Seconds remaining: 172780
+   1970/01/01-08:02:11(CST) Log: Seconds remaining: 172770
+   1970/01/01-08:02:21(CST) Log: Seconds remaining: 172760
+   1970/01/01-08:02:31(CST) Log: Seconds remaining: 172750
+   1970/01/01-08:02:41(CST) Log: Seconds remaining: 172740
+   ......
+   cpu不通过老化测试，cpu-stress.log格式如下：
+   ......
+   1970/01/01-08:05:48(CST) Report Error: miscompare : DIMM Unknown : 1 : 2s
+   1970/01/01-08:05:48(CST) Hardware Error: miscompare on CPU 0(0xF) at 0x7f97f386d0(0x73a086d2:DIMM Unknown): read:0xaaaaffff5555ffff, reread:0xaaaaffff5555ffff expected:0xffffffffffffffff
+   1970/01/01-08:05:48(CST) Report Error: miscompare : DIMM Unknown : 1 : 2s
+   1970/01/01-08:05:48(CST) Hardware Error: miscompare on CPU 0(0xF) at 0x7f97f386d8(0x73a086da:DIMM Unknown): read:0xaaaaffff5555ffff, reread:0xaaaaffff5555ffff expected:0xffffffffffffffff
+   1970/01/01-08:05:48(CST) Report Error: miscompare : DIMM Unknown : 1 : 2s
+   1970/01/01-08:05:48(CST) Hardware Error: miscompare on CPU 0(0xF) at 0x7f97f386e0(0x73a086e2:DIMM Unknown): read:0xaaaa000055550000, reread:0xaaaa000055550000 expected:0x0000000000000000
+   1970/01/01-08:05:48(CST) Report Error: miscompare : DIMM Unknown : 1 : 2s
+   1970/01/01-08:05:48(CST) Hardware Error: miscompare on CPU 0(0xF) at 0x7f97f386e8(0x73a086ea:DIMM Unknown): read:0xaaaa000055550000, reread:0xaaaa000055550000 expected:0x0000000000000000
+   1970/01/01-08:05:48(CST) Report Error: miscompare : DIMM Unknown : 1 : 2s
+   1970/01/01-08:05:48(CST) Hardware Error: miscompare on CPU 3(0xF) at 0x7f9b305140(0x77ab5142:DIMM Unknown): read:0xaaaa5555aaaa5555, reread:0xaaaa5555aaaa5555 expected:0x5555555555555555
+   1970/01/01-08:05:48(CST) Report Error: miscompare : DIMM Unknown : 1 : 2s
+   1970/01/01-08:05:48(CST) Hardware Error: miscompare on CPU 3(0xF) at 0x7f9b305148(0x77ab514a:DIMM Unknown): read:0xaaaa5555aaaa5555, reread:0xaaaa5555aaaa5555 expected:0x5555555555555555
+   1970/01/01-08:05:48(CST) Report Error: miscompare : DIMM Unknown : 1 : 2s
+   ......
+
+在cpu-stress.log任意一个log中检索到“Error”字符，就可以判定该J6芯片老化测试不通过。
+
+BPU 压力测试
+~~~~~~~~~~~~~~~~
+
+**使用说明**
+
+执行命令
+
+.. code:: shell
+
+   cd /userdata/hrt_model_exec/script/ && nohup sh test.sh -s $totaltime -t 2 model.hbm >/userdata/bpu-stress.log &
+
+**log分析**
+
+bpu通过老化测试，bpu-stress.log格式如下：
+
+.. code:: shell
+
+   ......
+   Frame count: 31000,  Thread Average: 10.854760 ms,  thread max latency: 19.761000 ms,  thread min latency: 6.507000 ms,  FPS: 176.098404
+   Frame count: 31200,  Thread Average: 10.853810 ms,  thread max latency: 19.761000 ms,  thread min latency: 6.507000 ms,  FPS: 176.099716
+   Frame count: 31400,  Thread Average: 10.849421 ms,  thread max latency: 19.761000 ms,  thread min latency: 6.507000 ms,  FPS: 176.191147
+   Frame count: 31600,  Thread Average: 10.845063 ms,  thread max latency: 19.761000 ms,  thread min latency: 6.507000 ms,  FPS: 176.282074
+   ......
+
+在bpu-stress.log任意一个log中检索到“timeout”或者“error”字符串，就可以判定该J6芯片老化测试不通过。
+
+温度监测
+~~~~~~~~~~~~
+
+**使用说明**
+
+就是将/sys/class/thermal/中所有thermal_zone节点中的温度值输出到/userdata/j6a_temperature.txt中
+
+**log分析**
+
+log就是保存每分钟不同节点下的温度信息，温度检测的log需要客户根据需求自行解析。
+
+
+

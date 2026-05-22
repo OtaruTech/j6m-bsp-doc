@@ -1,0 +1,43 @@
+板端测试脚本使用方法(uart_tool)
+===============================
+
+在 resources\\app\\artifacts\\x86_64-win64\\hbfactory 中有两个文件夹uart_tool 和 ssh_tool，分别对应串口发送命令和ssh登录执行命令。
+
+本章节介绍修改uart_tool的测试用例。
+
+板端测试脚本修改
+------------------------
+
+在cmd.json中有对应的测试命令描述。
+
+.. code:: json
+
+        "name":"detect_0_0x40",
+        "mcu_cmd":"i2cget 0 0x40 0x0",
+        "mcu_delay":0.5,
+        "mcu_check":["", "failed"],
+        "acore_cmd": "ctrl-c",
+        "acore_delay":0.5,
+        "acore_check":["", ""],
+        "retry":1,
+        "output":1
+
+
+name：测试用例名。
+
+mcu_cmd：mcu串口执行内容。
+
+mcu_delay：mcu执行后delay时间。
+
+mcu_check：检查失败的关键字。
+
+acore_cmd：acore串口执行内容。其中“ctrl-c” 代表在acore串口执行ctrlc。
+
+acore_delay：acore执行后delay时间。
+
+acore_check：检查失败的关键字。
+
+retry：重复次数。
+
+output：是否输出结果。0为不输出，1为输出。
+

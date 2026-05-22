@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.13. PCIe sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="1.14. can接入sample" href="sample_doc_platform_samples_can_sample.html" />
+    <link rel="prev" title="1.12. gps sample" href="sample_doc_platform_samples_gps_sample.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_pcie_sample" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.13. PCIe sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample用户手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>平台Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_mcalcdd/index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. 平台Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample.html" class="md-nav__link">1.2. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_server_sample.html" class="md-nav__link">1.3. display server sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_sample.html" class="md-nav__link">1.4. gdc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gpu_sample.html" class="md-nav__link">1.5. gpu sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample.html" class="md-nav__link">1.6. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample.html" class="md-nav__link">1.7. isp sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample.html" class="md-nav__link">1.8. codec decoder sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample.html" class="md-nav__link">1.9. codec encoder sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample.html" class="md-nav__link">1.10. hbmem sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_imu_sample.html" class="md-nav__link">1.11. imu sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gps_sample.html" class="md-nav__link">1.12. gps sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.13. PCIe sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.13. PCIe sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-pcie-sample--page-root" class="md-nav__link">1.13. PCIe sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.13.1. 功能概述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.13.1.1. 软件架构说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.13.1.2. 代码位置及目录结构</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.13.1.3. 流程说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.13.2. 编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.13.2.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.13.2.2. 编译说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.13.3. 运行</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.13.3.1. 支持平台</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.13.3.2. 硬件环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.13.3.3. 运行指南</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.13.3.3.1. 两个设备之间单向数据传输</a>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.13.3.3.2. 两个设备之间双向数据传输</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.13.3.3.3. 两个设备之间数据带宽测试</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">1.13.3.4. 运行参数说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">1.13.3.5. 运行结果说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">1.13.3.5.1. 两个设备之间单向数据传输</a>
+        </li>
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">1.13.3.5.2. 两个设备之间双向数据传输</a>
+        </li>
+        <li class="md-nav__item"><a href="#id19" class="md-nav__link">1.13.3.5.3. 两个设备之间数据带宽测试</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">1.13.1. 功能概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">1.13.2. 编译</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id8" class="md-nav__link">1.13.3. 运行</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample.html" class="md-nav__link">1.14. can接入sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_network_sample.html" class="md-nav__link">1.15. network sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_timesync_sample.html" class="md-nav__link">1.16. timesync sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_videostitch.html" class="md-nav__link">1.17. videostitch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_stitch_sample.html" class="md-nav__link">1.18. gdc stitch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample.html" class="md-nav__link">1.19. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample.html" class="md-nav__link">1.20. mcu safetylib sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_full_link_sample.html" class="md-nav__link">1.21. vio full link sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_typical_sample.html" class="md-nav__link">1.22. vio typical sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cgroup_sample.html" class="md-nav__link">1.23. cgroup sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_ipc_sample.html" class="md-nav__link">1.24. ipc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample.html" class="md-nav__link">1.25. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample.html" class="md-nav__link">1.26. diagnose sample(acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample.html" class="md-nav__link">1.27. chip log sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-pcie-sample--page-root" class="md-nav__link">1.13. PCIe sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.13.1. 功能概述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.13.1.1. 软件架构说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.13.1.2. 代码位置及目录结构</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.13.1.3. 流程说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.13.2. 编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.13.2.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.13.2.2. 编译说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.13.3. 运行</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.13.3.1. 支持平台</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.13.3.2. 硬件环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.13.3.3. 运行指南</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.13.3.3.1. 两个设备之间单向数据传输</a>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.13.3.3.2. 两个设备之间双向数据传输</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.13.3.3.3. 两个设备之间数据带宽测试</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">1.13.3.4. 运行参数说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">1.13.3.5. 运行结果说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">1.13.3.5.1. 两个设备之间单向数据传输</a>
+        </li>
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">1.13.3.5.2. 两个设备之间双向数据传输</a>
+        </li>
+        <li class="md-nav__item"><a href="#id19" class="md-nav__link">1.13.3.5.3. 两个设备之间数据带宽测试</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="pcie-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-pcie-sample--page-root"><span class="section-number">1.13. </span>PCIe sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-pcie-sample--page-root" title="此标题的永久链接">¶</a></h1>
+<section id="id1">
+<h2 id="id1"><span class="section-number">1.13.1. </span>功能概述<a class="headerlink" href="#id1" title="此标题的永久链接">¶</a></h2>
+<p>本文的demo sample主要实现了两个设备之间的数据传输的演示，此处主要介绍该sample的实现及使用方法。</p>
+<section id="id2">
+<h3 id="id2"><span class="section-number">1.13.1.1. </span>软件架构说明<a class="headerlink" href="#id2" title="此标题的永久链接">¶</a></h3>
+<p>本sample基于PCIe的High Level API (libhbpciehl.so) 来实现，High Level API 基于 Low Level API（libhbpcie.so)，抽象出通用的 topic / subscribe / publish
+概念，屏蔽不同系列地平线芯片的硬件差异，让用户能够更加便捷的使用PCIe进行数据通信。</p>
+<img alt="" class="align-center" src="../../_images/sample_topology.png"/>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">1.13.1.2. </span>代码位置及目录结构<a class="headerlink" href="#id3" title="此标题的永久链接">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1. 代码位置：{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/pcie_sample
+2. 目录结构：
+    ./
+    ├── Kconfig
+    ├── Makefile
+    ├── Makefile.in
+    └── src
+        ├── hbpciehl_test.c
+        ├── hbpciehl_test.h
+        ├── Makefile
+        ├── publisher.c
+        ├── subscriber.c
+        ├── userbuf.c
+        └── utils.c
+    根目录包含Kconfig和外部接口的makefile；
+    Kconfig用于控制该demo是否加入整体编译；
+    src目录下的makefile用于src目录下的编译；
+    src目录下的hbpciehl_test.c是main入口的所在文件。
+</pre></div>
+</div>
+<p>板上部署: /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/</p>
+</section>
+<section id="id4">
+<h3 id="id4"><span class="section-number">1.13.1.3. </span>流程说明<a class="headerlink" href="#id4" title="此标题的永久链接">¶</a></h3>
+<p>发送方和接收方的流程如下图：</p>
+<img alt="../../_images/sample_process.png" class="align-center" src="../../_images/sample_process.png"/>
+</section>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">1.13.2. </span>编译<a class="headerlink" href="#id5" title="此标题的永久链接">¶</a></h2>
+<section id="id6">
+<h3 id="id6"><span class="section-number">1.13.2.1. </span>编译环境<a class="headerlink" href="#id6" title="此标题的永久链接">¶</a></h3>
+<p>本sample的编译环境使用SDK中的build工具，请参考: <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build.html"><span class="doc">Build环境建立</span></a>。</p>
+</section>
+<section id="id7">
+<h3 id="id7"><span class="section-number">1.13.2.2. </span>编译说明<a class="headerlink" href="#id7" title="此标题的永久链接">¶</a></h3>
+<p>本sample主要依赖libhbpciehl提供的头文件：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hb_pcie_hl.h&gt;</span>
+</pre></div>
+</div>
+<p>编译依赖的库有如下：</p>
+<div class="highlight-makefile notranslate"><div class="highlight"><pre><span></span><span class="nv">LIBS</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>-lalog<span class="w"> </span>-lhbmem<span class="w"> </span>-lhbpcie<span class="w"> </span>-lhbpciehl<span class="w"> </span>-lpthread<span class="w"> </span>-lcjson
+</pre></div>
+</div>
+<p>编译命令:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入SDK所有目录{sdk_dir}，并source构建环境（参见上）。</span>
+<span class="c1"># 编译本sample:</span>
+bdm<span class="w"> </span>libhbpciehl-sample
+<span class="c1"># 输出文件:</span>
+<span class="o">{</span>sdk_dir<span class="o">}</span>/out/debug-gcc_<span class="o">{</span>gcc_version<span class="o">}</span>/build/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/pcie_sample
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id8">
+<h2 id="id8"><span class="section-number">1.13.3. </span>运行<a class="headerlink" href="#id8" title="此标题的永久链接">¶</a></h2>
+<section id="id9">
+<h3 id="id9"><span class="section-number">1.13.3.1. </span>支持平台<a class="headerlink" href="#id9" title="此标题的永久链接">¶</a></h3>
+<p>支持 Matrix 6E/M。</p>
+</section>
+<section id="id10">
+<h3 id="id10"><span class="section-number">1.13.3.2. </span>硬件环境搭建<a class="headerlink" href="#id10" title="此标题的永久链接">¶</a></h3>
+<p>将两台Matrix（一台作为EP，一台作为RC）通过SlimSAS线连接，分别加载EP和RC的驱动后即可进行sample的测试。</p>
+</section>
+<section id="id11">
+<h3 id="id11"><span class="section-number">1.13.3.3. </span>运行指南<a class="headerlink" href="#id11" title="此标题的永久链接">¶</a></h3>
+<section id="id12">
+<h4 id="id12"><span class="section-number">1.13.3.3.1. </span>两个设备之间单向数据传输<a class="headerlink" href="#id12" title="此标题的永久链接">¶</a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># RC 侧运行以下命令:</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HB_PCIE_HL_CONFIG_FILE</span><span class="o">=</span>/usr/hobot/etc/J6_pcie/chip_0.json
+/app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-l<span class="w"> </span><span class="m">2</span><span class="w"> </span>-v
+<span class="c1"># EP 侧运行以下命令:</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HB_PCIE_HL_CONFIG_FILE</span><span class="o">=</span>/usr/hobot/etc/J6_pcie/chip_1.json
+/app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample<span class="w"> </span>-c<span class="w"> </span><span class="m">0</span><span class="w"> </span>-p<span class="w"> </span><span class="m">1</span><span class="w"> </span>-l<span class="w"> </span><span class="m">2</span><span class="w"> </span>-v
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h4 id="id13"><span class="section-number">1.13.3.3.2. </span>两个设备之间双向数据传输<a class="headerlink" href="#id13" title="此标题的永久链接">¶</a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># RC 侧运行以下命令：</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HB_PCIE_HL_CONFIG_FILE</span><span class="o">=</span>/usr/hobot/etc/J6_pcie/chip_0.json
+/app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-p<span class="w"> </span><span class="m">2</span><span class="w"> </span>-l<span class="w"> </span><span class="m">2</span><span class="w"> </span>-v
+<span class="c1"># EP 侧运行以下命令：</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HB_PCIE_HL_CONFIG_FILE</span><span class="o">=</span>/usr/hobot/etc/J6_pcie/chip_1.json
+/app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample<span class="w"> </span>-c<span class="w"> </span><span class="m">0</span><span class="w"> </span>-s<span class="w"> </span><span class="m">2</span><span class="w"> </span>-p<span class="w"> </span><span class="m">1</span><span class="w"> </span>-l<span class="w"> </span><span class="m">2</span><span class="w"> </span>-v
+</pre></div>
+</div>
+</section>
+<section id="id14">
+<h4 id="id14"><span class="section-number">1.13.3.3.3. </span>两个设备之间数据带宽测试<a class="headerlink" href="#id14" title="此标题的永久链接">¶</a></h4>
+<p>EP发送，RC接收场景：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># RC 侧运行以下命令：</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HB_PCIE_HL_CONFIG_FILE</span><span class="o">=</span>/usr/hobot/etc/J6_pcie/chip_0.json
+/app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>,2,3<span class="w"> </span>-l<span class="w"> </span>-1<span class="w"> </span>-t
+<span class="c1"># EP 侧运行以下命令：</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HB_PCIE_HL_CONFIG_FILE</span><span class="o">=</span>/usr/hobot/etc/J6_pcie/chip_1.json
+/app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample<span class="w"> </span>-c<span class="w"> </span><span class="m">0</span><span class="w"> </span>-p<span class="w"> </span><span class="m">1</span>,2,3<span class="w"> </span>-l<span class="w"> </span>-1<span class="w"> </span>-t
+</pre></div>
+</div>
+<p>RC发送，EP接收场景：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># EP 侧运行以下命令：</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HB_PCIE_HL_CONFIG_FILE</span><span class="o">=</span>/usr/hobot/etc/J6_pcie/chip_1.json
+/app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample<span class="w"> </span>-c<span class="w"> </span><span class="m">0</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>,2,3<span class="w"> </span>-l<span class="w"> </span>-1<span class="w"> </span>-t
+<span class="c1"># RC 侧运行以下命令：</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HB_PCIE_HL_CONFIG_FILE</span><span class="o">=</span>/usr/hobot/etc/J6_pcie/chip_0.json
+/app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-p<span class="w"> </span><span class="m">1</span>,2,3<span class="w"> </span>-l<span class="w"> </span>-1<span class="w"> </span>-t
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id15">
+<h3 id="id15"><span class="section-number">1.13.3.4. </span>运行参数说明<a class="headerlink" href="#id15" title="此标题的永久链接">¶</a></h3>
+<ul class="simple">
+<li><p>-c 对端的chip ID</p></li>
+<li><p>-p 通过指定topic ID向对端发布数据</p></li>
+<li><p>-s 通过指定topic ID向对端订阅数据</p></li>
+<li><p>-u 使用用户申请的buffer来进行数据发送</p></li>
+<li><p>-l 订阅以及发送数据的数量</p></li>
+<li><p>-v 对收发数据进行校验</p></li>
+<li><p>-t 显示传输速度</p></li>
+<li><p>-h 获取帮助信息</p></li>
+</ul>
+<p>可通过-h参数查看帮助：</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">root@hobot:~# </span>libhbpciehl_sample<span class="w"> </span>-h
+<span class="go">libhbpciehl_sample v1.0 - Hobot PCIe High Level API tester</span>
+<span class="go">USAGE:</span>
+<span class="go">libhbpciehl_sample [options]</span>
+<span class="go">options:</span>
+<span class="go">-c &lt;chipID&gt;: remote chip ID</span>
+<span class="go">-p &lt;topicID&gt;: Publish with topicID</span>
+<span class="go">-s &lt;topicID&gt;: Subscribe with topicID</span>
+<span class="go">-u &lt;size&gt;: use user buffer instead of the inner buffer for send/receive</span>
+<span class="go">-l &lt;count&gt;: Send/Reveive count</span>
+<span class="go">-v verify data</span>
+<span class="go">-t show transfer speed</span>
+<span class="go">-h show help</span>
+</pre></div>
+</div>
+</section>
+<section id="id16">
+<h3 id="id16"><span class="section-number">1.13.3.5. </span>运行结果说明<a class="headerlink" href="#id16" title="此标题的永久链接">¶</a></h3>
+<section id="id17">
+<h4 id="id17"><span class="section-number">1.13.3.5.1. </span>两个设备之间单向数据传输<a class="headerlink" href="#id17" title="此标题的永久链接">¶</a></h4>
+<p>RC侧测试log:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:~# export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_0.json
+root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 1 -s 1 -l 2 -v
+chipID: 1
+Send/Recv Count: 2
+Verify: 1
+userBuffSize: 0
+pubList:
+subList: 1
+[INFO][subscriber.c:121] [S1] inner buf va:0xffff822d0000, pa:475400000, size:200000
+</pre></div>
+</div>
+<p>EP侧测试log:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:~# export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_1.json
+root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 0 -p 1 -l 2 -v
+chipID: 0
+Send/Recv Count: 2
+Verify: 1
+userBuffSize: 0
+pubList: 1
+subList:
+[INFO][publisher.c:88] [P1] inner buf va:0xffff90370000, pa:43cc00000, size:200000
+</pre></div>
+</div>
+<p>测试中EP向RC传输了2包数据，执行结果无异常log输出且返回值为0则表示数据传输成功。</p>
+</section>
+<section id="id18">
+<h4 id="id18"><span class="section-number">1.13.3.5.2. </span>两个设备之间双向数据传输<a class="headerlink" href="#id18" title="此标题的永久链接">¶</a></h4>
+<p>RC侧测试log:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:~# export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_0.json
+root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 1 -s 1 -p 2 -l 2 -v
+chipID: 1
+Send/Recv Count: 2
+Verify: 1
+userBuffSize: 0
+pubList: 2
+subList: 1
+[INFO][subscriber.c:121] [S1] inner buf va:0xffff822d0000, pa:475400000, size:200000
+[INFO][publisher.c:88] [P2] inner buf va:0xffff820d0000, pa:475e00000, size:200000
+</pre></div>
+</div>
+<p>EP侧测试log:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:~# export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_1.json
+root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 0 -s 2 -p 1 -l 2 -v
+chipID: 0
+Send/Recv Count: 2
+Verify: 1
+userBuffSize: 0
+pubList: 1
+subList: 2
+[INFO][subscriber.c:121] [S2] inner buf va:0xffff90570000, pa:43b000000, size:200000
+[INFO][publisher.c:88] [P1] inner buf va:0xffff90370000, pa:43cc00000, size:200000
+</pre></div>
+</div>
+<p>测试中EP和RC各自向对端传输了2包数据，执行结果无异常log输出且返回值为0则表示数据传输成功。</p>
+</section>
+<section id="id19">
+<h4 id="id19"><span class="section-number">1.13.3.5.3. </span>两个设备之间数据带宽测试<a class="headerlink" href="#id19" title="此标题的永久链接">¶</a></h4>
+<p>EP发送，RC接收场景</p>
+<p>RC侧测试log：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:~# export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_0.json
+root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 1 -s 1,2,3 -l -1 -t
+chipID: 1
+Send/Recv Count: -1
+Verify: 0
+userBuffSize: 0
+pubList:
+subList: 1,2,3
+[INFO][subscriber.c:121] [S1] inner buf va:0xffff98240000, pa:475e00000, size:200000
+[INFO][subscriber.c:121] [S2] inner buf va:0xffff98020000, pa:477c00000, size:200000
+[INFO][subscriber.c:121] [S3] inner buf va:0xffff925d0000, pa:475400000, size:200000
+[Chip1] Send count:0, speed:0 MB/s
+[Chip1] Recv count:0, speed:0 MB/s
+[Chip1] Send count:0, speed:0 MB/s
+[Chip1] Recv count:1453, speed:1454 MB/s
+[Chip1] Send count:0, speed:0 MB/s
+[Chip1] Recv count:4585, speed:3132 MB/s
+[Chip1] Send count:0, speed:0 MB/s
+[Chip1] Recv count:7718, speed:3133 MB/s
+[Chip1] Send count:0, speed:0 MB/s
+[Chip1] Recv count:10854, speed:3136 MB/s
+</pre></div>
+</div>
+<p>EP侧测试log：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:~# export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_1.json
+root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 0 -p 1,2,3 -l -1 -t
+chipID: 0
+Send/Recv Count: -1
+Verify: 0
+userBuffSize: 0
+pubList: 1 2 3
+subList:
+[INFO][publisher.c:88] [P2] inner buf va:0xffff8c0f0000, pa:43b000000, size:200000
+[INFO][publisher.c:88] [P3] inner buf va:0xffff875f0000, pa:43cc00000, size:200000
+[INFO][publisher.c:88] [P1] inner buf va:0xffff873f0000, pa:43da00000, size:200000
+[Chip0] Send count:3133, speed:3133 MB/s
+[Chip0] Recv count:0, speed:0 MB/s
+[Chip0] Send count:6264, speed:3131 MB/s
+[Chip0] Recv count:0, speed:0 MB/s
+[Chip0] Send count:9398, speed:3134 MB/s
+[Chip0] Recv count:0, speed:0 MB/s
+[Chip0] Send count:12528, speed:3130 MB/s
+[Chip0] Recv count:0, speed:0 MB/s
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_gps_sample.html" title="1.12. gps sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.12. </span>gps sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_can_sample.html" title="1.14. can接入sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.14. </span>can接入sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

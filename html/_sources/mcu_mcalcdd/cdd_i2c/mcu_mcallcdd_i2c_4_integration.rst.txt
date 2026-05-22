@@ -1,0 +1,51 @@
+使用示例
+=====================================================================
+
+示例：
+
+通过I2c接口完成mipi单个寄存器数据读取，更多示例可以参考qualitytest示例代码：
+
+.. code:: c
+
+    I2c_RequestType TestRequest =
+    {
+        0x26,   /* Slave Address*/
+        FALSE,  /*10 bit address*/
+        FALSE,  /*high speed */
+        FALSE,  /* expect Nack */
+        FALSE,  /*repeated start */
+        8U,     /*buffer size */
+        RECEIVE_DATA,  /*Data direction */
+        TxBuffer /*Buffer*/
+    };
+
+    I2c_ConfigType TestUserConfig[1] = {
+        {.I2c_Channel = 6, .MasterMode = TRUE, .AddressMode = ADDRESS_7_BITS,
+            .SpeedMode = I2C_STANDARD_MODE},
+    };
+
+    I2c_InitConfigType TestConfig = {.ConfigNumber = 1, .ChannleConfig = TestUserConfig};
+
+    void I2c_Mipi_Read(uint8 SlaveAddr, uint8 RegAddr)
+    {
+        TestRequest.SlaveAddress = SlaveAddr;
+        TestRequest.IsSendData = TRUE;
+        TestRequest.BufferSize = 1;
+        TestRequest.ReStart = TRUE;
+        TxBuffer[0] = RegAddr;
+        TestRequest.DataBuffer = &TxBuffer[0];
+        I2c_SyncDataTrans(TestConfig.ChannleConfig[0].I2c_Channel, &TestRequest);
+        TestRequest.IsSendData = FALSE;
+        TestRequest.BufferSize = 1;
+        TestRequest.ReStart = FALSE;
+        RxBuffer[0] = RegAddr;
+        TestRequest.DataBuffer = &RxBuffer[0];
+        I2c_SyncDataTrans(TestConfig.ChannleConfig[0].I2c_Channel, &TestRequest);
+        LogSync("Slave:0x%x RegAddr: 0x%x Value: 0x%x \r\n", SlaveAddr, RegAddr, RxBuffer[0]);
+    }
+
+    void main()
+    {
+        I2c_Init(&TestConfig);
+        I2c_Mipi_Read(0x28, 0x00);
+    }

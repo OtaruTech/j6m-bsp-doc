@@ -1,0 +1,10 @@
+.. generated toc file
+
+STITCH
+=======
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_media_debug_stitch_solution_introduction.rst
+   ./j6_media_debug_stitch_use_introduction.rst

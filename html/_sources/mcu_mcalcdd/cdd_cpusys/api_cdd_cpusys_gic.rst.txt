@@ -1,0 +1,42 @@
+GIC 应用程序接口
+====================
+
+头文件：Gic.h
+
+GIC API
+--------------
+
+提供API，设置中断触发方式为边缘触发。
+
+Gic_SetIrqEdgeTriggered
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+void Gic_SetIrqEdgeTriggered(IrqNum_t Int_Id);
+
+【功能描述】
+
+设置中断为边缘触发 edge triggered。中断默认为电平触发，即high level sensitive。
+
+【参数描述】
+
+- [IN] IrqNum_t mcusys_irq_srcidx：MCU中Irq的 Srcidx, 参见枚举MCUSYS_IRQ_SRCIDX_ENUM。
+
+..
+
+【返回值】
+
+- NA
+
+..
+
+
+
+
+
+【示例代码】
+
+.. code:: c
+    
+    Gic_SetIrqEdgeTriggered(MCUSYS_WWDT0_INTR_IDX);

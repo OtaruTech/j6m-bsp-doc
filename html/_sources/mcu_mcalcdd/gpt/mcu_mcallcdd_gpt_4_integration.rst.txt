@@ -1,0 +1,110 @@
+集成指导
+=====================================================================
+
+配置
+---------------------------------------------------------------------
+- 对于可勾选配置项，通过点击勾选框以决定功能是否在驱动中启用。
+- 对于可编辑数值配置项，通过编辑数值以决定参数在驱动中的具体值。
+- 对于下拉可选配置项，通过选择某一选项以决定参数在驱动中的生效类型。
+
+Example：GptGeneral
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+GptGeneral配置集为GPT模块不特定于硬件channel的通用配置，以下为一种参考配置：
+
+GptGeneral 参考配置
+
+.. image:: media/image1.png
+    :align: center
+
+GptGeneral 参考配置
+
+.. image:: media/image2.png
+    :align: center
+
+Example：GptChannelConﬁguration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+GptChannelConﬁguration配置集为Gpt channel的相关配置，以下为一种参考配置：
+
+(其中，逻辑channel0映射的硬件channel为instance2 channel0，模式为One-Shot，通知回调默认为NULL_PTR)
+
+.. image:: media/image3.png
+    :align: center
+
+初始化和调度
+---------------------------------------------------------------------
+GPT驱动初始化函数为void Gpt_Init(const Gpt_ConfigType * ConfigPtr)。
+
+GPT模块没有周期调度。
+
+时序图
+---------------------------------------------------------------------
+
+如下序列图来自AUTOSAR_SWS_GPTDriver.pdf。
+
+GPT continuous mode
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image4.png
+    :align: center
+
+GPT continuous mode
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image5.png
+    :align: center
+
+Disable/Enable Notifications
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image6.png
+    :align: center
+
+Memmap
+---------------------------------------------------------------------
++---------------------------------------+---------------+-------------------------+
+| **Section name**                      | **Type of     | **Description**         |
+|                                       | section**     |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | Start of Memory Section |
+| Gpt_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data         |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | End of Memory Section   |
+| Gpt_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data         |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+| Gpt_START_SEC_CODE                    | Code          | Start of memory Section |
+|                                       |               | for Code                |
++---------------------------------------+---------------+-------------------------+
+| Gpt_STOP_SEC_CODE                     | Code          | End of memory Section   |
+|                                       |               | for Code                |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| Gpt_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with zero   |
+|                                       |               | after every reset.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| Gpt_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | Start of Memory Section |
+| Gpt_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data       |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | End of Memory Section   |
+| Gpt_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data       |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| Gpt_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with        |
+|                                       |               | certain values after    |
+|                                       |               | every reset.            |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| Gpt_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
++---------------------------------------+---------------+-------------------------+
+
+多核支持
+---------------------------------------------------------------------
+GPT驱动支持多核：（1）不同的Timer资源在不同的绑核Task上使用，即timer0->task0（core0）,timer1->task1（core1）。（2）同一Timer资源在不同的绑核Task上使用，即timer0->task0（core0）,timer0->task1（core1）。

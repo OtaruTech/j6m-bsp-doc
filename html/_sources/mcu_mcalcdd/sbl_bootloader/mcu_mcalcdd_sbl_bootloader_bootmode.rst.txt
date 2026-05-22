@@ -1,0 +1,23 @@
+SBL Boot模式
+====================
+
+简介
+-------
+
+SBL支持NonSecure/Secure 两种Boot模式。
+
+NonSecure Boot
+-----------------
+
+NonSecure Boot由BootRom直接加载SBL镜像，SBL镜像依次加载SCP、DDR、SPL、MCU镜像，由SPL镜像引导Acore Boot。
+
+.. image:: media/sbl01.png
+    :align: center
+
+Secure Boot
+-----------------
+
+Secure Boot模式下，BootRom先加载HSM FW，由HSM FW加载SBL镜像，SBL镜像再依次加载SCP、DDR、SPL、MCU镜像，由SPL镜像引导Acore Boot。
+
+.. image:: media/sbl02.png
+    :align: center

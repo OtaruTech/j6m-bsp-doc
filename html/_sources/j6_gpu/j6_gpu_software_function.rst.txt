@@ -1,0 +1,468 @@
+软件功能
+===============
+
+版本信息
+---------
+J6X GPU支持EGL，OpenGL ES，Vulkan和OpenCL 4种标准API，这些标准API均由Khronos Group定制。以下为各API的版本信息:
+
++-----------+------------------------------+
+|| Standard || Supported version           |
+||          ||                             |
++===========+==============================+
+| EGL       | 1.5, 1.4, 1.3, 1.2, 1.1, 1.0 |
++-----------+------------------------------+
+| OpenGL ES | 3.2, 3.1, 3.0, 2.0, 1.1      |
++-----------+------------------------------+
+| Vulkan    | 1.3, 1.2, 1.1, 1.0           |
++-----------+------------------------------+
+| OpenCL    | 3.0, 2.2, 2.1, 2.0, 1.1, 1.0 |
++-----------+------------------------------+
+
+API说明
+--------
+J6X GPU支持EGL，OpenGL ES，Vulkan和OpenCL 4种标准API。
+这4中标准API的详细介绍请参考Khronos官网，链接已在表格中给出：
+
++-----------------------------------------------------------------+
+| `EGL <https://registry.khronos.org/EGL/>`_                      |
++-----------------------------------------------------------------+
+| `OpenGL ES <https://registry.khronos.org/OpenGL/index_es.php>`_ |
++-----------------------------------------------------------------+
+| `Vulkan <https://registry.khronos.org/vulkan/>`_                |
++-----------------------------------------------------------------+
+| `OpenCL <https://registry.khronos.org/OpenCL/>`_                |
++-----------------------------------------------------------------+
+
+头文件说明
+--------------
+
+在编写OpenGL ES，Vulkan或OpenCL应用程序的过程中会使用到相关标准协议的头文件，这些头文件所在的文件夹和简述如下表所示：
+
++-----------+----------------+-----------------------------------------------------------------------------+
+|| Standard || Header folder || brief description                                                          |
+||          ||               ||                                                                            |
++===========+================+=============================================================================+
+| EGL       | EGL            | Contains header files for all versions of EGL                               |
++-----------+----------------+-----------------------------------------------------------------------------+
+| GBM       | gbm            | Contains the GBM header file                                                |
++-----------+----------------+-----------------------------------------------------------------------------+
+| OpenGL ES | GLES2          | Contains the OpenGL ES2.x version header file, and includes some extensions |
+|           +----------------+-----------------------------------------------------------------------------+
+|           | GLES3          | Contains the OpenGL ES3.x version header file                               |
++-----------+----------------+-----------------------------------------------------------------------------+
+| Vulkan    | vulkan         | Contains the Vulkan header file                                             |
++-----------+----------------+-----------------------------------------------------------------------------+
+| OpenCL    | CL             | Contains the OpenCL C header file                                           |
+|           +----------------+-----------------------------------------------------------------------------+
+|           | CL_HPP         | Contains the OpenCL CPP header file                                         |
++-----------+----------------+-----------------------------------------------------------------------------+
+
+动态库说明
+----------
+
+在编写OpenGL ES，Vulkan或OpenCL应用程序的过程中会使用到相关标准的动态库，相关动态库的名称如下表所示：
+
++-----------+----------------+-----------------------------------------------+
+|  Standard |  Dynamic       |  brief description                            |
+|           |  library name  |                                               |
++===========+================+===============================================+
+| EGL       | libEGL.so      | EGL Dynamic library                           |
++-----------+----------------+-----------------------------------------------+
+| GBM       | libgbm.so      | GBM Dynamic library                           |
++-----------+----------------+-----------------------------------------------+
+| OpenGL ES | libGLESv2.so   | OpenGL ES2.x and OpenGL ES3.x Dynamic library |
+|           +----------------+-----------------------------------------------+
+|           | libGLESv1.so   | OpenGL ES1.x Dynamic library                  |
++-----------+----------------+-----------------------------------------------+
+| Vulkan    | libvulkan.so   | Vulkan ICD Loader Dynamic library             |
++-----------+----------------+-----------------------------------------------+
+| OpenCL    | libOpenCL.so   | OpenCL Dynamic library                        |
++-----------+----------------+-----------------------------------------------+
+
+标准说明及功能简介
+------------------
+EGL
+~~~~~~
+| EGL是Khronos渲染API(如OpenGL ES)与底层本地平台窗口系统之间的接口。
+| 它能够处理图形上下文管理、表面缓冲区绑定和渲染同步，辅助实现高性能、加速的3D渲染。
+
+以下是支持的EGL 1.5拓展功能（拓展详情请查阅 `EGL <https://registry.khronos.org/EGL/>`_）：
+
+• EGL_EXT_client_extensions
+• EGL_EXT_create_context_robustness
+• EGL_EXT_image_dma_buf_import
+• EGL_EXT_image_dma_buf_import_modifiers
+• EGL_EXT_image_gl_colorspace
+• EGL_EXT_pixel_format_float
+• EGL_KHR_platform_gbm
+• EGL_EXT_yuv_surface
+• EGL_IMG_context_priority
+• EGL_KHR_client_get_all_proc_addresses
+• EGL_KHR_create_context
+• EGL_KHR_fence_sync
+• EGL_KHR_get_all_proc_addresses
+• EGL_KHR_gl_colorspace
+• EGL_KHR_gl_texture_2D_image
+• EGL_KHR_gl_texture_3D_image
+• EGL_KHR_gl_texture_cubemap_image
+• EGL_KHR_gl_renderbuffer_image
+• EGL_KHR_image
+• EGL_KHR_image_base
+• EGL_KHR_no_config_context
+• EGL_KHR_partial_update
+
+OpenGL ES
+~~~~~~~~~~~~
+OpenGL ES是用于编写3D图形应用程序的标准API。它分为两种版本：
+
+• OpenGL ES 1.1
+• OpenGL ES 2.0, OpenGL ES 3.0, OpenGL ES 3.1，和OpenGL ES 3.2
+
+两者最大的区别在于渲染管线是否可编程。下面将分小节简述各版本的特点。
+
+OpenGL ES 1.1
+^^^^^^^^^^^^^^^^^^^^^^
+OpenGL ES 1.1是OpenGL 1.5标准的一个子集，它定义了在图形硬件上使用的渲染管线。几何变换、照明和着色都是通过选择各种预定义算法指定。
+
+OpenGL ES 2.0
+^^^^^^^^^^^^^^^^^^^^^^
+OpenGL ES 2.0是OpenGL 2.0标准的一个子集，它定义了一个用于可编程图形硬件的可编程渲染管线。
+
+渲染应用程序需要指定两种类型的信息:
+
+• 使用顶点着色器进行几何处理。
+• 使用片段着色器进行像素处理。
+
+这两种类型的着色器均由OpenGL ES着色语言编写。为了简化API, OpenGL ES 2.0取消了OpenGL ES 1.1中的固定渲染管线，
+因此，OpenGL ES 2.0不兼容OpenGL ES 1.1。
+
+以下是支持的OpenGL ES 2.0拓展功能（拓展详情请查阅 `OpenGL ES <https://registry.khronos.org/OpenGL/index_es.php>`_）：
+
+• GL_ARM_mali_program_binary
+• GL_ARM_mali_shader_binary
+• GL_ARM_rgba8
+• GL_ARM_shader_framebuffer_fetch
+• GL_ARM_shader_framebuffer_fetch_depth_stencil
+• GL_EXT_blend_minmax
+• GL_EXT_color_buffer_half_float
+• GL_EXT_clip_control
+• GL_EXT_discard_framebuffer
+• GL_EXT_disjoint_timer_query
+• GL_EXT_draw_elements_base_vertex
+• GL_EXT_fragment_shading_rate
+• GL_EXT_fragment_shading_rate_attachment
+• GL_EXT_fragment_shading_rate_primitive
+• GL_EXT_multisampled_render_to_texture
+• GL_EXT_multisampled_render_to_texture2
+• GL_EXT_occlusion_query_boolean
+• GL_EXT_polygon_offset_clamp
+• GL_EXT_read_format_bgra
+• GL_EXT_robustness
+• GL_EXT_shader_framebuffer_fetch
+• GL_EXT_shadow_samplers
+• GL_EXT_sRGB
+• GL_EXT_sRGB_write_control
+• GL_EXT_texture_border_clamp
+• GL_EXT_texture_filter_anisotropic
+• GL_EXT_texture_format_BGRA8888
+• GL_EXT_texture_rg
+• GL_EXT_texture_storage
+• GL_EXT_texture_type_2_10_10_10_REV
+• GL_EXT_unpack_subimage
+• GL_EXT_EGL_image_array
+• GL_KHR_blend_equation_advanced
+• GL_KHR_blend_equation_advanced_coherent
+• GL_KHR_debug
+• GL_KHR_robust_buffer_access_behavior
+• GL_KHR_texture_compression_astc_hdr
+• GL_KHR_texture_compression_astc_ldr
+• GL_KHR_texture_compression_astc_sliced_3d
+• GL_OES_compressed_ETC1_RGB8_texture
+• GL_OES_compressed_paletted_texture
+• GL_OES_depth_texture
+• GL_OES_depth_texture_cube_map
+• GL_OES_depth24
+• GL_OES_draw_elements_base_vertex
+• GL_OES_element_index_uint
+• GL_OES_fbo_render_mipmap
+• GL_OES_get_program_binary
+• GL_OES_mapbuffer
+• GL_OES_packed_depth_stencil
+• GL_OES_required_internalformat
+• GL_OES_rgb8_rgba8
+• GL_OES_standard_derivatives
+• GL_OES_surfaceless_context
+• GL_OES_texture_3D
+• GL_OES_texture_border_clamp
+• GL_OES_texture_compression_astc
+• GL_OES_texture_npot
+• GL_OES_vertex_array_object
+• GL_OES_vertex_half_float
+• GL_OES_EGL_image
+• GL_OES_EGL_image_external
+• GL_OES_EGL_sync
+
+OpenGL ES 3.0
+^^^^^^^^^^^^^^^^^^^^^^
+OpenGL ES 3.0标准向后兼容OpenGL ES 2.0，引入了OpenGL ES着色语言3.0。它包括以下功能:
+
+• More texture formats.
+• 3D textures and 2D array textures.
+• Transform feedback.
+• Pixel buffer objects.
+• Multiple render targets.
+• Occlusion queries.
+• Explicit synchronization primitives.
+• Sampler objects.
+• Uniform buffers.
+
+以下是支持的OpenGL ES 3.0拓展功能（拓展详情请查阅 `OpenGL ES <https://registry.khronos.org/OpenGL/index_es.php>`_）：
+
+• GL_ARM_texture_unnormalized_coordinates
+• GL_EXT_color_buffer_float
+• GL_EXT_copy_image
+• GL_EXT_draw_buffers_indexed
+• GL_EXT_float_blend
+• GL_EXT_protected_textures
+• GL_EXT_shader_pixel_local_storage
+• GL_EXT_texture_sRGB_R8
+• GL_EXT_texture_sRGB_RG8
+• GL_EXT_YUV_target
+• GL_OES_draw_buffers_indexed
+• GL_OES_sample_shading
+• GL_OES_sample_variables
+• GL_OES_shader_multisample_interpolation
+• GL_OES_texture_float_linear
+• GL_OES_EGL_image_external_essl3
+• GL_OVR_multiview
+• GL_OVR_multiview2
+• GL_OVR_multiview_multisampled_render_to_texture
+
+OpenGL ES 3.1
+^^^^^^^^^^^^^^^^^^^^^^
+OpenGL ES 3.1标准向后兼容OpenGL ES 2.0和OpenGL ES 3.0。
+OpenGL ES 3.1引入了OpenGL ES着色语言3.1，包括以下新特性:
+
+• Compute shaders.
+• Draw indirect.
+• Shader storage buffer objects.
+• Multisampled textures.
+
+以下是支持的OpenGL ES 3.1拓展功能（拓展详情请查阅 `OpenGL ES <https://registry.khronos.org/OpenGL/index_es.php>`_ ）：
+
+• GL_EXT_buffer_storage
+• GL_EXT_clear_texture
+• GL_EXT_external_buffer
+• GL_EXT_geometry_shader
+• GL_EXT_gpu_shader5
+• GL_EXT_primitive_bounding_box
+• GL_EXT_shader_io_blocks
+• GL_EXT_tessellation_shader
+• GL_EXT_texture_buffer
+• GL_EXT_texture_cube_map_array
+• GL_KHR_robustness
+• GL_OES_copy_image
+• GL_OES_geometry_shader
+• GL_OES_gpu_shader5
+• GL_OES_primitive_bounding_box
+• GL_OES_shader_image_atomic
+• GL_OES_shader_io_blocks
+• GL_OES_tessellation_shader
+• GL_OES_texture_buffer
+• GL_OES_texture_cube_map_array
+• GL_OES_texture_stencil8
+• GL_OES_texture_storage_multisample_2d_array
+
+OpenGL ES 3.2
+^^^^^^^^^^^^^^^^^^^^^^
+OpenGL ES 3.2标准向后兼容OpenGL ES 2.0、OpenGL ES 3.0和OpenGL ES 3.1。
+OpenGL ES 3.2引入了OpenGL ES着色语言3.2，包括以下新特性:
+
+• Floating-point render targets.
+• Per-sample shading.
+• Per-attachment blending.
+• Geometry shaders.
+• Tessellation shaders.
+
+以下是支持的OpenGL ES 3.2拓展功能（关于拓展功能的详细描述可到 `OpenGL ES <https://registry.khronos.org/OpenGL/index_es.php>`_ 中去查看）：
+
+• GL_ARM_shader_core_properties
+• GL_EXT_shader_non_constant_global_initializers
+
+Vulkan
+~~~~~~~~~~~~~~
+Vulkan是3D图形和计算的开放标准之一，它有3个特点：底层，低开销，跨平台。
+Vulkan旨在解决OpenGL的缺点，其“底层”特点意味着允许开发人员获得更多的GPU控制权，
+多线程渲染是它的重要特性之一。
+
+.. hint::
+	| Vulkan应用程序可以与显示进行交互，交互过程可以由WSI Layer辅助完成（目前我们尚不支持任何WSI Layer），也可以由自行维护的与显示的交互逻辑完成。
+
+以下是支持Vulkan拓展功能（拓展详情请查阅 `Vulkan <https://registry.khronos.org/vulkan/>`_ ）：
+
+• VK_ARM_rasterization_order_attachment_access
+• VK_EXT_rasterization_order_attachment_access
+• VK_ARM_scheduling_controls
+• VK_ARM_shader_core_builtins
+• VK_ARM_shader_core_properties
+• VK_EXT_border_color_swizzle
+• VK_EXT_calibrated_timestamps
+• VK_EXT_conservative_rasterization
+• VK_EXT_custom_border_color
+• VK_EXT_debug_utils
+• VK_EXT_descriptor_indexing
+• VK_EXT_device_fault
+• VK_EXT_device_memory_report
+• VK_EXT_depth_clamp_zero_one
+• VK_EXT_depth_clip_enable
+• VK_EXT_depth_clip_enable
+• VK_EXT_device_address_binding_report
+• VK_EXT_extended_dynamic_state
+• VK_EXT_extended_dynamic_state2
+• VK_EXT_external_memory_acquire_unmodified
+• VK_EXT_external_memory_dma_buf
+• VK_EXT_fragment_density_map
+• VK_EXT_fragment_density_map2
+• VK_EXT_frame_boundary
+• VK_EXT_global_priority
+• VK_EXT_global_priority_query
+• VK_EXT_host_query_reset
+• VK_EXT_image_2d_view_of_3d
+• VK_EXT_image_compression_control
+• VK_EXT_image_robustness
+• VK_EXT_index_type_uint8
+• VK_EXT_inline_uniform_block
+• VK_EXT_legacy_dithering
+• VK_EXT_line_rasterization
+• VK_EXT_load_store_op_none
+• VK_EXT_multisampled_render_to_single_sampled
+• VK_EXT_pipeline_creation_cache_control
+• VK_EXT_pipeline_creation_feedback
+• VK_EXT_pipeline_protected_access
+• VK_EXT_pipeline_robustness
+• VK_EXT_primitive_topology_list_restart
+• VK_EXT_primitives_generated_query
+• VK_EXT_private_data
+• VK_EXT_sampler_filter_minmax
+• VK_EXT_scalar_block_layout
+• VK_EXT_separate_stencil_usage
+• VK_EXT_shader_demote_to_helper_invocation
+• VK_EXT_shader_image_atomic_int64
+• VK_EXT_shader_subgroup_ballot
+• VK_EXT_shader_subgroup_vote
+• VK_EXT_shader_tile_image
+• VK_EXT_subgroup_size_control
+• VK_EXT_subpass_merge_feedback
+• VK_EXT_texel_buffer_alignment
+• VK_EXT_texture_compression_astc_hdr
+• VK_EXT_transform_feedback
+• VK_EXT_4444_formats
+• VK_KHR_8bit_storage
+• VK_KHR_16bit_storage
+• VK_KHR_bind_memory2
+• VK_KHR_cooperative_matrix
+• VK_KHR_copy_commands2
+• VK_KHR_create_renderpass2
+• VK_KHR_dedicated_allocation
+• VK_KHR_deferred_host_operations
+• VK_KHR_depth_stencil_resolve
+• VK_KHR_descriptor_update_template
+• VK_KHR_device_group
+• VK_KHR_device_group_creation
+• VK_KHR_driver_properties
+• VK_KHR_dynamic_rendering
+• VK_KHR_external_fence
+• VK_KHR_external_fence_capabilities
+• VK_KHR_external_fence_fd
+• VK_KHR_external_memory
+• VK_KHR_external_memory_capabilities
+• VK_KHR_external_memory_fd
+• VK_KHR_external_semaphore
+• VK_KHR_external_semaphore_capabilities
+• VK_KHR_external_semaphore_fd
+• VK_KHR_format_feature_flags2
+• VK_KHR_fragment_shading_rate
+• VK_KHR_get_memory_requirements2
+• VK_KHR_get_physical_device_properties2
+• VK_KHR_get_surface_capabilities2
+• VK_KHR_global_priority
+• VK_KHR_image_format_list
+• VK_KHR_maintenance1
+• VK_KHR_maintenance2
+• VK_KHR_maintenance3
+• VK_KHR_maintenance4
+• VK_KHR_maintenance5
+• VK_KHR_map_memory2
+• VK_KHR_multiview
+• VK_KHR_pipeline_library
+• VK_KHR_relaxed_block_layout
+• VK_KHR_sampler_mirror_clamp_to_edge
+• VK_KHR_sampler_ycbcr_conversion
+• VK_KHR_shader_atomic_int64
+• VK_KHR_shader_draw_parameters
+• VK_KHR_shader_float16_int8
+• VK_KHR_shader_float_controls
+• VK_KHR_shader_integer_dot_product
+• VK_KHR_shader_terminate_invocation
+• VK_KHR_spirv_1_4
+• VK_KHR_storage_buffer_storage_class
+• VK_KHR_uniform_buffer_standard_layout
+• VK_KHR_variable_pointers
+• VK_KHR_vulkan_memory_model
+• VK_KHR_zero_initialize_workgroup_memory
+
+OpenCL
+~~~~~~~~~~~
+OpenCL是并行计算标准之一，该标准可应用在超级计算机、云服务器、个人计算机、移动设备和嵌入式平台中
+，使得应用程序可以并行处理任务和数据集。
+
+以下是支持的OpenCL拓展（拓展详情请查阅 `OpenCL <https://registry.khronos.org/OpenCL/>`_）
+
+• cl_arm_core_id
+• cl_arm_controlled_kernel_termination
+• cl_arm_import_memory
+• cl_arm_import_memory_dma_buf
+• cl_arm_import_memory_host
+• cl_arm_import_memory_protected
+• cl_arm_integer_dot_product_int8
+• cl_arm_integer_dot_product_accumulate_int8
+• cl_arm_integer_dot_product_accumulate_int16
+• cl_arm_integer_dot_product_accumulate_saturate_int8
+• cl_arm_job_slot_selection
+• cl_arm_non_uniform_work_group_size
+• cl_arm_printf
+• cl_arm_protected_memory_allocation
+• cl_arm_scheduling_controls
+• cl_ext_cxx_for_opencl
+• cl_ext_yuv_images
+• cl_ext_image_drm_format_modifier
+• cl_ext_image_from_buffer
+• cl_ext_image_requirements_info
+• cl_ext_image_tiling_control
+• cl_khr_3d_image_writes
+• cl_khr_byte_addressable_store
+• cl_khr_create_command_queue
+• cl_khr_command_buffer_mutable_dispatch
+• cl_khr_depth_images
+• cl_khr_device_uuid
+• cl_khr_egl_image
+• cl_khr_extended_bit_ops
+• cl_khr_extended_versioning
+• cl_khr_external_memory
+• cl_khr_external_memory_dma_buf
+• cl_khr_fp16
+• cl_khr_global_int32_base_atomics
+• cl_khr_global_int32_extended_atomics
+• cl_khr_icd
+• cl_khr_il_program
+• cl_khr_image2d_from_buffer
+• cl_khr_int64_base_atomics
+• cl_khr_int64_extended_atomics
+• cl_khr_integer_dot_product
+• cl_khr_local_int32_base_atomics
+• cl_khr_local_int32_extended_atomics
+• cl_khr_priority_hints
+• cl_khr_semaphore
+• cl_khr_subgroups
+• cl_khr_subgroup_extended_types
+• cl_khr_suggested_local_work_size

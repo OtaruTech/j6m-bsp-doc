@@ -1,0 +1,68 @@
+常见问题
+==========
+
+FAQ001: J6X GPU的算力是多少
+---------------------------
+
+J6X GPU旨在处理图片相关（渲染）的任务，并不致力于计算，算力信息如下：
+
+J6E：
+
+1. 约100Gflops
+2. glmark2-es2-drm跑分约为683分。
+
+FAQ002: OpenGL ES如何与hbmem进行交互
+---------------------------------------
+
+可以使用eglCreateImage接口基于hbmem的内存fd创建EGL Image，然后通过glEGLImageTargetTexture2DOES接口创建OpenGL ES纹理。
+参考代码如下：
+
+.. code:: CPP
+
+	int32_t ret = 0;
+	int64_t hb_alloc_flags = HB_MEM_USAGE_CPU_WRITE_OFTEN | HB_MEM_USAGE_CACHED;
+	hb_mem_common_buf_t imported_buf;
+
+	image_in_size = imported_image[file_index].width * imported_image[file_index].height * 3 / 2;
+	ret = hb_mem_module_open();
+	if (ret != 0) {
+		throw std::runtime_error("Open hbmem module failed");
+	}
+	// 创建hbmem
+	ret = hb_mem_alloc_com_buf(image_in_size, hb_alloc_flags, &imported_buf);
+	if (ret != 0) {
+		throw std::bad_alloc();
+	}
+	......
+	EGLAttrib image_attribs[] = {
+		EGL_WIDTH,			imported_buf.width,
+		EGL_HEIGHT,			imported_buf.height,
+		EGL_LINUX_DRM_FOURCC_EXT,	DRM_FORMAT_NV12,
+		EGL_GL_COLORSPACE_KHR,		EGL_GL_COLORSPACE_DEFAULT_EXT,
+		EGL_DMA_BUF_PLANE0_FD_EXT,	imported_buf.fd[0], // hbmem的内存fd
+		EGL_DMA_BUF_PLANE0_OFFSET_EXT,	0,
+		EGL_DMA_BUF_PLANE0_PITCH_EXT,	imported_buf.width,
+		EGL_DMA_BUF_PLANE1_FD_EXT,	imported_buf.fd[0], // hbmem的内存fd
+		EGL_DMA_BUF_PLANE1_OFFSET_EXT,	imported_buf.width * imported_buf.height,
+		EGL_DMA_BUF_PLANE1_PITCH_EXT,	imported_buf.width,
+		EGL_NONE
+	};
+
+	imported_image = eglCreateImage(egl_display,
+					EGL_NO_CONTEXT,
+					EGL_LINUX_DMA_BUF_EXT,
+					NULL,
+					image_attribs);
+	if (imported_image == EGL_NO_IMAGE) {
+		eglCheckError();
+		throw std::runtime_error("create egl image failed");
+	}
+
+	glGenTextures(1, &imported_texture);
+	glBindTexture(GL_TEXTURE_EXTERNAL_OES, imported_texture);
+	glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+	glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+	glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	glEGLImageTargetTexture2DOES(GL_TEXTURE_EXTERNAL_OES, imported_image);
+	......

@@ -1,0 +1,223 @@
+mcu safetylib sample
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+功能概述
+---------------------------------------------------------------------------------------------------
+
+本文的safetylib sample实现MCU Domain FCHM硬件故障、软件故障的注入和处理，此处主要介绍该sample的实现与使用方法。
+
+软件架构说明
+>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample基于MCU CDD FCHM和SafetyLib实现，在示例OS的task文件中，调用SafetyLib的初始化接口，在ISR文件中，调用
+CF/NCF中断处理函数，并在NCF中断处理函数中，激活NCF下半部task处理函数。
+
+NCF故障注入和处理流程图：
+
+.. figure:: ./media/safetylib_sample/ncf_inject_and_handle.jpg
+   :align: center
+   :alt:
+
+
+CF故障注入和处理流程图：
+
+.. figure:: ./media/safetylib_sample/cf_inject_and_handle.jpg
+   :align: center
+   :alt:
+
+NCF实际发生时处理流程图：
+
+.. figure:: ./media/safetylib_sample/ncf_happy_and_handle.jpg
+   :align: center
+   :alt:
+
+CF实际发生时处理流程图：
+
+.. figure:: ./media/safetylib_sample/cf_happy_and_handle.jpg
+   :align: center
+   :alt:
+
+代码位置与目录结构
+>>>>>>>>>>>>>>>>>>>>>>>>
+
+代码路径
+
+.. code:: bash
+
+	mcu/samples/SafetyLib
+
+目录结构
+
+.. code:: bash
+
+        .
+        ├── Evm_MultiCore
+        │   ├── intergration
+        │   │   ├── SConscript #Sample编译文件
+        │   │   └── SConstruct #Sample编译文件
+        │   └── SConscript #Sample编译文件
+        ├── Mactrix_PreA_MultiCore
+        │   ├── intergration
+        │   │   ├── SConscript #Sample编译文件
+        │   │   └── SConstruct #Sample编译文件
+        │   └── SConscript #Sample编译文件
+        └── Multcore
+            ├── inc
+            │   ├── Mcu_Cfg.h
+            │   ├── OsHal_Cfg.h
+            │   └── SafetyLib_Cfg.h
+            ├── os
+            │   ├── HorizonISR.c  #sample中断处理文件
+            │   └── HorizonTask.c #sample task文件
+            ├── safetylib_settings.py
+            └── SConscript
+
+
+API流程说明
+>>>>>>>>>>>>>>>>>>>>>>>
+
+safetylib与故障注入和处理相关的函数如下：
+
+.. code:: c
+
+        /*FCHM相关初始化函数，集成在系统启动阶段*/
+        Safety_FchmRelatedInit()
+
+        /*CF中断处理函数*/
+        Safety_CfIsrFun()
+
+        /*NCF中断处理函数，该中断执行完需要激活中断下半部函数*/
+        Safety_NcfIsrFun()
+
+        /*NCF中断处理下半部函数*/
+        SafetyTask_NcfHandlerLowerHalf()
+
+编译
+---------------------------------------------------------------------------------------------------
+
+编译环境
+>>>>>>>>>>>>>>>>>>>>>>>>
+
+编译依赖GHS
+
+
+编译说明
+>>>>>>>>>>>>>>>>>>>>>>>>
+
+.. attention:: sample运行依赖于具体的OS调度和中断，请根据您的OS选型部署情况，将该sample适配至您的OS上，然后才可编译运行。
+
+
+目前地平线的编译方式是：
+
+
+.. code:: shell
+
+    进入编译目录，执行如下命令：
+
+    export GHS_PATH="ghs_path"  //地平线使用的是GreenHill编译器，执行编译命令之前，需先设置GreenHill编译器GHS_PATH环境变量，
+                                //其中ghs_path为编译器实际路径
+    cd {mcu_base_dir}/Build/Autosar    //mcu_base_dir为mcu代码库路径
+    python build_sample.py SafetyLib Mactrix_PreA_MultiCore
+
+
+运行
+---------------------------------------------------------------------------------------------------
+
+支持平台
+>>>>>>>>>>>>>>>>>>>>>>>>
+
+支持 Matrix 6E/M。
+
+硬件环境搭建
+>>>>>>>>>>>>>>>>>>>>>>>>
+
+PC串口连接单板MCU串口，启动单板。
+
+
+运行指南
+>>>>>>>>>>>>>>>>>>>>>>>>
+
+运行方法
+
+在MCU串口执行命令。
+
+Main Domain CF测试命令：
+
+.. code:: bash
+
+        stl_faultinject 1 1 0
+        //其中，第一个参数可更换为1-22
+
+
+MCU Domain NCF测试命令：
+
+.. code:: bash
+
+        stl_faultinject 23 2 0
+        //其中，第一个参数可更换为23-24
+
+
+MCU Domain CF测试命令：
+
+.. code:: bash
+
+        stl_faultinject 23 1 0
+        //其中，第一个参数可更换为23-24
+
+
+Main Domain SW错误测试命令：
+
+.. code:: bash
+
+        stl_faultinject 21 176 0
+
+
+MCU Domain SW错误测试命令：
+
+.. code:: bash
+
+        stl_faultinject 23 268 0
+
+
+运行结果说明
+>>>>>>>>>>>>
+
+以下为1次故障注入和处理的运行的log：
+
+.. code:: text
+
+        stl_faultinject 23 1 0  //注入CF指令
+        Inject fault, FchmId:23, ErrCode:1, ErrSrc:0
+        [M][time_1: 000752 s, 236 ms] Cf occur (23, 1, 211, 119)
+        [M][time_3: 000752 s, 237 ms] 119-11-CF Fixed (23, 1, 211), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        Safety trigger soc reset  //根据错误配置，执行SOC或Main reset
+
+        stl_faultinject 23 2 0  //注入NCF指令
+        Inject fault, FchmId:23, ErrCode:2, ErrSrc:0
+        [M][time_1: 000768 s, 195 ms] Ncf occur (23, 2, 35)
+
+        [M][time_2: 000768 s, 205 ms] 119-11-NCF Occur (23, 2, 35), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [M][time_3: 000768 s, 207 ms] 119-11-NCF Fixed (23, 2, 35), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+
+        故障处理日志中：
+                (23, 1, 211, 119)四个数据，分别为FchmId、ErrCode、FaultSeq、ModuleId。FaultSeq表示系统当前共触发过CF的总次数
+                119-11-CF/119-11-NCF，119表示ModuleId, 11表示EventId
+
+运行参数说明
+>>>>>>>>>>>>
+
+本stl_faultinject运行参数如下：
+
+============= ===================================================================== =============== ================
+参数名         说明                                                                    是否必须         备注
+第一个参数     指定错误的FchmId                                                         是
+第二个参数     指定错误的ErrCode                                                        是
+第三个参数     指定错误的ErrSrc，针对有错误源合并的错误有效，如果无合并，填写0即可           是
+============= ===================================================================== =============== ================
+
+
+注意事项
+>>>>>>>>
+
+此处sample基于指定平台对故障注入和故障处理进行示例，但实际SafetyLib还支持故障开机自检，Main Domain和MCU Domain心跳，Event存储和外发等功能，
+更多详细信息，参考SafetyLib Manual（链接待更新）。

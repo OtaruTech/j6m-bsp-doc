@@ -1,0 +1,320 @@
+gpu sample
+================
+
+功能概述
+----------
+
+| 本文的gpu sample简单展示了：
+| 1. OpenGL ES的渲染功能，几何shader，细分shader，计算shader
+| 2. EGL，GBM，DRM之间的通路
+| 3. Vulkan的简单demo
+| 4. OpenCL的计算和图片处理功能
+
+.. hint::
+	| 本文sample的主要目的是展示J6X gpu能够正常运行。
+	| 本文sample的代码参考了“learnopengl（尽管OpenGL ES相比于OpenGL具有一些限制和特定之处，但它们共享许多基本的概念和流程）”和“ARM vulkan-sdk”，如果您对入门GPU有兴趣，强烈推荐“learnopengl”，以下是链接：
+	| 1. `learnopengl <https://learnopengl.com>`_
+	| 2. `ARM vulkan-sdk <https://github.com/ARM-software/vulkan-sdk>`_
+
+软件架构说明
+~~~~~~~~~~~~~~~
+
+本文的sample基于gpu的libgbm api，libEGL api，liblibGLESv2 api（支持GLES2，GLES3.2），libvulkan api（支持Vulkan1.3），libOpenCL api（支持OpenCL3.0）实现。
+
+.. image:: ./media/gpu_sample/gpu_sample_software_arc.png
+   :align: center
+   :alt: 
+
+代码位置与目录结构
+~~~~~~~~~~~~~~~~~~~
+
+代码路径
+
+.. code:: text
+
+	1. 代码位置：{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gpu_sample
+	2. 目录结构：
+            .
+            ├── build.sh
+            ├── CMakeLists.txt
+            ├── Kconfig
+            ├── pkgconfig
+            └── src
+                ├── common
+                ├── gles
+                │   ├── camera_calibration_4v_with_stitch
+                │   ├── camera_calibration_single_picture
+                │   ├── common
+                │   ├── compute_shader_sample
+                │   ├── geometry_shader_sample
+                │   ├── multi_thread_stitch
+                │   ├── multi_thread_stitch_4v_3m_instanced_draw
+                │   ├── multi_thread_stitch_4v_3m_single_sampler
+                │   └── tessellation_shader_sample
+                ├── opencl
+                │   ├── fma_calculation
+                │   └── image_grayscale_process
+                ├── vulkan
+                │   ├── common
+                │   ├── Sample.cmake
+                │   └── vk_multi_thread_stitch
+                └── wayland_protocols_out
+        Kconfig用于控制该demo是否加入整体编译；
+	build.sh会控制sample的编译流程，指定cmake的编译参数，输出编译产物；
+	CMakeLists.txt定义项目的构建规则和配置信息;
+	src目录中包含所有的sample代码;
+	wayland_protocols_out中包含解析wayland protocol得到的输出文件。
+
+API流程说明
+~~~~~~~~~~~~~~~~~~~
+OpenGL ES sample的EGL api调用相对固定，GLES api的调用流程相对灵活。下面的流程图中省略了GLES的api调用流程，相对详细地展示了EGL api的调用流程：
+
+.. image:: ./media/gpu_sample/gpu_sample_gles_api.png
+   :align: center
+   :alt: 
+
+
+Vulkan sample中的api调用数量很多，但其中有一些相对固定的调用。下面的流程图中抽取了部分相对固定的api调用，简要展示了Vulkan api的调用流程：
+
+.. image:: ./media/gpu_sample/gpu_sample_vulkan_api.png
+   :align: center
+   :alt: 
+
+OpenCL sample中的api调用相对简单。下面的流程图中抽取了相对固定的api调用，简要展示了OpenCL api的调用流程：
+
+.. image:: ./media/gpu_sample/gpu_sample_opencl_api.png
+   :align: center
+   :alt: 
+
+
+编译
+----------
+
+编译环境
+~~~~~~~~~~~~~~~~~~~
+
+本文的sample编译环境使用SDK中的build工具，请参考: :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build>`。
+
+编译说明
+~~~~~~~~~~~~~~~~~~~
+
+编译命令
+
+.. code:: bash
+
+	#编译命令
+	make lunch
+	1
+	source envsetup.sh
+	bdm gpu-sample
+	# 输出文件:
+        {sdk_dir}/out/debug-gcc_{gcc_version}/target/deploy/app/sample/S83_Sample/S83E04_Module/gpu_sample
+
+运行
+----------
+
+支持平台
+~~~~~~~~~~~~~~~~~~~
+
+Matrix 6E/M
+
+硬件环境搭建
+~~~~~~~~~~~~~~~~~~~
+
+NA
+
+运行指南
+~~~~~~~~~~~~~~~~~~~
+
+.. code:: bash
+
+	# 1. gles multi_thread_stitch sample
+	/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/multi_thread_stitch/multi_thread_stitch --dump_image=1
+	# 2. gles tessellation_shader_sample sample
+	/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/tessellation_shader_sample/tessellation_shader_sample --dump_image=1
+	# 3. gles geometry_shader_sample sample
+	/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/geometry_shader_sample/geometry_shader_sample --dump_image=1
+	# 4. gles compute_shader_sample sample
+	/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/compute_shader_sample/compute_shader_sample --dump_image=1
+	# 5. gles camera_calibration_single_picture sample
+	/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/camera_calibration_single_picture/camera_calibration_single_picture --win_width=576 --win_height=252 --dump_image=1
+	# 6. gles camera_calibration_4v_with_stitch sample
+	/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/camera_calibration_4v_with_stitch/camera_calibration_4v_with_stitch --win_width=896 --win_height=896 --dump_image=1
+	# 7. vulkan multi_thread_stitch sample
+	/app/sample/S83_Sample/S83E04_Module/gpu_sample/vulkan/vk_multi_thread_stitch/vk_multi_thread_stitch --dump_image=1
+	# 8. opencl image_grayscale sample
+	/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/image_grayscale_process/image_grayscale_process --dump_image=1
+	# 9. opencl fma_calculation sample
+	/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/fma_calculation/fma_calculation
+
+运行参数说明
+~~~~~~~~~~~~~~~~~~~
+
+下面列出了3个本文sample常用的入参，更多的参数信息可以通过\-\-help得到。需要注意的是，并不是每个sample都支持\-\-help打印得到的运行参数，具体参数的使用请结合本章的运行指南和运行结果说明。
+
+================= ========================================================================================= ================
+      参数名           								用法				是否必需
+================= ========================================================================================= ================
+  \-\-dump_image     \-\-dump_image=<0,1>，输入0时，sample处理得到的结果不会被导出为文件，为1时图片会被导出   		否
+  \-\-benchmark      \-\-benchmark=n，其中n>0，指定sample的运行时间，单位是秒   				             否
+  \-\-help           \-\-help，帮助选项，会打印帮助信息						                     否
+================= ========================================================================================= ================
+
+运行结果说明
+~~~~~~~~~~~~~~~~~~~
+
+OpenGL ES sample
+^^^^^^^^^^^^^^^^^^^^
+
+1. 以下是OpenGL ES的多线程拼接sample
+
+.. code:: bash
+
+	root@hobot:~# /app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/multi_thread_stitch/multi_thread_stitch --dump_image=1
+	Dumpfile(dump_out_raw_image_nv12_1920x1080.yuv) successed
+
+运行结束之后会看到当前文件夹中有一张yuv图片，格式为nv12 1080p，可以通过看图软件查看，该图片实际上是由四张图片拼接而成。下图仅为示例，实际情况请结合输入图片进行确认：
+
+.. image:: ./media/gpu_sample/gles_multi_thread_stitch_sample.png
+
+.. image:: ./media/gpu_sample/car.png
+
+.. image:: ./media/gpu_sample/environment_picture.png
+
+2. 以下是OpenGL ES的细分shader sample
+
+.. code:: bash
+
+	root@hobot:~# /app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/tessellation_shader_sample/tessellation_shader_sample --dump_image=1
+	Dumpfile(dump_out_raw_image_nv12_1920x1080.yuv) successed
+
+运行结束之后会看到当前文件夹中有一张yuv图片，格式为nv12 1080p，可以通过看图软件查看，该图片是由gpu计算并绘制得到的一条贝塞尔曲线。下图仅为示例，实际情况请结合输入图片进行确认：
+
+.. image:: ./media/gpu_sample/gles_tessellation_sample.png
+
+3. 以下是OpenGL ES的几何shader sample
+
+.. code:: bash
+
+	root@hobot:~# /app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/geometry_shader_sample/geometry_shader_sample --dump_image=1
+	Dumpfile(dump_out_raw_image_nv12_1920x1080.yuv) successed
+
+运行结束之后会看到当前文件夹中有一张yuv图片，格式为nv12 1080p，可以通过看图软件查看，该图片是由gpu计算并绘制得到的4个多边形。下图仅为示例，实际情况请结合输入图片进行确认：
+
+.. image:: ./media/gpu_sample/gles_geometry_sample.png
+
+4. 以下是OpenGL ES计算管线的sample
+
+.. code:: bash
+
+	root@hobot:~# /app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/compute_shader_sample/compute_shader_sample --dump_image=1
+	Dumpfile(dump_out_raw_image_nv12_1920x1080.yuv) successed
+
+运行结束之后会看到当前文件夹中有一张yuv图片，格式为nv12 1080p，可以通过看图软件查看，该图片中间的彩色纹理由gpu的计算管线计算得到。下图仅为示例，实际情况请结合输入图片进行确认：
+
+.. image:: ./media/gpu_sample/gles_compute_sample.png
+
+5. 以下是OpenGL ES畸变矫正Sample
+
+本文提供两个畸变矫正sample，分别是“单张图片的畸变矫正”以及“4张图片畸变矫正之后进行拼接”。首先展示单张图片的畸变矫正：
+
+.. code:: bash
+
+	root@hobot:~# /app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/camera_calibration_single_picture/camera_calibration_single_picture --win_width=576 --win_height=252 --dump_image=1
+	Dumpfile(dump_out_raw_image_nv12_576x252.yuv) successed
+
+运行结束之后会看到当前文件夹中有一张yuv图片，格式为nv12 576x252，可以通过看图软件查看。下图仅为示例，实际情况请结合输入图片进行确认：
+
+.. image:: ./media/gpu_sample/camera_calibration_single_picture.png
+
+4张图片畸变矫正之后进行拼接：
+
+.. code:: bash
+
+	root@hobot:~# /app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/camera_calibration_4v_with_stitch/camera_calibration_4v_with_stitch --win_width=896 --win_height=896 --dump_image=1
+	Dumpfile(dump_out_raw_image_nv12_896x896.yuv) successed
+
+运行结束之后会看到当前文件夹中有一张yuv图片，格式为nv12 896x896，可以通过看图软件查看。下图仅为示例，实际情况请结合输入图片进行确认：
+
+.. image:: ./media/gpu_sample/camera_calibration_4v_with_stitch.png
+
+Vulkan sample
+^^^^^^^^^^^^^^^^^^^^
+1. 以下是Vulkan的多线程拼接sample
+
+.. code:: bash
+
+	root@hobot:~# /app/sample/S83_Sample/S83E04_Module/gpu_sample/vulkan/vk_multi_thread_stitch/vk_multi_thread_stitch --dump_image=1
+	INFO: MALI_PNG_PATH environment variable not defined, falling back to default.
+	INFO: Dumping PNG files to: Mali-SDK-Frames.xxxxxxxx.png.
+	INFO: Instance extension: VK_KHR_device_group_creation
+	INFO: Instance extension: VK_KHR_external_fence_capabilities
+	INFO: Instance extension: VK_KHR_external_memory_capabilities
+	INFO: Instance extension: VK_KHR_external_semaphore_capabilities
+	INFO: Instance extension: VK_KHR_get_physical_device_properties2
+	INFO: Instance extension: VK_EXT_debug_report
+	INFO: Instance extension: VK_EXT_debug_utils
+	INFO: Instance extension: VK_KHR_display
+	INFO: Instance extension: VK_KHR_surface
+	INFO: Instance extension: VK_EXT_headless_surface
+	INFO: Instance extension: VK_KHR_get_surface_capabilities2
+	INFO: Instance extension: VK_KHR_portability_enumeration
+	INFO: Instance extension: VK_LUNARG_direct_driver_loading
+	INFO: Instance extension: VK_KHR_wayland_surface
+	INFO: Enabling Vulkan debug reporting.
+	INFO: Found ARM Mali physical device: Mali-G78AE.
+	INFO: Found application base directory: "/app/sample/S83_Sample/S83E04_Module/gpu_sample/vulkan/vk_multi_thread_stitch".
+	INFO: Writing rgb file to: "Mali-SDK-Frames.00000000rgba8888.rgba".
+	Dumpfile(Mali-SDK-Frames.00000000rgba8888.rgba) successed
+	INFO: Wrote RGB file: "Mali-SDK-Frames.00000000rgba8888.rgba".
+
+运行结束之后会看到当前文件夹中有一张格式为raw rgba8888 1080p的图片，可以通过看图软件查看，该sample的效果和OpenGL ES的多线程拼接sample一样，此处不再展示。
+
+OpenCL sample
+^^^^^^^^^^^^^^^^^^^^
+
+1. 以下是OpenCL的图片灰度处理sample
+
+.. code:: bash
+
+	root@hobot:~# /app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/image_grayscale_process/image_grayscale_process --dump_image=1
+	Dumpfile(/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/image_grayscale_process/dump_out_res_image_rgba8888_3840x2160.rgba) successed
+	Dumpfile(/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/image_grayscale_process/dump_out_ref_image_rgba8888_3840x2160.rgba) successed
+	Thread(pid) 1321634 info :
+	CPU(%)                        :                     31.200001
+
+运行结束之后会看到当前文件夹中有两张格式为raw rgba8888 4k的图片，一张是由cpu生成的参考图片，另一张是由gpu生成的图片。处理前和处理后的图片如下所示：
+
+.. image:: ./media/gpu_sample/environment_picture.png
+
+.. image:: ./media/gpu_sample/opencl_image_grayscale_sample.png
+
+该sample会逐像素地对cpu和gpu的计算结果做校验，在sample运行结束之后会打印sample的cpu占用率。由log可以看到cpu占用率约为31%，这是由于图片加载以及逐像素校验导致的。
+通过额外的运行参数可得到opencl任务下发线程的cpu占用率：
+
+.. code:: bash
+
+	root@hobot:~# /app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/image_grayscale_process/image_grayscale_process --benchmark=10
+	Thread(pid) 1325816 info :
+	CPU(%)                        :                      5.340000
+
+	Process info:/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/image_grayscale_process/image_grayscale_process
+	CPU(%)                        :                     29.457143
+	FPS                           :                     98.600000
+	Total frames                  :                    986.000000
+
+可以看到，任务下发线程的cpu占用率约为5%，输出的图片帧率约为98fps，总共输出了986帧数据。
+
+2. 以下是OpenCL的fma计算sample
+
+.. code:: bash
+
+	root@hobot:~# /app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/fma_calculation/fma_calculation
+	Execution times               :                      1.000000
+	Average FLOPS (GFLOPS)        :                     95.654274
+	Number of Compute Units       :                      2.000000
+	GPU Time elapsed (ms)         :                    856.417561
+	APP Time elapsed (ms)         :                    856.678666
+	GPU Time / APP Time (%)       :                     99.969521
+
+可以看到，fma运算的任务总共在gpu端运行了1次，由此得到的gpu算力为95gflops，gpu的计算单元有两个，该任务在gpu端执行了约856.417561ms，整个sample的运行时间约为856.678666ms，gpu运算时间占sample运行时间的99.969521%。

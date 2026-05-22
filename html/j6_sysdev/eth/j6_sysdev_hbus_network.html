@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>9.1. 名词map解释</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="10. PCIe使用指南" href="../pcie/index.html" />
+    <link rel="prev" title="9. ETH量产指导手册" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/eth/j6_sysdev_hbus_network" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 9.1. 名词map解释 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">9. </span>ETH量产指导手册</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview.html" class="md-nav__link">1. 概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment.html" class="md-nav__link">2. 开发环境准备</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../build/index.html" class="md-nav__link">3. Build与生成镜像</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. 刷写方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">8. 低速总线</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">9. ETH量产指导手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 9.1. 名词map解释 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">9.1. 名词map解释</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-eth-j6-sysdev-hbus-network--page-root" class="md-nav__link">9.1. 名词map解释</a>
+        </li>
+        <li class="md-nav__item"><a href="#feature" class="md-nav__link">9.2. feature介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#network-config" class="md-nav__link">9.3. 网络设置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">9.3.1. uboot</a>
+        </li>
+        <li class="md-nav__item"><a href="#linux" class="md-nav__link">9.3.2. linux</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">9.4. 防火墙</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">9.4.1. 内核配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#iptables" class="md-nav__link">9.4.2. iptables命令</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">9.5. 软件介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">9.5.1. 代码位置</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#bringup" class="md-nav__link">9.6. 网络Bringup</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uboot-eth" class="md-nav__link">9.6.1. uboot ETH 开发</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">9.6.1.1. 硬件连接</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hsis" class="md-nav__link">9.6.1.1.1. hsis配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#phy" class="md-nav__link">9.6.1.1.2. PHY连接</a>
+        </li>
+        <li class="md-nav__item"><a href="#mac2mac" class="md-nav__link">9.6.1.1.3. MAC2MAC</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">9.6.1.2. 命令介绍</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#linux-eth" class="md-nav__link">9.6.2. linux ETH 开发</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#dts" class="md-nav__link">9.6.2.1. DTS配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sgmii" class="md-nav__link">9.6.2.1.1. sgmii</a>
+        </li>
+        <li class="md-nav__item"><a href="#fixed-link" class="md-nav__link">9.6.2.1.2. fixed-link</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">9.6.2.1.3. PHY复位</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">9.6.2.1.4. PHY其他配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#tso" class="md-nav__link">9.6.2.1.5. tso</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">9.6.2.2. 常用命令介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ethtool" class="md-nav__link">9.6.2.2.1. ethtool</a>
+        </li>
+        <li class="md-nav__item"><a href="#vconfig" class="md-nav__link">9.6.2.2.2. vconfig</a>
+        </li>
+        <li class="md-nav__item"><a href="#iperf3" class="md-nav__link">9.6.2.2.3. iperf3</a>
+        </li>
+        <li class="md-nav__item"><a href="#tcpdump" class="md-nav__link">9.6.2.2.4. tcpdump</a>
+        </li>
+        <li class="md-nav__item"><a href="#phytool" class="md-nav__link">9.6.2.2.5. phytool</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#eth-phc" class="md-nav__link">9.7. ETH PHC</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pps" class="md-nav__link">9.7.1. PPS</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pps-in" class="md-nav__link">9.7.1.1. PPS in</a>
+        </li>
+        <li class="md-nav__item"><a href="#pps-out" class="md-nav__link">9.7.1.2. PPS out</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#phc-snapshot" class="md-nav__link">9.7.2. PHC snapshot</a>
+        </li>
+        <li class="md-nav__item"><a href="#gptp" class="md-nav__link">9.7.3. 时间同步gptp</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">9.7.3.1. 应用层接口</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">9.7.3.2. 时间同步步骤</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#master" class="md-nav__link">9.7.3.2.1. Master</a>
+        </li>
+        <li class="md-nav__item"><a href="#slave" class="md-nav__link">9.7.3.2.2. slave</a>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">9.7.3.2.3. 其他</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#tsn" class="md-nav__link">9.8. TSN</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">9.8.1. 基本概念</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">9.8.1.1. TSN组成</a>
+        </li>
+        <li class="md-nav__item"><a href="#tsn-vlan" class="md-nav__link">9.8.1.2. TSN-VLAN</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">9.8.2. 多列队</a>
+        </li>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">9.8.3. 数据调度（整形器）</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#cbs-ieee-802-1-qav" class="md-nav__link">9.8.3.1. 基于信用的整形器机制（CBS）（IEEE 802.1-Qav）</a>
+        </li>
+        <li class="md-nav__item"><a href="#est-ieee-802-1qbv-2015" class="md-nav__link">9.8.3.2. 增强型整形机制（ EST）（IEEE 802.1Qbv-2015）</a>
+        </li>
+        <li class="md-nav__item"><a href="#fpe-ieee-802-1qbu-2016" class="md-nav__link">9.8.3.3. 帧抢占（ FPE）（IEEE 802.1Qbu-2016）</a>
+        </li>
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">9.8.3.4. 配置验证</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#tc" class="md-nav__link">9.8.3.4.1. tc</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id19" class="md-nav__link">9.9. 测试</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id20" class="md-nav__link">9.9.1. 功能测试</a>
+        </li>
+        <li class="md-nav__item"><a href="#id21" class="md-nav__link">9.9.2. 稳定性测试</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#reboot" class="md-nav__link">9.9.2.1. reboot测试</a>
+        </li>
+        <li class="md-nav__item"><a href="#id22" class="md-nav__link">9.9.2.2. 上下电测试</a>
+        </li>
+        <li class="md-nav__item"><a href="#iperf3-24" class="md-nav__link">9.9.2.3. iperf3 24小时测试</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#tcp" class="md-nav__link">9.9.2.3.1. tcp测试</a>
+        </li>
+        <li class="md-nav__item"><a href="#udp" class="md-nav__link">9.9.2.3.2. udp测试</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#up-down" class="md-nav__link">9.9.2.4. up/down循环测试</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id23" class="md-nav__link">9.9.3. 性能测试分析</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id24" class="md-nav__link">9.9.3.1. 拓扑</a>
+        </li>
+        <li class="md-nav__item"><a href="#napi" class="md-nav__link">9.9.3.2. napi独立线程化</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#debug" class="md-nav__link">9.10. DEBUG</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#log" class="md-nav__link">9.10.1. Log</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id25" class="md-nav__link">9.10.1.1. 系统日志</a>
+        </li>
+        <li class="md-nav__item"><a href="#id26" class="md-nav__link">9.10.1.2. 内存检查</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ringbuf" class="md-nav__link">9.10.2. Ringbuf</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#tx-ringbuf" class="md-nav__link">9.10.2.1. Tx ringbuf</a>
+        </li>
+        <li class="md-nav__item"><a href="#rx-ringbuf" class="md-nav__link">9.10.2.2. Rx ringbuf</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id27" class="md-nav__link">9.10.3. 统计计数</a>
+        </li>
+        <li class="md-nav__item"><a href="#id28" class="md-nav__link">9.10.4. 开发常见问题排查</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eqos-dma-mode-swr-stuck" class="md-nav__link">9.10.4.1. EQOS_DMA_MODE_SWR stuck</a>
+        </li>
+        <li class="md-nav__item"><a href="#phy-link" class="md-nav__link">9.10.4.2. phy link不上</a>
+        </li>
+        <li class="md-nav__item"><a href="#id29" class="md-nav__link">9.10.4.3. 发送异常</a>
+        </li>
+        <li class="md-nav__item"><a href="#id30" class="md-nav__link">9.10.4.4. 接收异常</a>
+        </li>
+        <li class="md-nav__item"><a href="#id31" class="md-nav__link">9.10.4.5. 大量错包</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#faq" class="md-nav__link">9.11. FAQ</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id32" class="md-nav__link">9.11.1. TSN</a>
+        </li>
+        <li class="md-nav__item"><a href="#id33" class="md-nav__link">9.11.2. PHY</a>
+        </li>
+        <li class="md-nav__item"><a href="#phcgptp" class="md-nav__link">9.11.3. PHC与gptp</a>
+        </li>
+        <li class="md-nav__item"><a href="#id34" class="md-nav__link">9.11.4. 网络环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id35" class="md-nav__link">9.11.5. uboot调试与升级</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#feature" class="md-nav__link">9.2. feature介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#network-config" class="md-nav__link">9.3. 网络设置</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#uboot" class="md-nav__link">9.3.1. uboot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#linux" class="md-nav__link">9.3.2. linux</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">9.4. 防火墙</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">9.4.1. 内核配置</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#iptables" class="md-nav__link">9.4.2. iptables命令</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">9.5. 软件介绍</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">9.5.1. 代码位置</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#bringup" class="md-nav__link">9.6. 网络Bringup</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#uboot-eth" class="md-nav__link">9.6.1. uboot ETH 开发</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#linux-eth" class="md-nav__link">9.6.2. linux ETH 开发</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#eth-phc" class="md-nav__link">9.7. ETH PHC</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#pps" class="md-nav__link">9.7.1. PPS</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#phc-snapshot" class="md-nav__link">9.7.2. PHC snapshot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#gptp" class="md-nav__link">9.7.3. 时间同步gptp</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#tsn" class="md-nav__link">9.8. TSN</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id14" class="md-nav__link">9.8.1. 基本概念</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id16" class="md-nav__link">9.8.2. 多列队</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id17" class="md-nav__link">9.8.3. 数据调度（整形器）</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id19" class="md-nav__link">9.9. 测试</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id20" class="md-nav__link">9.9.1. 功能测试</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id21" class="md-nav__link">9.9.2. 稳定性测试</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id23" class="md-nav__link">9.9.3. 性能测试分析</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#debug" class="md-nav__link">9.10. DEBUG</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#log" class="md-nav__link">9.10.1. Log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ringbuf" class="md-nav__link">9.10.2. Ringbuf</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id27" class="md-nav__link">9.10.3. 统计计数</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id28" class="md-nav__link">9.10.4. 开发常见问题排查</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#faq" class="md-nav__link">9.11. FAQ</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id32" class="md-nav__link">9.11.1. TSN</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id33" class="md-nav__link">9.11.2. PHY</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#phcgptp" class="md-nav__link">9.11.3. PHC与gptp</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id34" class="md-nav__link">9.11.4. 网络环境</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id35" class="md-nav__link">9.11.5. uboot调试与升级</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pcie/index.html" class="md-nav__link">10. PCIe使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hbmem/index.html" class="md-nav__link">11. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ipc/index.html" class="md-nav__link">12. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../timesync/index.html" class="md-nav__link">13. 时间同步方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">14. 曝光同步</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">15. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">16. 存储</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">17. Log系统介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../usb/index.html" class="md-nav__link">18. USB使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">19. MCU系统开发指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_mcalcdd/index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-eth-j6-sysdev-hbus-network--page-root" class="md-nav__link">9.1. 名词map解释</a>
+        </li>
+        <li class="md-nav__item"><a href="#feature" class="md-nav__link">9.2. feature介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#network-config" class="md-nav__link">9.3. 网络设置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">9.3.1. uboot</a>
+        </li>
+        <li class="md-nav__item"><a href="#linux" class="md-nav__link">9.3.2. linux</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">9.4. 防火墙</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">9.4.1. 内核配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#iptables" class="md-nav__link">9.4.2. iptables命令</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">9.5. 软件介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">9.5.1. 代码位置</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#bringup" class="md-nav__link">9.6. 网络Bringup</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uboot-eth" class="md-nav__link">9.6.1. uboot ETH 开发</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">9.6.1.1. 硬件连接</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hsis" class="md-nav__link">9.6.1.1.1. hsis配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#phy" class="md-nav__link">9.6.1.1.2. PHY连接</a>
+        </li>
+        <li class="md-nav__item"><a href="#mac2mac" class="md-nav__link">9.6.1.1.3. MAC2MAC</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">9.6.1.2. 命令介绍</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#linux-eth" class="md-nav__link">9.6.2. linux ETH 开发</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#dts" class="md-nav__link">9.6.2.1. DTS配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sgmii" class="md-nav__link">9.6.2.1.1. sgmii</a>
+        </li>
+        <li class="md-nav__item"><a href="#fixed-link" class="md-nav__link">9.6.2.1.2. fixed-link</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">9.6.2.1.3. PHY复位</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">9.6.2.1.4. PHY其他配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#tso" class="md-nav__link">9.6.2.1.5. tso</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">9.6.2.2. 常用命令介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ethtool" class="md-nav__link">9.6.2.2.1. ethtool</a>
+        </li>
+        <li class="md-nav__item"><a href="#vconfig" class="md-nav__link">9.6.2.2.2. vconfig</a>
+        </li>
+        <li class="md-nav__item"><a href="#iperf3" class="md-nav__link">9.6.2.2.3. iperf3</a>
+        </li>
+        <li class="md-nav__item"><a href="#tcpdump" class="md-nav__link">9.6.2.2.4. tcpdump</a>
+        </li>
+        <li class="md-nav__item"><a href="#phytool" class="md-nav__link">9.6.2.2.5. phytool</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#eth-phc" class="md-nav__link">9.7. ETH PHC</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pps" class="md-nav__link">9.7.1. PPS</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pps-in" class="md-nav__link">9.7.1.1. PPS in</a>
+        </li>
+        <li class="md-nav__item"><a href="#pps-out" class="md-nav__link">9.7.1.2. PPS out</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#phc-snapshot" class="md-nav__link">9.7.2. PHC snapshot</a>
+        </li>
+        <li class="md-nav__item"><a href="#gptp" class="md-nav__link">9.7.3. 时间同步gptp</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">9.7.3.1. 应用层接口</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">9.7.3.2. 时间同步步骤</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#master" class="md-nav__link">9.7.3.2.1. Master</a>
+        </li>
+        <li class="md-nav__item"><a href="#slave" class="md-nav__link">9.7.3.2.2. slave</a>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">9.7.3.2.3. 其他</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#tsn" class="md-nav__link">9.8. TSN</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">9.8.1. 基本概念</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">9.8.1.1. TSN组成</a>
+        </li>
+        <li class="md-nav__item"><a href="#tsn-vlan" class="md-nav__link">9.8.1.2. TSN-VLAN</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">9.8.2. 多列队</a>
+        </li>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">9.8.3. 数据调度（整形器）</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#cbs-ieee-802-1-qav" class="md-nav__link">9.8.3.1. 基于信用的整形器机制（CBS）（IEEE 802.1-Qav）</a>
+        </li>
+        <li class="md-nav__item"><a href="#est-ieee-802-1qbv-2015" class="md-nav__link">9.8.3.2. 增强型整形机制（ EST）（IEEE 802.1Qbv-2015）</a>
+        </li>
+        <li class="md-nav__item"><a href="#fpe-ieee-802-1qbu-2016" class="md-nav__link">9.8.3.3. 帧抢占（ FPE）（IEEE 802.1Qbu-2016）</a>
+        </li>
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">9.8.3.4. 配置验证</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#tc" class="md-nav__link">9.8.3.4.1. tc</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id19" class="md-nav__link">9.9. 测试</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id20" class="md-nav__link">9.9.1. 功能测试</a>
+        </li>
+        <li class="md-nav__item"><a href="#id21" class="md-nav__link">9.9.2. 稳定性测试</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#reboot" class="md-nav__link">9.9.2.1. reboot测试</a>
+        </li>
+        <li class="md-nav__item"><a href="#id22" class="md-nav__link">9.9.2.2. 上下电测试</a>
+        </li>
+        <li class="md-nav__item"><a href="#iperf3-24" class="md-nav__link">9.9.2.3. iperf3 24小时测试</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#tcp" class="md-nav__link">9.9.2.3.1. tcp测试</a>
+        </li>
+        <li class="md-nav__item"><a href="#udp" class="md-nav__link">9.9.2.3.2. udp测试</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#up-down" class="md-nav__link">9.9.2.4. up/down循环测试</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id23" class="md-nav__link">9.9.3. 性能测试分析</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id24" class="md-nav__link">9.9.3.1. 拓扑</a>
+        </li>
+        <li class="md-nav__item"><a href="#napi" class="md-nav__link">9.9.3.2. napi独立线程化</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#debug" class="md-nav__link">9.10. DEBUG</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#log" class="md-nav__link">9.10.1. Log</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id25" class="md-nav__link">9.10.1.1. 系统日志</a>
+        </li>
+        <li class="md-nav__item"><a href="#id26" class="md-nav__link">9.10.1.2. 内存检查</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ringbuf" class="md-nav__link">9.10.2. Ringbuf</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#tx-ringbuf" class="md-nav__link">9.10.2.1. Tx ringbuf</a>
+        </li>
+        <li class="md-nav__item"><a href="#rx-ringbuf" class="md-nav__link">9.10.2.2. Rx ringbuf</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id27" class="md-nav__link">9.10.3. 统计计数</a>
+        </li>
+        <li class="md-nav__item"><a href="#id28" class="md-nav__link">9.10.4. 开发常见问题排查</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eqos-dma-mode-swr-stuck" class="md-nav__link">9.10.4.1. EQOS_DMA_MODE_SWR stuck</a>
+        </li>
+        <li class="md-nav__item"><a href="#phy-link" class="md-nav__link">9.10.4.2. phy link不上</a>
+        </li>
+        <li class="md-nav__item"><a href="#id29" class="md-nav__link">9.10.4.3. 发送异常</a>
+        </li>
+        <li class="md-nav__item"><a href="#id30" class="md-nav__link">9.10.4.4. 接收异常</a>
+        </li>
+        <li class="md-nav__item"><a href="#id31" class="md-nav__link">9.10.4.5. 大量错包</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#faq" class="md-nav__link">9.11. FAQ</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id32" class="md-nav__link">9.11.1. TSN</a>
+        </li>
+        <li class="md-nav__item"><a href="#id33" class="md-nav__link">9.11.2. PHY</a>
+        </li>
+        <li class="md-nav__item"><a href="#phcgptp" class="md-nav__link">9.11.3. PHC与gptp</a>
+        </li>
+        <li class="md-nav__item"><a href="#id34" class="md-nav__link">9.11.4. 网络环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id35" class="md-nav__link">9.11.5. uboot调试与升级</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="map">
+<h1 id="j6-sysdev-eth-j6-sysdev-hbus-network--page-root"><span class="section-number">9.1. </span>名词map解释<a class="headerlink" href="#j6-sysdev-eth-j6-sysdev-hbus-network--page-root" title="此标题的永久链接">¶</a></h1>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>缩略语</p></th>
+<th class="head"><p>英文全名</p></th>
+<th class="head"><p>中文解释</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PTP</p></td>
+<td><p>Precision Time Protocol</p></td>
+<td><p>精确时钟协议</p></td>
+</tr>
+<tr class="row-odd"><td><p>PHC</p></td>
+<td><p>PTP Hardware Clock</p></td>
+<td><p>PTP时钟</p></td>
+</tr>
+<tr class="row-even"><td><p>TSN</p></td>
+<td><p>Time-Sensitive Networking</p></td>
+<td><p>时间敏感网络</p></td>
+</tr>
+<tr class="row-odd"><td><p>CBS</p></td>
+<td><p>credit-based shaper</p></td>
+<td><p>基于信用的整形器机制</p></td>
+</tr>
+<tr class="row-even"><td><p>EST</p></td>
+<td><p>Enhancements to Scheduled Traffic</p></td>
+<td><p>增强型整形机制</p></td>
+</tr>
+<tr class="row-odd"><td><p>FPE</p></td>
+<td><p>Frame Preemption</p></td>
+<td><p>帧抢占</p></td>
+</tr>
+<tr class="row-even"><td><p>tc</p></td>
+<td><p>traffic control</p></td>
+<td><p>流量控制</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="feature">
+<h1 id="feature"><span class="section-number">9.2. </span>feature介绍<a class="headerlink" href="#feature" title="此标题的永久链接">¶</a></h1>
+<ul class="simple">
+<li><p>双网卡</p></li>
+<li><p>支持SGMII</p></li>
+<li><p>支持PPS out / extern PPS in</p></li>
+<li><p>支持TSO功能</p></li>
+<li><p>支持gPTP同步</p></li>
+<li><p>支持多队列功能</p></li>
+<li><p>支持AVB/TSN</p></li>
+<li><p>支持C22及C45协议PHY</p></li>
+</ul>
+</section>
+<section id="network-config">
+<span id="id1"></span><h1 id="network-config"><span class="section-number">9.3. </span>网络设置<a class="headerlink" href="#network-config" title="此标题的永久链接">¶</a></h1>
+<section id="uboot">
+<h2 id="uboot"><span class="section-number">9.3.1. </span>uboot<a class="headerlink" href="#uboot" title="此标题的永久链接">¶</a></h2>
+<ul>
+<li><p>IP</p>
+<p>命令如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenv<span class="w"> </span>ipaddr<span class="w"> </span>x.x.x.x
+setenv<span class="w"> </span>gatewayip<span class="w"> </span>x.x.x.x
+setenv<span class="w"> </span>netmask<span class="w"> </span>x.x.x.x
+</pre></div>
+</div>
+</li>
+<li><p>VLAN</p>
+<p>命令如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenv<span class="w"> </span>vlan<span class="w"> </span>xx
+</pre></div>
+</div>
+</li>
+</ul>
+<ul id="mac-address">
+<li><p>MAC地址</p>
+<p>命令如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenv<span class="w"> </span>ethaddr<span class="w"> </span>xx:xx:xx:xx:xx:xx<span class="w">          </span>//设置eth<span class="w"> </span>mac地址
+env<span class="w"> </span>del<span class="w"> </span>-f<span class="w"> </span>ethaddr<span class="w">                        </span>//删除mac地址
+</pre></div>
+</div>
+</li>
+<li><p>切换当前使用的eth</p>
+<p>命令如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenv<span class="w"> </span>ethact<span class="w"> </span>eth0
+setenv<span class="w"> </span>ethact<span class="w"> </span>eth1
+</pre></div>
+</div>
+<p>如果uboot支持双网卡可以切换成功。单网卡切换无效</p>
+</li>
+</ul>
+</section>
+<section id="linux">
+<h2 id="linux"><span class="section-number">9.3.2. </span>linux<a class="headerlink" href="#linux" title="此标题的永久链接">¶</a></h2>
+<ul>
+<li><p>VLAN</p>
+<p>一般项目中需要根据业务等级划分vlan及优先级，命令举例如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>link<span class="w"> </span>eth0<span class="w"> </span>name<span class="w"> </span>eth0.10<span class="w"> </span><span class="nb">type</span><span class="w"> </span>vlan<span class="w"> </span>id<span class="w"> </span><span class="m">10</span><span class="w">                                </span>//添加vlan<span class="w"> </span>id<span class="w"> </span><span class="m">10</span>
+ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>eth0.10<span class="w"> </span><span class="nb">type</span><span class="w"> </span>vlan<span class="w"> </span>egress<span class="w"> </span><span class="m">0</span>:5<span class="w"> </span><span class="m">1</span>:5<span class="w"> </span><span class="m">2</span>:5<span class="w"> </span><span class="m">3</span>:5<span class="w"> </span><span class="m">4</span>:5<span class="w"> </span><span class="m">5</span>:5<span class="w"> </span><span class="m">6</span>:5<span class="w"> </span><span class="m">7</span>:5<span class="w">          </span>//配置vlan<span class="w"> </span>priority<span class="w"> </span><span class="m">5</span>
+</pre></div>
+</div>
+</li>
+<li><p>IP</p>
+<p>命令举例如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.168.1.10/24<span class="w"> </span>dev<span class="w"> </span>eth0.10<span class="w"> </span>//推荐
+</pre></div>
+</div>
+<p>or</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ifconfig<span class="w"> </span>eth0.10<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>netmask<span class="w"> </span><span class="m">255</span>.255.255.0
+</pre></div>
+</div>
+</li>
+<li><p>MAC</p>
+<p>在实车项目中，MAC地址都是固定的，在dts里配置即可。出外网可以通过网关</p>
+</li>
+<li><p>ARP</p>
+<p>当双网口接到同一交换机时建议配置，防止报文走非预期出端口</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.conf.all.arp_ignore<span class="o">=</span><span class="m">1</span>
+sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.conf.all.arp_announce<span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<h1 id="id2"><span class="section-number">9.4. </span>防火墙<a class="headerlink" href="#id2" title="此标题的永久链接">¶</a></h1>
+<section id="id3">
+<h2 id="id3"><span class="section-number">9.4.1. </span>内核配置<a class="headerlink" href="#id3" title="此标题的永久链接">¶</a></h2>
+<p>内核配置如下，默认已完成配置</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">CONFIG_NETFILTER</span><span class="o">=</span>y
+<span class="nv">CONFIG_NF_CONNTRACK</span><span class="o">=</span>m
+<span class="nv">CONFIG_NF_CONNTRACK_EVENTS</span><span class="o">=</span>y
+<span class="nv">CONFIG_NETFILTER_XT_TARGET_CHECKSUM</span><span class="o">=</span>m
+<span class="nv">CONFIG_NETFILTER_XT_TARGET_LOG</span><span class="o">=</span>m
+<span class="nv">CONFIG_NETFILTER_XT_MATCH_ADDRTYPE</span><span class="o">=</span>m
+<span class="nv">CONFIG_NETFILTER_XT_MATCH_CONNTRACK</span><span class="o">=</span>m
+<span class="nv">CONFIG_NETFILTER_XT_MATCH_LIMIT</span><span class="o">=</span>m
+<span class="nv">CONFIG_NETFILTER_XT_MATCH_TIME</span><span class="o">=</span>m
+<span class="nv">CONFIG_NETFILTER_NETLINK_LOG</span><span class="o">=</span>y
+<span class="nv">CONFIG_IP_NF_IPTABLES</span><span class="o">=</span>m
+<span class="nv">CONFIG_IP_NF_FILTER</span><span class="o">=</span>m
+<span class="nv">CONFIG_IP_NF_TARGET_REJECT</span><span class="o">=</span>m
+<span class="nv">CONFIG_IP_NF_NAT</span><span class="o">=</span>m
+<span class="nv">CONFIG_IP_NF_TARGET_MASQUERADE</span><span class="o">=</span>m
+<span class="nv">CONFIG_IP_NF_MANGLE</span><span class="o">=</span>m
+<span class="nv">CONFIG_IP6_NF_IPTABLES</span><span class="o">=</span>m
+<span class="nv">CONFIG_IP6_NF_FILTER</span><span class="o">=</span>m
+<span class="nv">CONFIG_IP6_NF_TARGET_REJECT</span><span class="o">=</span>m
+<span class="nv">CONFIG_IP6_NF_MANGLE</span><span class="o">=</span>m
+<span class="nv">CONFIG_IP6_NF_NAT</span><span class="o">=</span>m
+<span class="nv">CONFIG_IP6_NF_TARGET_MASQUERADE</span><span class="o">=</span>m
+</pre></div>
+</div>
+</section>
+<section id="iptables">
+<h2 id="iptables"><span class="section-number">9.4.2. </span>iptables命令<a class="headerlink" href="#iptables" title="此标题的永久链接">¶</a></h2>
+<ul>
+<li><p>查看规则</p>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>iptables<span class="w"> </span>-L
+</pre></div>
+</div>
+</li>
+<li><p>添加删除规则</p>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>iptables<span class="w"> </span>-A<span class="w"> </span>INPUT<span class="w"> </span>-s<span class="w"> </span><span class="m">192</span>.168.32.23<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">22</span><span class="w"> </span>-j<span class="w"> </span>DROP<span class="w"> </span>//添加规则
+iptables<span class="w"> </span>-F<span class="w">                                               </span>//删除全部规则
+iptables<span class="w"> </span>-D<span class="w"> </span>INPUT<span class="w"> </span><span class="m">2</span><span class="w">                                       </span>//按序号删除规则
+</pre></div>
+</div>
+</li>
+<li><p>白名单</p>
+<p>描述：只允许特定的报文通过</p>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>iptables<span class="w"> </span>-P<span class="w"> </span>INPUT<span class="w"> </span>DROP
+iptables<span class="w"> </span>-A<span class="w"> </span>INPUT<span class="w"> </span>-s<span class="w"> </span><span class="m">192</span>.168.32.23<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">22</span><span class="w"> </span>-j<span class="w"> </span>ACCEPT
+</pre></div>
+</div>
+</li>
+<li><p>黑名单</p>
+<p>描述：禁止特定报文通过</p>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>iptables<span class="w"> </span>-P<span class="w"> </span>INPUT<span class="w"> </span>ACCEPT
+iptables<span class="w"> </span>-A<span class="w"> </span>INPUT<span class="w"> </span>-s<span class="w"> </span><span class="m">192</span>.168.32.23<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">22</span><span class="w"> </span>-j<span class="w"> </span>DROP
+</pre></div>
+</div>
+</li>
+<li><p>流量限制</p>
+<p>描述：对报文流量或带宽进行控制</p>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>iptables<span class="w"> </span>-A<span class="w"> </span>INPUT<span class="w"> </span>-p<span class="w"> </span>ICMP<span class="w"> </span>-s<span class="w"> </span><span class="m">192</span>.168.32.23<span class="w"> </span>-m<span class="w"> </span>limit<span class="w"> </span>--limit<span class="w"> </span><span class="m">1</span>/m<span class="w"> </span>--limit-burst<span class="o">=</span><span class="m">1</span><span class="w"> </span>-j<span class="w"> </span>ACCEPT
+iptables<span class="w"> </span>-A<span class="w"> </span>INPUT<span class="w"> </span>-p<span class="w"> </span>ICMP<span class="w"> </span>-s<span class="w"> </span><span class="m">192</span>.168.32.23<span class="w"> </span>-j<span class="w"> </span>DROP
+</pre></div>
+</div>
+</li>
+<li><p>日志</p>
+<p>描述：保存防火墙拦截的日志动作等</p>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>iptables<span class="w"> </span>-A<span class="w"> </span>INPUT<span class="w"> </span>-j<span class="w"> </span>LOG<span class="w"> </span>--log-prefix<span class="w"> </span><span class="s2">"iptables"</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="id4">
+<h1 id="id4"><span class="section-number">9.5. </span>软件介绍<a class="headerlink" href="#id4" title="此标题的永久链接">¶</a></h1>
+<section id="id5">
+<h2 id="id5"><span class="section-number">9.5.1. </span>代码位置<a class="headerlink" href="#id5" title="此标题的永久链接">¶</a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>uboot<span class="w"> </span>ETH代码位置
+drivers/net/hobot_j6_gmac.c
+drivers/net/hobot_j6_xpcs.c
+
+kernel<span class="w"> </span>ETH代码位置
+hobot-drivers/ethernet/hobot/hobot_eth_j6_main.c
+hobot-drivers/ethernet/hobot/hobot_eth_j6_mdio.c
+hobot-drivers/ethernet/hobot/hobot_eth_j6_ptp.c
+hobot-drivers/ethernet/hobot/hobot_eth_j6_tc.c
+hobot-drivers/ethernet/hobot/core/...
+hobot-drivers/ethernet/hobot/dma/...
+</pre></div>
+</div>
+</section>
+</section>
+<section id="bringup">
+<h1 id="bringup"><span class="section-number">9.6. </span>网络Bringup<a class="headerlink" href="#bringup" title="此标题的永久链接">¶</a></h1>
+<section id="uboot-eth">
+<h2 id="uboot-eth"><span class="section-number">9.6.1. </span>uboot ETH 开发<a class="headerlink" href="#uboot-eth" title="此标题的永久链接">¶</a></h2>
+<section id="id6">
+<h3 id="id6"><span class="section-number">9.6.1.1. </span>硬件连接<a class="headerlink" href="#id6" title="此标题的永久链接">¶</a></h3>
+<section id="hsis">
+<h4 id="hsis"><span class="section-number">9.6.1.1.1. </span>hsis配置<a class="headerlink" href="#hsis" title="此标题的永久链接">¶</a></h4>
+<p>配置hsis mode及参考时钟选择。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>hsis0:<span class="w"> </span>hsis0<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-hsis"</span><span class="p">;</span>
+<span class="w">    </span>hsi-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">4</span>&gt;<span class="p">;</span><span class="w"> </span>/*<span class="w"> </span><span class="m">4</span>:pcie<span class="w"> </span>x2<span class="w"> </span>+<span class="w"> </span>gmac0/1<span class="p">;</span><span class="w"> </span><span class="m">8</span>:pcie0<span class="w"> </span>x1<span class="w"> </span>+<span class="w"> </span>pcie1<span class="w"> </span>x1<span class="w"> </span>+<span class="w"> </span>GMAC0/1<span class="p">;</span><span class="w"> </span>*/
+<span class="w">    </span>refclk-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span>&gt;<span class="p">;</span><span class="w"> </span>/*<span class="w"> </span><span class="m">0</span>:internal<span class="w"> </span>ref<span class="w"> </span>clock<span class="p">;</span><span class="w"> </span><span class="m">1</span>:external<span class="w"> </span>ref<span class="w"> </span>clock<span class="p">;</span><span class="w"> </span>*/
+<span class="w">    </span><span class="c1">#address-cells = &lt;2&gt;;</span>
+<span class="w">    </span><span class="c1">#size-cells = &lt;2&gt;;</span>
+<span class="w">    </span>ranges<span class="p">;</span>
+<span class="w">    </span>/*hsis<span class="w"> </span>reg,<span class="w"> </span>XPCS0,<span class="w"> </span>XPCS1,<span class="w"> </span>ETH<span class="w"> </span>PHY,<span class="w"> </span>PCIE<span class="w"> </span>PHY*/
+<span class="w">    </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0<span class="w"> </span>0x33000000<span class="w"> </span>0x0<span class="w"> </span>0x10000&gt;,
+<span class="w">        </span>&lt;0x0<span class="w"> </span>0x33200000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;,
+<span class="w">        </span>&lt;0x0<span class="w"> </span>0x33280000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;,
+<span class="w">        </span>&lt;0x0<span class="w"> </span>0x330e0000<span class="w"> </span>0x0<span class="w"> </span>0x10000&gt;,
+<span class="w">        </span>&lt;0x0<span class="w"> </span>0x330d0000<span class="w"> </span>0x0<span class="w"> </span>0x10000&gt;<span class="p">;</span>
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="phy">
+<h4 id="phy"><span class="section-number">9.6.1.1.2. </span>PHY连接<a class="headerlink" href="#phy" title="此标题的永久链接">¶</a></h4>
+<p>根据原理图确定复位的GPIO（有的客户会使用硬件复位，GPIO设置可忽略）及PHY的mdio地址。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>eth0:<span class="w"> </span>eth0<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
+<span class="w">    </span>/*MAC,<span class="w"> </span>XPCS*/
+<span class="w">    </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0<span class="w"> </span>0x330f0000<span class="w"> </span>0x0<span class="w"> </span>0x10000&gt;,
+<span class="w">          </span>&lt;0x0<span class="w"> </span>0x33200000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;<span class="p">;</span>
+<span class="w">    </span>phy-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sgmii"</span><span class="p">;</span>
+<span class="w">    </span>phy-handle<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>phy1&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">managed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"in-band-status"</span><span class="p">;</span>
+<span class="w">    </span>pinctrl-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"default"</span><span class="p">;</span>
+<span class="w">    </span>pinctrl-0<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>peri_emac&gt;<span class="p">;</span>
+<span class="w">    </span><span class="c1">#address-cells = &lt;1&gt;;</span>
+<span class="w">    </span><span class="c1">#size-cells = &lt;0&gt;;</span>
+<span class="w">    </span>phy1:<span class="w"> </span>phy@1<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ethernet-phy-ieee802.3-c45"</span><span class="p">;</span>
+<span class="w">        </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x3&gt;<span class="p">;</span>
+<span class="w">     </span><span class="o">}</span>
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>managed in-band-status打开SGMII自协商功能</p>
+</section>
+<section id="mac2mac">
+<h4 id="mac2mac"><span class="section-number">9.6.1.1.3. </span>MAC2MAC<a class="headerlink" href="#mac2mac" title="此标题的永久链接">¶</a></h4>
+<p>在 MAC TO MAC直连时，需要配置fixed-link</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>eth1:<span class="w"> </span>eth1<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
+<span class="w">    </span>/*MAC,<span class="w"> </span>XPCS*/
+<span class="w">    </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0<span class="w"> </span>0x33100000<span class="w"> </span>0x0<span class="w"> </span>0x10000&gt;,
+<span class="w">         </span>&lt;0x0<span class="w"> </span>0x33280000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;<span class="p">;</span>
+<span class="w">    </span>phy-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sgmii"</span><span class="p">;</span>
+<span class="w">    </span>fixed-link<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="nv">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1000</span>&gt;<span class="p">;</span>
+<span class="w">        </span>full-duplex<span class="p">;</span>
+<span class="w">    </span><span class="o">}</span><span class="p">;</span>
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id7">
+<h3 id="id7"><span class="section-number">9.6.1.2. </span>命令介绍<a class="headerlink" href="#id7" title="此标题的永久链接">¶</a></h3>
+<ul class="simple">
+<li><p>mii: phy读写命令(C22协议)
+执行网络命令(如ping)后初始化网络接口，否则mdio命令会执行异常</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mii<span class="w"> </span>info<span class="w">   </span>&lt;addr&gt;<span class="w">                    </span>//display<span class="w"> </span>MII<span class="w"> </span>PHY<span class="w"> </span>info
+mii<span class="w"> </span><span class="nb">read</span><span class="w">   </span>&lt;addr&gt;<span class="w"> </span>&lt;reg&gt;<span class="w">              </span>//read<span class="w">  </span>MII<span class="w"> </span>PHY<span class="w"> </span>&lt;addr&gt;<span class="w"> </span>register<span class="w"> </span>&lt;reg&gt;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>mdio: phy读写命令(C45)</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mdio<span class="w"> </span>list<span class="w">                           </span>//List<span class="w"> </span>MDIO<span class="w"> </span>buses
+mdio<span class="w"> </span><span class="nb">read</span><span class="w"> </span>&lt;phydev&gt;<span class="w"> </span><span class="o">[</span>&lt;devad&gt;.<span class="o">]</span>&lt;reg&gt;<span class="w">  </span>//read<span class="w"> </span>PHY<span class="w"> </span>register<span class="w"> </span>at<span class="w"> </span>&lt;devad&gt;.&lt;reg&gt;
+</pre></div>
+</div>
+<ul>
+<li><p>md: 查看统计计数</p>
+<p>通过md命令读写寄存器查看报文统计计数用于调试</p>
+</li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>md<span class="o">[</span>.b,<span class="w"> </span>.w,<span class="w"> </span>.l,<span class="w"> </span>.q<span class="o">]</span><span class="w"> </span>address
+</pre></div>
+</div>
+</section>
+</section>
+<section id="linux-eth">
+<h2 id="linux-eth"><span class="section-number">9.6.2. </span>linux ETH 开发<a class="headerlink" href="#linux-eth" title="此标题的永久链接">¶</a></h2>
+<section id="dts">
+<h3 id="dts"><span class="section-number">9.6.2.1. </span>DTS配置<a class="headerlink" href="#dts" title="此标题的永久链接">¶</a></h3>
+<section id="sgmii">
+<h4 id="sgmii"><span class="section-number">9.6.2.1.1. </span>sgmii<a class="headerlink" href="#sgmii" title="此标题的永久链接">¶</a></h4>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ethernet0:<span class="w"> </span>ethernet@0x330f0000<span class="w"> </span><span class="o">{</span>
+<span class="w">   </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
+<span class="w">   </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,hobot_gmac"</span><span class="p">;</span>
+<span class="w">   </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span>0x330f0000<span class="w"> </span><span class="m">0</span><span class="w"> </span>0x10000&gt;,
+<span class="w">         </span>&lt;0x0<span class="w"> </span>0x33200000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;<span class="p">;</span>
+
+<span class="w">   </span>phy-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sgmii"</span><span class="p">;</span>
+<span class="w">   </span>hobot,managed<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sgmii-autoneg"</span><span class="p">;</span>
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>sgmii-autoneg：配置SGMII自协商。fixed-link以及上车不需要自协商配置，一般用于DEBUG网口或不支持强制配置SPEED的PHY</p>
+<p>phy-mode     ：与PHY的连接方式。</p>
+<p>SGMII J6X配置为MAC mode，switch/phy配置为PHY mode</p>
+</section>
+<section id="fixed-link">
+<h4 id="fixed-link"><span class="section-number">9.6.2.1.2. </span>fixed-link<a class="headerlink" href="#fixed-link" title="此标题的永久链接">¶</a></h4>
+<p>mac2mac的连接方式使用fixed-link配置</p>
+<ul class="simple">
+<li><p>子节点格式</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w">   </span>ethernet0:<span class="w"> </span>ethernet@0x330f0000<span class="w"> </span><span class="o">{</span>
+<span class="w">   </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
+<span class="w">   </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,hobot_gmac"</span><span class="p">;</span>
+<span class="w">   </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span>0x330f0000<span class="w"> </span><span class="m">0</span><span class="w"> </span>0x10000&gt;,
+<span class="w">         </span>&lt;0x0<span class="w"> </span>0x33200000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;<span class="p">;</span>
+<span class="w">   </span>phy-less<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0&gt;<span class="p">;</span>
+<span class="w">   </span>phy-handle<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>phy1&gt;<span class="p">;</span>
+<span class="w">   </span>phy-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sgmii"</span><span class="p">;</span>
+<span class="w">   </span>fixed-link<span class="w"> </span><span class="o">{</span>
+<span class="w">       </span><span class="nv">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1000</span>&gt;<span class="p">;</span>
+<span class="w">       </span>full-duplex<span class="p">;</span>
+<span class="w">   </span><span class="o">}</span><span class="p">;</span>
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>子节点包含如下属性：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>a. speed（整型，必须），表示链接速率，可以设置为10、100、1000
+
+b. full-duplex（布尔型，可选），表示双工方式，缺省是半双工方式。
+
+c. pause（布尔型，可选），表示是否使能pause，缺省禁止pause。
+
+d. asym-pause（布尔型，可选），表示是否使能asym-pause，缺省禁止asym-pause
+
+e. link-gpio（gpio-list，可选），表示是否可以读取 gpio 以确定链接是否已启动。
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h4 id="id8"><span class="section-number">9.6.2.1.3. </span>PHY复位<a class="headerlink" href="#id8" title="此标题的永久链接">¶</a></h4>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ethernet0:<span class="w"> </span>ethernet@0x330f0000<span class="w"> </span><span class="o">{</span>
+<span class="w">   </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
+<span class="w">   </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,hobot_gmac"</span><span class="p">;</span>
+<span class="w">   </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span>0x330f0000<span class="w"> </span><span class="m">0</span><span class="w"> </span>0x10000&gt;,
+<span class="w">         </span>&lt;0x0<span class="w"> </span>0x33200000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;<span class="p">;</span>
+<span class="w">   </span>phy-less<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0&gt;<span class="p">;</span>
+<span class="w">   </span>phy-handle<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>phy1&gt;<span class="p">;</span>
+<span class="w">   </span>phy-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sgmii"</span><span class="p">;</span>
+<span class="w">   </span>mdio<span class="w"> </span><span class="o">{</span>
+<span class="w">            </span><span class="c1">#address-cells = &lt;0x1&gt;;</span>
+<span class="w">            </span><span class="c1">#size-cells = &lt;0x0&gt;;</span>
+<span class="w">            </span><span class="nv">reset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>port1_a<span class="w"> </span><span class="m">12</span><span class="w"> </span>GPIO_ACTIVE_LOW&gt;<span class="p">;</span>
+<span class="w">            </span>reset-delay-us<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">30000</span>&gt;<span class="p">;</span>
+<span class="w">            </span>reset-post-delay-us<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">60000</span>&gt;<span class="p">;</span>
+<span class="w">            </span>phy1:<span class="w"> </span>phy@0xe<span class="w"> </span><span class="o">{</span>
+<span class="w">               </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"marvell,88E1512"</span>,<span class="s2">"ethernet-phy-ieee802.3-c22"</span><span class="p">;</span>
+<span class="w">               </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0xe&gt;<span class="p">;</span>
+<span class="w">            </span><span class="o">}</span>
+<span class="w">   </span><span class="o">}</span>
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>reset-delay-us：表示复位时间</p>
+<p>reset-post-delay-us：表示解复位后延时时间(phy从解复位到完成初始化的时间)</p>
+</section>
+<section id="id9">
+<h4 id="id9"><span class="section-number">9.6.2.1.4. </span>PHY其他配置<a class="headerlink" href="#id9" title="此标题的永久链接">¶</a></h4>
+<p>C22/C45协议</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ethernet0:<span class="w"> </span>ethernet@0x330f0000<span class="w"> </span><span class="o">{</span>
+<span class="w">   </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
+<span class="w">   </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,hobot_gmac"</span><span class="p">;</span>
+<span class="w">   </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span>0x330f0000<span class="w"> </span><span class="m">0</span><span class="w"> </span>0x10000&gt;,
+<span class="w">         </span>&lt;0x0<span class="w"> </span>0x33200000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;<span class="p">;</span>
+<span class="w">   </span>phy-less<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0&gt;<span class="p">;</span>
+<span class="w">   </span>phy-handle<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>phy1&gt;<span class="p">;</span>
+<span class="w">   </span>phy-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sgmii"</span><span class="p">;</span>
+<span class="w">   </span>mdio<span class="w"> </span><span class="o">{</span>
+<span class="w">            </span><span class="c1">#address-cells = &lt;0x1&gt;;</span>
+<span class="w">            </span><span class="c1">#size-cells = &lt;0x0&gt;;</span>
+<span class="w">            </span>phy1:<span class="w"> </span>phy@0<span class="w"> </span><span class="o">{</span>
+<span class="w">               </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ethernet-phy-ieee802.3-c45"</span><span class="p">;</span>
+<span class="w">               </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0&gt;<span class="p">;</span>
+<span class="w">            </span><span class="o">}</span>
+<span class="w">   </span><span class="o">}</span>
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>mdio compatible：ethernet-phy-ieee802.3-c45或ethernet-phy-ieee802.3-c22</p>
+</section>
+<section id="tso">
+<h4 id="tso"><span class="section-number">9.6.2.1.5. </span>tso<a class="headerlink" href="#tso" title="此标题的永久链接">¶</a></h4>
+<p>注释掉“hobot，tso” 关闭TSO功能。TSO开启后，GSO(Generic Segmentation
+Offload)会自动开启</p>
+</section>
+</section>
+<section id="id10">
+<h3 id="id10"><span class="section-number">9.6.2.2. </span>常用命令介绍<a class="headerlink" href="#id10" title="此标题的永久链接">¶</a></h3>
+<section id="ethtool">
+<h4 id="ethtool"><span class="section-number">9.6.2.2.1. </span>ethtool<a class="headerlink" href="#ethtool" title="此标题的永久链接">¶</a></h4>
+<p>ethtool: 查看统计计数，设置PHY等</p>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ethtool<span class="w"> </span>–S<span class="w"> </span>eth1
+</pre></div>
+</div>
+</section>
+<section id="vconfig">
+<h4 id="vconfig"><span class="section-number">9.6.2.2.2. </span>vconfig<a class="headerlink" href="#vconfig" title="此标题的永久链接">¶</a></h4>
+<p>vconfig: 配置vlan（可用ip命令代替） 测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>vconfig<span class="w"> </span>add<span class="w"> </span>eth0<span class="w"> </span><span class="m">3</span>
+</pre></div>
+</div>
+</section>
+<section id="iperf3">
+<h4 id="iperf3"><span class="section-number">9.6.2.2.3. </span>iperf3<a class="headerlink" href="#iperf3" title="此标题的永久链接">¶</a></h4>
+<p>iperf3: 带宽、丢包等测试</p>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>server:<span class="w"> </span>iperf3<span class="w"> </span>–s
+client<span class="w"> </span>tcp:<span class="w"> </span>iperf3<span class="w"> </span>–c<span class="w"> </span>serverip<span class="w"> </span>–t<span class="w"> </span><span class="m">60</span>
+client<span class="w"> </span>udp:<span class="w"> </span>iperf3<span class="w"> </span>–c<span class="w"> </span>serverip<span class="w"> </span>–u<span class="w"> </span>–b<span class="w"> </span>1G<span class="w"> </span>–l<span class="w"> </span>8K<span class="w"> </span>–t<span class="w"> </span><span class="m">60</span>
+</pre></div>
+</div>
+</section>
+<section id="tcpdump">
+<h4 id="tcpdump"><span class="section-number">9.6.2.2.4. </span>tcpdump<a class="headerlink" href="#tcpdump" title="此标题的永久链接">¶</a></h4>
+<p>tcpdump: 抓包</p>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tcpdump<span class="w"> </span>–i<span class="w"> </span>eth1<span class="w"> </span>–e<span class="w"> </span>--过滤报文并输出到终端
+tcpdump<span class="w"> </span>–i<span class="w"> </span>eth1<span class="w"> </span>–w<span class="w"> </span>eth1.pcap<span class="w"> </span>--<span class="w"> </span>过滤报文保存到文档，可以用wireshark分析
+</pre></div>
+</div>
+</section>
+<section id="phytool">
+<h4 id="phytool"><span class="section-number">9.6.2.2.5. </span>phytool<a class="headerlink" href="#phytool" title="此标题的永久链接">¶</a></h4>
+<p>phytool: 读取/设置 c22/c45 phy寄存器</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ADDR<span class="w"> </span>:<span class="o">=</span><span class="w"> </span>C22<span class="w"> </span><span class="p">|</span><span class="w"> </span>C45
+C22<span class="w"> </span>:<span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span>-0x1f&gt;
+C45<span class="w"> </span>:<span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span>-0x1f&gt;:&lt;<span class="m">0</span>-0x1f&gt;
+</pre></div>
+</div>
+<p>格式：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phytool<span class="w"> </span><span class="nb">read</span><span class="w"> </span>IFACE/ADDR/REG
+phytool<span class="w"> </span>write<span class="w"> </span>IFACE/ADDR/REG<span class="w"> </span>&lt;<span class="m">0</span>-0xffff&gt;
+</pre></div>
+</div>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>phytool<span class="w"> </span><span class="nb">read</span><span class="w"> </span>eth0/0x7:1/2
+0x002b
+
+root@hobot:~#<span class="w"> </span>phytool<span class="w"> </span><span class="nb">read</span><span class="w"> </span>eth1/0xE/2
+0x0141
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+</section>
+<section id="eth-phc">
+<h1 id="eth-phc"><span class="section-number">9.7. </span>ETH PHC<a class="headerlink" href="#eth-phc" title="此标题的永久链接">¶</a></h1>
+<section id="pps">
+<h2 id="pps"><span class="section-number">9.7.1. </span>PPS<a class="headerlink" href="#pps" title="此标题的永久链接">¶</a></h2>
+<section id="pps-in">
+<h3 id="pps-in"><span class="section-number">9.7.1.1. </span>PPS in<a class="headerlink" href="#pps-in" title="此标题的永久链接">¶</a></h3>
+<p>pps in用于以太网PHC时间的snapshot的触发源。</p>
+</section>
+<section id="pps-out">
+<h3 id="pps-out"><span class="section-number">9.7.1.2. </span>PPS out<a class="headerlink" href="#pps-out" title="此标题的永久链接">¶</a></h3>
+<p>Eth pps只支持单个pps out;</p>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ethtool<span class="w"> </span>hobot_gmac<span class="w"> </span>--set-flex-pps<span class="w"> </span>eth0<span class="w"> </span>index<span class="w"> </span><span class="m">0</span><span class="w"> </span>fpps<span class="w"> </span>on<span class="w"> </span>interval<span class="w"> </span><span class="m">1000000000</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="phc-snapshot">
+<h2 id="phc-snapshot"><span class="section-number">9.7.2. </span>PHC snapshot<a class="headerlink" href="#phc-snapshot" title="此标题的永久链接">¶</a></h2>
+<p>获取phc snapshot时间，用于计算时间差</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>函数调用</p></td>
+<td><p>功能</p></td>
+</tr>
+<tr class="row-even"><td><p>phcfd = open(“/dev/ptp0”, O_RDWR);</p></td>
+<td><p>打开PHC设备</p></td>
+</tr>
+<tr class="row-odd"><td><p>struct ptp_extts_request extts_request;</p>
+<p>extts_request.index = phc_snapshot_source;</p>
+<p>extts_request.flags = PTP_ENABLE_FEATURE;</p>
+<p>ioctl(phcfd, PTP_EXTTS_REQUEST, &amp;extts_request);</p>
+</td>
+<td><p>设置PHC的snapshot源</p></td>
+</tr>
+<tr class="row-even"><td><p>struct ptp_extts_event event;</p>
+<p>read(phcfd, &amp;event, sizeof(event));</p>
+<p>phctime-&gt;tv_sec = event.t.sec;</p>
+<p>phctime-&gt;tv_nsec = event.t.nsec;</p>
+</td>
+<td><p>获取PHC时间</p></td>
+</tr>
+<tr class="row-odd"><td><p>clockadj_step(FD_TO_CLOCKID(phcfd), offset);</p></td>
+<td><p>设置PHC时间，这个执行完毕，PHC时间会被加上offset</p></td>
+</tr>
+<tr class="row-even"><td><p>close(phcfd )</p></td>
+<td><p>关闭PHC设备</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="gptp">
+<h2 id="gptp"><span class="section-number">9.7.3. </span>时间同步gptp<a class="headerlink" href="#gptp" title="此标题的永久链接">¶</a></h2>
+<section id="id11">
+<h3 id="id11"><span class="section-number">9.7.3.1. </span>应用层接口<a class="headerlink" href="#id11" title="此标题的永久链接">¶</a></h3>
+<img alt="../../_images/image261.jpg" src="../../_images/image261.jpg"/>
+</section>
+<section id="id12">
+<h3 id="id12"><span class="section-number">9.7.3.2. </span>时间同步步骤<a class="headerlink" href="#id12" title="此标题的永久链接">¶</a></h3>
+<section id="master">
+<h4 id="master"><span class="section-number">9.7.3.2.1. </span>Master<a class="headerlink" href="#master" title="此标题的永久链接">¶</a></h4>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ptp4l<span class="w"> </span>-P<span class="w"> </span>-H<span class="w"> </span>-2<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-p<span class="w"> </span>/dev/ptp0<span class="w"> </span>-m
+</pre></div>
+</div>
+</section>
+<section id="slave">
+<h4 id="slave"><span class="section-number">9.7.3.2.2. </span>slave<a class="headerlink" href="#slave" title="此标题的永久链接">¶</a></h4>
+<p>测试命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ptp4l<span class="w"> </span>-P<span class="w"> </span>-H<span class="w"> </span>-2<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-p<span class="w"> </span>/dev/ptp0<span class="w"> </span>-m<span class="w"> </span>-s<span class="w"> </span>-l<span class="w"> </span><span class="m">7</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h4 id="id13"><span class="section-number">9.7.3.2.3. </span>其他<a class="headerlink" href="#id13" title="此标题的永久链接">¶</a></h4>
+<p>更详细配置参见第三方工具linuxptp源码中的
+automotive-master.cfg，automotive-slave.cfg，比如减少ptp同步完成时间</p>
+</section>
+</section>
+</section>
+</section>
+<section id="tsn">
+<h1 id="tsn"><span class="section-number">9.8. </span>TSN<a class="headerlink" href="#tsn" title="此标题的永久链接">¶</a></h1>
+<section id="id14">
+<h2 id="id14"><span class="section-number">9.8.1. </span>基本概念<a class="headerlink" href="#id14" title="此标题的永久链接">¶</a></h2>
+<section id="id15">
+<h3 id="id15"><span class="section-number">9.8.1.1. </span>TSN组成<a class="headerlink" href="#id15" title="此标题的永久链接">¶</a></h3>
+<p>TSN由一系列技术标准构成，其主要分为时钟同步、数据调度（即整形器）以及系统配置三个部分相关通用标准</p>
+</section>
+<section id="tsn-vlan">
+<h3 id="tsn-vlan"><span class="section-number">9.8.1.2. </span>TSN-VLAN<a class="headerlink" href="#tsn-vlan" title="此标题的永久链接">¶</a></h3>
+<p>TSN在IEEE 802.1Q仅指ISO/OSI参考模型的第二层数据链路层的标准。</p>
+<p>TSN是IEEE
+802.1Q标准的VLAN，该标准在标准以太网帧中插入4个字节用于定义其特征，TSN的标签位定义下图所示：</p>
+<img alt="../../_images/image151.png" src="../../_images/image151.png"/>
+<p>对TSN网络而言，不同优先级或服务等级（class of
+service，CoS）的服务对应上图中的PCP码。优先级代码（prioritycode
+point，PCP）由3位代码构成；3位PCP码定义了0（最低）～7（最高）这8个优先级，传输类型分别对应
+基础、最大努力、卓越努力、严苛应用、延时和抖动小于100ms的视频、延时和抖动小于10ms的音频、内部网络控制、网络控制。</p>
+</section>
+</section>
+<section id="id16">
+<h2 id="id16"><span class="section-number">9.8.2. </span>多列队<a class="headerlink" href="#id16" title="此标题的永久链接">¶</a></h2>
+<p>VLAN优先级以及多个协议需要多个队列来承接，多队列是实现TSN的基础。数据包与队列的映射关系由网卡驱动中的ndo_select_queue方法实现。</p>
+</section>
+<section id="id17">
+<h2 id="id17"><span class="section-number">9.8.3. </span>数据调度（整形器）<a class="headerlink" href="#id17" title="此标题的永久链接">¶</a></h2>
+<section id="cbs-ieee-802-1-qav">
+<h3 id="cbs-ieee-802-1-qav"><span class="section-number">9.8.3.1. </span>基于信用的整形器机制（CBS）（IEEE 802.1-Qav）<a class="headerlink" href="#cbs-ieee-802-1-qav" title="此标题的永久链接">¶</a></h3>
+<p>每个队列设置一定的信用值，根据信用值对应带宽，CBS将队列分为Class
+A（Tight delay bound）和Class B（Loose delay bound）。</p>
+</section>
+<section id="est-ieee-802-1qbv-2015">
+<h3 id="est-ieee-802-1qbv-2015"><span class="section-number">9.8.3.2. </span>增强型整形机制（ EST）（IEEE 802.1Qbv-2015）<a class="headerlink" href="#est-ieee-802-1qbv-2015" title="此标题的永久链接">¶</a></h3>
+<p>EST由IEEE 802.1Qbv定义，也叫TAS（Time Awareness
+Shaper）。是基于预先设定的周期性门控制列表，动态地为出口队列提供开/关控制的机制。Qbv定义了一个时间窗口，是一个时间触发型网络（Time-trigged），这个窗口在这个机制中是被预先确定的，同时这个门控制列表被周期性的扫描，并按预先定义的次序为不同的队列开放传输端口。</p>
+<img alt="../../_images/image16.jpg" src="../../_images/image16.jpg"/>
+<p>IEEE
+802.1Qbv规范的框图，说明了门控制列表如何根据为每个事件提供的时间表来管理门关闭（C-close）和打开（O-open）事件。</p>
+<p>GCL有以下两部分:</p>
+<p>时间间隔：定义时间，以纳秒为单位，在从列表中读取下一个门控制项之前，门控制项是有效的。</p>
+<p>门控：定义每个TC的门的逻辑1表示的开（O-open）或逻辑0表示的关（C-close）状态。</p>
+</section>
+<section id="fpe-ieee-802-1qbu-2016">
+<h3 id="fpe-ieee-802-1qbu-2016"><span class="section-number">9.8.3.3. </span>帧抢占（ FPE）（IEEE 802.1Qbu-2016）<a class="headerlink" href="#fpe-ieee-802-1qbu-2016" title="此标题的永久链接">¶</a></h3>
+<p>为了解决EST的保护带宽的浪费以及优先级反转问题，引入了抢占标准。因此，TSN的802.1Qbu和IEEE
+802.3工作组共同开发了IEEE
+802.3br，即可抢占式MAC机制，由可被抢占MAC（pMAC-Preemptable
+MAC）和快速MAC（eMAC-express
+MAC）组成。pMAC可以被eMAC抢占。通过抢占，保护带宽可以被减少至最短低优先级帧片段。</p>
+<img alt="../../_images/image172.png" src="../../_images/image172.png"/>
+<p>Note: 由于抢占改变了帧的格式，所以对接交换机时也需要对端支持FPE.</p>
+</section>
+<section id="id18">
+<h3 id="id18"><span class="section-number">9.8.3.4. </span>配置验证<a class="headerlink" href="#id18" title="此标题的永久链接">¶</a></h3>
+<section id="tc">
+<h4 id="tc"><span class="section-number">9.8.3.4.1. </span>tc<a class="headerlink" href="#tc" title="此标题的永久链接">¶</a></h4>
+<p>linux自带高级流控，用于Linux内核的流量控制，当带offload参数时会由硬件网卡来完成。</p>
+<p>支持如下几种方式：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>SHAPING（限制）、 SCHEDULING（调度）、POLICING（策略）、DROPPING（丢弃）
+</pre></div>
+</div>
+<p><strong>CBS</strong></p>
+<ul>
+<li><p>命令格式：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tc<span class="w"> </span>qdisc<span class="w"> </span>...<span class="w"> </span>dev<span class="w"> </span>dev<span class="w"> </span>parent<span class="w"> </span>classid<span class="w"> </span><span class="o">[</span><span class="w"> </span>handle<span class="w"> </span>major:<span class="w"> </span><span class="o">]</span><span class="w"> </span>cbs<span class="w"> </span>idleslope<span class="w"> </span>&lt;idleslope&gt;<span class="w"> </span>sendslope<span class="w"> </span>&lt;sendslope&gt;<span class="w"> </span>hicredit<span class="w"> </span>&lt;hicredit&gt;<span class="w"> </span>locredit<span class="w"> </span>&lt;locredit&gt;<span class="w"> </span><span class="o">[</span><span class="w"> </span>offload<span class="w"> </span><span class="m">0</span><span class="p">|</span><span class="m">1</span><span class="w"> </span><span class="o">]</span>
+</pre></div>
+</div>
+</li>
+<li><p>验证：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>//配置CBS<span class="w"> </span>qdisc，将队列1的带宽设置为<span class="w"> </span>40Mbps，测试带宽
+root@hobot:~#<span class="w"> </span>tc<span class="w"> </span>qdisc<span class="w"> </span>add<span class="w"> </span>dev<span class="w"> </span>eth1<span class="w"> </span>parent<span class="w"> </span>root<span class="w"> </span>handle<span class="w"> </span><span class="m">6666</span><span class="w"> </span>mqprio<span class="w"> </span>num_tc<span class="w"> </span><span class="m">2</span><span class="w"> </span>map<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>queues<span class="w"> </span><span class="m">1</span>@0<span class="w"> </span><span class="m">1</span>@1<span class="w"> </span>hw<span class="w"> </span><span class="m">0</span>
+
+root@hobot:~#<span class="w"> </span>tc<span class="w"> </span>qdisc<span class="w"> </span>replace<span class="w"> </span>dev<span class="w"> </span>eth1<span class="w"> </span>parent<span class="w"> </span><span class="m">6666</span>:2<span class="w"> </span>cbs<span class="w"> </span>idleslope<span class="w"> </span><span class="m">40000</span><span class="w"> </span>sendslope<span class="w"> </span>-960000<span class="w"> </span>hicredit<span class="w"> </span><span class="m">60</span><span class="w"> </span>locredit<span class="w"> </span>-1440<span class="w"> </span>offload<span class="w"> </span><span class="m">1</span>
+
+root@hobot:~#<span class="w"> </span>tperf<span class="w"> </span>eth1<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="m">1</span>
+sending<span class="w"> </span><span class="m">10000</span><span class="w"> </span>packets:<span class="w"> </span><span class="nv">prio</span><span class="o">=</span>0x1<span class="w"> </span><span class="o">(</span>class<span class="w"> </span>B<span class="o">)</span>
+<span class="m">10000</span><span class="w"> </span>packets:<span class="w"> </span><span class="m">9</span>.708405<span class="w"> </span>MB<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">2044712</span><span class="w"> </span>us
+<span class="m">39</span>.829567<span class="w"> </span>Mbps
+</pre></div>
+</div>
+</li>
+</ul>
+<p><strong>EST</strong></p>
+<ul>
+<li><p>命令格式：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tc<span class="w"> </span>qdisc<span class="w"> </span>...<span class="w"> </span>dev<span class="w"> </span>dev<span class="w"> </span>parent<span class="w"> </span>classid<span class="w"> </span><span class="o">[</span><span class="w"> </span>handle<span class="w"> </span>major:<span class="w"> </span><span class="o">]</span><span class="w"> </span>taprio<span class="w"> </span>num_tc<span class="w"> </span>tsc<span class="w">  </span>map<span class="w"> </span>P0<span class="w"> </span>P1<span class="w"> </span>P2<span class="w"> </span>...<span class="w">  </span>queues<span class="w"> </span>count1@offset1<span class="w"> </span>count2@offset2<span class="w"> </span>...<span class="w">  </span>base-time<span class="w"> </span>base-time<span class="w"> </span>clockid<span class="w"> </span>clockid
+sched-entry<span class="w"> </span>&lt;<span class="nb">command</span><span class="w"> </span><span class="m">1</span>&gt;<span class="w"> </span>&lt;gate<span class="w"> </span>mask<span class="w"> </span><span class="m">1</span>&gt;<span class="w"> </span>&lt;interval<span class="w"> </span><span class="m">1</span>&gt;
+sched-entry<span class="w"> </span>&lt;<span class="nb">command</span><span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>&lt;gate<span class="w"> </span>mask<span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>&lt;interval<span class="w"> </span><span class="m">2</span>&gt;
+sched-entry<span class="w"> </span>&lt;<span class="nb">command</span><span class="w"> </span><span class="m">3</span>&gt;<span class="w"> </span>&lt;gate<span class="w"> </span>mask<span class="w"> </span><span class="m">3</span>&gt;<span class="w"> </span>&lt;interval<span class="w"> </span><span class="m">3</span>&gt;
+sched-entry<span class="w"> </span>&lt;<span class="nb">command</span><span class="w"> </span>N&gt;<span class="w"> </span>&lt;gate<span class="w"> </span>mask<span class="w"> </span>N&gt;<span class="w"> </span>&lt;interval<span class="w"> </span>N&gt;
+...
+flags<span class="w">  </span>number
+</pre></div>
+</div>
+</li>
+<li><p>验证：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>//队列3每100ms循环发送一次，一次发送10ms
+root@hobot:~#<span class="w"> </span>ptp4l<span class="w"> </span>-P<span class="w"> </span>-H<span class="w"> </span>-2<span class="w"> </span>-i<span class="w"> </span>eth1<span class="w"> </span>-p<span class="w"> </span>/dev/ptp1<span class="w"> </span>-m<span class="w"> </span><span class="p">&amp;</span>
+
+root@hobot:~#<span class="w"> </span>tc<span class="w"> </span>qdisc<span class="w"> </span>replace<span class="w"> </span>dev<span class="w"> </span>eth1<span class="w"> </span>parent<span class="w"> </span>root<span class="w"> </span>handle<span class="w"> </span><span class="m">100</span><span class="w"> </span>taprio<span class="w"> </span>num_tc<span class="w"> </span><span class="m">4</span><span class="w"> </span>map<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span>queues<span class="w"> </span><span class="m">1</span>@0<span class="w"> </span><span class="m">1</span>@1<span class="w"> </span><span class="m">1</span>@2<span class="w"> </span><span class="m">1</span>@3<span class="w"> </span>base-time<span class="w"> </span><span class="m">1000</span><span class="w"> </span>sched-entry<span class="w"> </span>S<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">10000000</span><span class="w"> </span>sched-entry<span class="w"> </span>S<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">10000000</span><span class="w"> </span>sched-entry<span class="w"> </span>S<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">10000000</span><span class="w"> </span>sched-entry<span class="w"> </span>S<span class="w"> </span><span class="m">0</span><span class="w">  </span><span class="m">10000000</span><span class="w"> </span>sched-entry<span class="w"> </span>S<span class="w"> </span><span class="m">0</span><span class="w">  </span><span class="m">10000000</span><span class="w"> </span>sched-entry<span class="w"> </span>S<span class="w"> </span><span class="m">0</span><span class="w">  </span><span class="m">10000000</span><span class="w"> </span>sched-entry<span class="w"> </span>S<span class="w"> </span><span class="m">0</span><span class="w">  </span><span class="m">10000000</span><span class="w"> </span>sched-entry<span class="w"> </span>S<span class="w"> </span><span class="m">0</span><span class="w">  </span><span class="m">10000000</span><span class="w"> </span>sched-entry<span class="w"> </span>S<span class="w"> </span><span class="m">0</span><span class="w">  </span><span class="m">10000000</span><span class="w"> </span>sched-entry<span class="w"> </span>S<span class="w"> </span><span class="m">0</span><span class="w">  </span><span class="m">10000000</span><span class="w"> </span>flags<span class="w"> </span><span class="m">2</span>
+
+root@hobot:~#<span class="w"> </span>tc<span class="w"> </span>qdisc<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>eth1
+qdisc<span class="w"> </span>taprio<span class="w"> </span><span class="m">100</span>:<span class="w"> </span>root<span class="w"> </span>refcnt<span class="w"> </span><span class="m">9</span><span class="w"> </span>tc<span class="w"> </span><span class="m">4</span><span class="w"> </span>map<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>
+queues<span class="w"> </span>offset<span class="w"> </span><span class="m">0</span><span class="w"> </span>count<span class="w"> </span><span class="m">1</span><span class="w"> </span>offset<span class="w"> </span><span class="m">1</span><span class="w"> </span>count<span class="w"> </span><span class="m">1</span><span class="w"> </span>offset<span class="w"> </span><span class="m">2</span><span class="w"> </span>count<span class="w"> </span><span class="m">1</span><span class="w"> </span>offset<span class="w"> </span><span class="m">3</span><span class="w"> </span>count<span class="w"> </span><span class="m">1</span>
+clockid<span class="w"> </span>invalid<span class="w"> </span>flags<span class="w"> </span>0x2<span class="w">       </span>base-time<span class="w"> </span><span class="m">1000</span><span class="w"> </span>cycle-time<span class="w"> </span><span class="m">100000000</span><span class="w"> </span>cycle-time-extension<span class="w"> </span><span class="m">0</span>
+<span class="w">      </span>index<span class="w"> </span><span class="m">0</span><span class="w"> </span>cmd<span class="w"> </span>S<span class="w"> </span>gatemask<span class="w"> </span>0x8<span class="w"> </span>interval<span class="w"> </span><span class="m">10000000</span>
+<span class="w">      </span>index<span class="w"> </span><span class="m">1</span><span class="w"> </span>cmd<span class="w"> </span>S<span class="w"> </span>gatemask<span class="w"> </span><span class="m">0</span><span class="w"> </span>interval<span class="w"> </span><span class="m">10000000</span>
+<span class="w">      </span>index<span class="w"> </span><span class="m">2</span><span class="w"> </span>cmd<span class="w"> </span>S<span class="w"> </span>gatemask<span class="w"> </span><span class="m">0</span><span class="w"> </span>interval<span class="w"> </span><span class="m">10000000</span>
+<span class="w">      </span>index<span class="w"> </span><span class="m">3</span><span class="w"> </span>cmd<span class="w"> </span>S<span class="w"> </span>gatemask<span class="w"> </span><span class="m">0</span><span class="w"> </span>interval<span class="w"> </span><span class="m">10000000</span>
+<span class="w">      </span>index<span class="w"> </span><span class="m">4</span><span class="w"> </span>cmd<span class="w"> </span>S<span class="w"> </span>gatemask<span class="w"> </span><span class="m">0</span><span class="w"> </span>interval<span class="w"> </span><span class="m">10000000</span>
+<span class="w">      </span>index<span class="w"> </span><span class="m">5</span><span class="w"> </span>cmd<span class="w"> </span>S<span class="w"> </span>gatemask<span class="w"> </span><span class="m">0</span><span class="w"> </span>interval<span class="w"> </span><span class="m">10000000</span>
+<span class="w">      </span>index<span class="w"> </span><span class="m">6</span><span class="w"> </span>cmd<span class="w"> </span>S<span class="w"> </span>gatemask<span class="w"> </span><span class="m">0</span><span class="w"> </span>interval<span class="w"> </span><span class="m">10000000</span>
+<span class="w">      </span>index<span class="w"> </span><span class="m">7</span><span class="w"> </span>cmd<span class="w"> </span>S<span class="w"> </span>gatemask<span class="w"> </span><span class="m">0</span><span class="w"> </span>interval<span class="w"> </span><span class="m">10000000</span>
+<span class="w">      </span>index<span class="w"> </span><span class="m">8</span><span class="w"> </span>cmd<span class="w"> </span>S<span class="w"> </span>gatemask<span class="w"> </span><span class="m">0</span><span class="w"> </span>interval<span class="w"> </span><span class="m">10000000</span>
+<span class="w">      </span>index<span class="w"> </span><span class="m">9</span><span class="w"> </span>cmd<span class="w"> </span>S<span class="w"> </span>gatemask<span class="w"> </span><span class="m">0</span><span class="w"> </span>interval<span class="w"> </span><span class="m">10000000</span>
+
+root@hobot:~#<span class="w"> </span>tperf<span class="w"> </span>eth1<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="m">3</span>
+sending<span class="w"> </span><span class="m">10000</span><span class="w"> </span>packets:<span class="w"> </span><span class="nv">prio</span><span class="o">=</span>0x3<span class="w"> </span><span class="o">(</span>class<span class="w"> </span>A<span class="o">)</span>
+<span class="m">10000</span><span class="w"> </span>packets:<span class="w"> </span><span class="m">9</span>.708405<span class="w"> </span>MB<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">896210</span><span class="w"> </span>us
+<span class="m">90</span>.871559<span class="w"> </span>Mbps
+</pre></div>
+</div>
+<p>wireshark抓包如下图：</p>
+<img alt="../../_images/image27.png" src="../../_images/image27.png"/>
+</li>
+</ul>
+</section>
+</section>
+</section>
+</section>
+<section id="id19">
+<h1 id="id19"><span class="section-number">9.9. </span>测试<a class="headerlink" href="#id19" title="此标题的永久链接">¶</a></h1>
+<section id="id20">
+<h2 id="id20"><span class="section-number">9.9.1. </span>功能测试<a class="headerlink" href="#id20" title="此标题的永久链接">¶</a></h2>
+<ul>
+<li><p>ping测试</p>
+<p>测试步骤：ping xx.xx.xx.xx</p>
+</li>
+<li><p>ssh</p>
+<p>测试步骤：ssh root@xx.xx.xx.xx</p>
+</li>
+</ul>
+</section>
+<section id="id21">
+<h2 id="id21"><span class="section-number">9.9.2. </span>稳定性测试<a class="headerlink" href="#id21" title="此标题的永久链接">¶</a></h2>
+<section id="reboot">
+<h3 id="reboot"><span class="section-number">9.9.2.1. </span>reboot测试<a class="headerlink" href="#reboot" title="此标题的永久链接">¶</a></h3>
+<p>测试步骤：secureCRT -&gt; 脚本 -&gt;执行-&gt;RebootScript.vbs</p>
+<p>参考RebootScript.vbs：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#$language = "VBScript"</span>
+<span class="c1">#$interface = "1.0"</span>
+
+crt.Screen.Synchronous<span class="w"> </span><span class="o">=</span><span class="w"> </span>True
+
+<span class="s1">' This automatically generated script may need to be</span>
+<span class="s1">'</span><span class="w"> </span>edited<span class="w"> </span><span class="k">in</span><span class="w"> </span>order<span class="w"> </span>to<span class="w"> </span>work<span class="w"> </span>correctly.
+
+Sub<span class="w"> </span>Main
+<span class="w">    </span>For<span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>To<span class="w"> </span><span class="m">1000</span>
+<span class="w">        </span>crt.Screen.Send<span class="w"> </span><span class="s2">"ping 192.168.1.10 -c 10"</span><span class="w"> </span><span class="p">&amp;</span><span class="w"> </span>chr<span class="o">(</span><span class="m">13</span><span class="o">)</span><span class="w">  </span><span class="s1">'IP根据硬件适配</span>
+<span class="s1">        crt.Screen.WaitForString "10 packets received"</span>
+<span class="s1">        crt.Screen.Send "reboot" &amp; chr(13)</span>
+<span class="s1">        crt.Screen.WaitForString "root@hobot"                '</span>WaitForString根据日志适配
+<span class="w">        </span>crt.Screen.Send<span class="w"> </span><span class="s2">"#++++++++++times:"</span><span class="w">  </span><span class="p">&amp;</span><span class="w"> </span>i<span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="s2">"++++++++++"</span><span class="w"> </span><span class="p">&amp;</span><span class="w"> </span>chr<span class="o">(</span><span class="m">13</span><span class="o">)</span>
+<span class="w">        </span>crt.Screen.Send<span class="w"> </span><span class="s2">"sleep 3"</span><span class="w"> </span><span class="p">&amp;</span><span class="w"> </span>chr<span class="o">(</span><span class="m">13</span><span class="o">)</span>
+<span class="w">    </span>Next
+End<span class="w"> </span>Sub
+</pre></div>
+</div>
+</section>
+<section id="id22">
+<h3 id="id22"><span class="section-number">9.9.2.2. </span>上下电测试<a class="headerlink" href="#id22" title="此标题的永久链接">¶</a></h3>
+<p>使用继电器进行循环上下电，检查J6X网络是否正常开启。</p>
+</section>
+<section id="iperf3-24">
+<h3 id="iperf3-24"><span class="section-number">9.9.2.3. </span>iperf3 24小时测试<a class="headerlink" href="#iperf3-24" title="此标题的永久链接">¶</a></h3>
+<section id="tcp">
+<h4 id="tcp"><span class="section-number">9.9.2.3.1. </span>tcp测试<a class="headerlink" href="#tcp" title="此标题的永久链接">¶</a></h4>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Server:iperf3<span class="w"> </span>-s
+Client:iperf3<span class="w"> </span>-c<span class="w"> </span>x.x.x.x<span class="w"> </span>-t<span class="w"> </span><span class="m">86400</span>
+</pre></div>
+</div>
+</section>
+<section id="udp">
+<h4 id="udp"><span class="section-number">9.9.2.3.2. </span>udp测试<a class="headerlink" href="#udp" title="此标题的永久链接">¶</a></h4>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Server:iperf3<span class="w"> </span>-s
+Client:iperf3<span class="w"> </span>-c<span class="w"> </span>x.x.x.x<span class="w"> </span>-t<span class="w"> </span><span class="m">86400</span><span class="w"> </span>-u<span class="w"> </span>-b<span class="w"> </span>1G<span class="w"> </span>-l<span class="w"> </span>8K
+</pre></div>
+</div>
+</section>
+</section>
+<section id="up-down">
+<h3 id="up-down"><span class="section-number">9.9.2.4. </span>up/down循环测试<a class="headerlink" href="#up-down" title="此标题的永久链接">¶</a></h3>
+<p>使用脚本循环up/down网卡，确保零失败，参考测试脚本如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/sh</span>
+<span class="nb">echo</span><span class="w"> </span><span class="m">14</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">7</span><span class="w"> </span>&gt;<span class="w"> </span>/proc/sys/kernel/printk
+<span class="nv">i</span><span class="o">=</span><span class="m">0</span>
+<span class="nv">times</span><span class="o">=</span><span class="m">10000000000000</span>
+ifconfig<span class="w"> </span>eth0<span class="w"> </span>down
+dmesg<span class="w"> </span>-c
+<span class="k">while</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$i</span><span class="w"> </span>-le<span class="w"> </span><span class="nv">$times</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="k">do</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"test times : </span><span class="nv">$i</span><span class="s2">"</span>
+<span class="w">    </span><span class="nv">i</span><span class="o">=</span><span class="k">$((</span><span class="nv">$i</span><span class="o">+</span><span class="m">1</span><span class="k">))</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"~~~~~new begin~~~~~"</span>
+<span class="w">    </span>ifconfig<span class="w"> </span>eth0<span class="w"> </span>up
+<span class="w">    </span>sleep<span class="w"> </span><span class="m">2</span>
+<span class="w">    </span><span class="nv">note</span><span class="o">=</span><span class="k">$(</span>dmesg<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"Link is Up"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$note</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>-ne<span class="w"> </span><span class="nv">$note</span><span class="w"> </span><span class="o">]</span>
+<span class="w">    </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"!!!error!!, while break!!!!"</span>
+<span class="w">        </span><span class="k">break</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">    </span>ifconfig<span class="w"> </span>eth0<span class="w"> </span>down
+<span class="k">done</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id23">
+<h2 id="id23"><span class="section-number">9.9.3. </span>性能测试分析<a class="headerlink" href="#id23" title="此标题的永久链接">¶</a></h2>
+<section id="id24">
+<h3 id="id24"><span class="section-number">9.9.3.1. </span>拓扑<a class="headerlink" href="#id24" title="此标题的永久链接">¶</a></h3>
+<p>J6_1 &lt;—–&gt; Switch &lt;—–&gt; J6_2</p>
+</section>
+<section id="napi">
+<h3 id="napi"><span class="section-number">9.9.3.2. </span>napi独立线程化<a class="headerlink" href="#napi" title="此标题的永久链接">¶</a></h3>
+<p>linux网络任务由ksoftirqd/n处理，默认任务优先级相对较低，独立后可提高CPU利用率以及TSN的相关的控制。丢包率在空负载的情况下可以达到0丢包，在大负载情况下可以通过规划项目整体任务的优先级达到性能平衡。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/class/net/eth0/threaded
+root@hobot:~#<span class="w"> </span>ps<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>napi
+<span class="m">1705</span><span class="w"> </span>root<span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>SW<span class="w"> </span><span class="o">[</span>napi/eth0-260<span class="o">]</span>
+<span class="m">1706</span><span class="w"> </span>root<span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>SW<span class="w"> </span><span class="o">[</span>napi/eth0-259<span class="o">]</span>
+<span class="m">1707</span><span class="w"> </span>root<span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>SW<span class="w"> </span><span class="o">[</span>napi/eth0-258<span class="o">]</span>
+<span class="m">1708</span><span class="w"> </span>root<span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>SW<span class="w"> </span><span class="o">[</span>napi/eth0-257<span class="o">]</span>
+<span class="m">1710</span><span class="w"> </span>root<span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">3584</span><span class="w"> </span>S<span class="w"> </span>grep<span class="w"> </span>napi
+root@hobot:~#<span class="w"> </span>iperf3<span class="w"> </span>-s
+-----------------------------------------------------------
+Server<span class="w"> </span>listening<span class="w"> </span>on<span class="w"> </span><span class="m">5201</span>
+-----------------------------------------------------------
+Accepted<span class="w"> </span>connection<span class="w"> </span>from<span class="w"> </span><span class="m">192</span>.168.1.249,<span class="w"> </span>port<span class="w"> </span><span class="m">58418</span>
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="nb">local</span><span class="w"> </span><span class="m">192</span>.168.1.249<span class="w"> </span>port<span class="w"> </span><span class="m">5201</span><span class="w"> </span>connected<span class="w"> </span>to<span class="w"> </span><span class="m">192</span>.168.1.249<span class="w"> </span>port<span class="w"> </span><span class="m">55021</span>
+<span class="o">[</span><span class="w"> </span>ID<span class="o">]</span><span class="w"> </span>Interval<span class="w"> </span>Transfer<span class="w"> </span>Bitrate<span class="w"> </span>Jitter<span class="w"> </span>Lost/Total<span class="w"> </span>Datagrams
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="m">0</span>.00-1.00<span class="w"> </span>sec<span class="w"> </span><span class="m">98</span>.0<span class="w"> </span>MBytes<span class="w"> </span><span class="m">822</span><span class="w"> </span>Mbits/sec<span class="w"> </span><span class="m">0</span>.022<span class="w"> </span>ms<span class="w"> </span><span class="m">0</span>/12544<span class="w"> </span><span class="o">(</span><span class="m">0</span>%<span class="o">)</span>
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="m">1</span>.00-2.00<span class="w"> </span>sec<span class="w"> </span><span class="m">108</span><span class="w"> </span>MBytes<span class="w"> </span><span class="m">907</span><span class="w"> </span>Mbits/sec<span class="w"> </span><span class="m">0</span>.015<span class="w"> </span>ms<span class="w"> </span><span class="m">0</span>/13841<span class="w"> </span><span class="o">(</span><span class="m">0</span>%<span class="o">)</span>
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="m">2</span>.00-3.00<span class="w"> </span>sec<span class="w"> </span><span class="m">103</span><span class="w"> </span>MBytes<span class="w"> </span><span class="m">865</span><span class="w"> </span>Mbits/sec<span class="w"> </span><span class="m">0</span>.019<span class="w"> </span>ms<span class="w"> </span><span class="m">0</span>/13200<span class="w"> </span><span class="o">(</span><span class="m">0</span>%<span class="o">)</span>
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="m">3</span>.00-4.00<span class="w"> </span>sec<span class="w"> </span><span class="m">113</span><span class="w"> </span>MBytes<span class="w"> </span><span class="m">947</span><span class="w"> </span>Mbits/sec<span class="w"> </span><span class="m">0</span>.019<span class="w"> </span>ms<span class="w"> </span><span class="m">0</span>/14452<span class="w"> </span><span class="o">(</span><span class="m">0</span>%<span class="o">)</span>
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="m">4</span>.00-5.00<span class="w"> </span>sec<span class="w"> </span><span class="m">114</span><span class="w"> </span>MBytes<span class="w"> </span><span class="m">956</span><span class="w"> </span>Mbits/sec<span class="w"> </span><span class="m">0</span>.023<span class="w"> </span>ms<span class="w"> </span><span class="m">0</span>/14586<span class="w"> </span><span class="o">(</span><span class="m">0</span>%<span class="o">)</span>
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="m">5</span>.00-6.00<span class="w"> </span>sec<span class="w"> </span><span class="m">111</span><span class="w"> </span>MBytes<span class="w"> </span><span class="m">931</span><span class="w"> </span>Mbits/sec<span class="w"> </span><span class="m">0</span>.028<span class="w"> </span>ms<span class="w"> </span><span class="m">0</span>/14211<span class="w"> </span><span class="o">(</span><span class="m">0</span>%<span class="o">)</span>
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="m">6</span>.00-7.00<span class="w"> </span>sec<span class="w"> </span><span class="m">114</span><span class="w"> </span>MBytes<span class="w"> </span><span class="m">953</span><span class="w"> </span>Mbits/sec<span class="w"> </span><span class="m">0</span>.020<span class="w"> </span>ms<span class="w"> </span><span class="m">0</span>/14539<span class="w"> </span><span class="o">(</span><span class="m">0</span>%<span class="o">)</span>
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="m">7</span>.00-8.00<span class="w"> </span>sec<span class="w"> </span><span class="m">105</span><span class="w"> </span>MBytes<span class="w"> </span><span class="m">879</span><span class="w"> </span>Mbits/sec<span class="w"> </span><span class="m">0</span>.018<span class="w"> </span>ms<span class="w"> </span><span class="m">0</span>/13410<span class="w"> </span><span class="o">(</span><span class="m">0</span>%<span class="o">)</span>
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="m">8</span>.00-9.00<span class="w"> </span>sec<span class="w"> </span><span class="m">112</span><span class="w"> </span>MBytes<span class="w"> </span><span class="m">939</span><span class="w"> </span>Mbits/sec<span class="w"> </span><span class="m">0</span>.016<span class="w"> </span>ms<span class="w"> </span><span class="m">0</span>/14331<span class="w"> </span><span class="o">(</span><span class="m">0</span>%<span class="o">)</span>
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="m">9</span>.00-10.00<span class="w"> </span>sec<span class="w"> </span><span class="m">113</span><span class="w"> </span>MBytes<span class="w"> </span><span class="m">946</span><span class="w"> </span>Mbits/sec<span class="w"> </span><span class="m">0</span>.024<span class="w"> </span>ms<span class="w"> </span><span class="m">0</span>/14429<span class="w"> </span><span class="o">(</span><span class="m">0</span>%<span class="o">)</span>
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="m">10</span>.00-10.00<span class="w"> </span>sec<span class="w"> </span><span class="m">112</span><span class="w"> </span>KBytes<span class="w"> </span><span class="m">947</span><span class="w"> </span>Mbits/sec<span class="w"> </span><span class="m">0</span>.033<span class="w"> </span>ms<span class="w"> </span><span class="m">0</span>/14<span class="w"> </span><span class="o">(</span><span class="m">0</span>%<span class="o">)</span>
+-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-<span class="w"> </span>-
+<span class="o">[</span><span class="w"> </span>ID<span class="o">]</span><span class="w"> </span>Interval<span class="w"> </span>Transfer<span class="w"> </span>Bitrate<span class="w"> </span>Jitter<span class="w"> </span>Lost/Total<span class="w"> </span>Datagrams
+<span class="o">[</span><span class="w"> </span><span class="m">5</span><span class="o">]</span><span class="w"> </span><span class="m">0</span>.00-10.00<span class="w"> </span>sec<span class="w"> </span><span class="m">1</span>.06<span class="w"> </span>GBytes<span class="w"> </span><span class="m">915</span><span class="w"> </span>Mbits/sec<span class="w"> </span><span class="m">0</span>.033<span class="w"> </span>ms<span class="w"> </span><span class="m">0</span>/139557<span class="w"> </span><span class="o">(</span><span class="m">0</span>%<span class="o">)</span><span class="w"> </span>receiver
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="debug">
+<h1 id="debug"><span class="section-number">9.10. </span>DEBUG<a class="headerlink" href="#debug" title="此标题的永久链接">¶</a></h1>
+<section id="log">
+<h2 id="log"><span class="section-number">9.10.1. </span>Log<a class="headerlink" href="#log" title="此标题的永久链接">¶</a></h2>
+<section id="id25">
+<h3 id="id25"><span class="section-number">9.10.1.1. </span>系统日志<a class="headerlink" href="#id25" title="此标题的永久链接">¶</a></h3>
+<p>dmesg、pstore日志分析</p>
+</section>
+<section id="id26">
+<h3 id="id26"><span class="section-number">9.10.1.2. </span>内存检查<a class="headerlink" href="#id26" title="此标题的永久链接">¶</a></h3>
+<p>检查内存是否有泄露导致网络包内存无法分配</p>
+</section>
+</section>
+<section id="ringbuf">
+<h2 id="ringbuf"><span class="section-number">9.10.2. </span>Ringbuf<a class="headerlink" href="#ringbuf" title="此标题的永久链接">¶</a></h2>
+<section id="tx-ringbuf">
+<h3 id="tx-ringbuf"><span class="section-number">9.10.2.1. </span>Tx ringbuf<a class="headerlink" href="#tx-ringbuf" title="此标题的永久链接">¶</a></h3>
+<p>查看/sys/class/net/&lt;interface&gt;/descriptors/dump_tx_desc</p>
+<p>举例：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/class/net/eth0/descriptors/dump_tx_desc
+cat<span class="w"> </span>/sys/class/net/eth1/descriptors/dump_tx_desc
+</pre></div>
+</div>
+</section>
+<section id="rx-ringbuf">
+<h3 id="rx-ringbuf"><span class="section-number">9.10.2.2. </span>Rx ringbuf<a class="headerlink" href="#rx-ringbuf" title="此标题的永久链接">¶</a></h3>
+<p>查看/sys/class/net/&lt;interface&gt;/descriptors/dump_rx_desc</p>
+<p>举例：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/class/net/eth0/descriptors/dump_rx_desc
+cat<span class="w"> </span>/sys/class/net/eth1/descriptors/dump_rx_desc
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id27">
+<h2 id="id27"><span class="section-number">9.10.3. </span>统计计数<a class="headerlink" href="#id27" title="此标题的永久链接">¶</a></h2>
+<p>ethtool -S &lt;interface&gt; 查看报文mmc统计信息，以及其他的统计信息</p>
+<p>netstat 查看协议栈相关的信息。如协议栈报文计数及tcp/udp状态信息等</p>
+</section>
+<section id="id28">
+<h2 id="id28"><span class="section-number">9.10.4. </span>开发常见问题排查<a class="headerlink" href="#id28" title="此标题的永久链接">¶</a></h2>
+<section id="eqos-dma-mode-swr-stuck">
+<h3 id="eqos-dma-mode-swr-stuck"><span class="section-number">9.10.4.1. </span>EQOS_DMA_MODE_SWR stuck<a class="headerlink" href="#eqos-dma-mode-swr-stuck" title="此标题的永久链接">¶</a></h3>
+<ul class="simple">
+<li><p>描述：emac软复位失败</p>
+<ol class="arabic simple">
+<li><p>uboot日志如下：EQOS_DMA_MODE_SWR stuck。</p></li>
+<li><p>linux日志：device or resource busy。dmesg日志如下：</p></li>
+</ol>
+</li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="w"> </span><span class="m">21</span>.720702<span class="o">]</span><span class="w"> </span>hobot_gmac<span class="w"> </span>330f0000.ethernet<span class="w"> </span>eth0:<span class="w"> </span>init_dma_engine:<span class="w"> </span>Failed<span class="w"> </span>to<span class="w"> </span>reset<span class="w"> </span>dma
+<span class="o">[</span><span class="w"> </span><span class="m">21</span>.720717<span class="o">]</span><span class="w"> </span>hobot_gmac<span class="w"> </span>330f0000.ethernet<span class="w"> </span>eth0:<span class="w"> </span>hw_setup,<span class="w"> </span>DMA<span class="w"> </span>engine<span class="w"> </span>initilization<span class="w"> </span>failed
+<span class="o">[</span><span class="w"> </span><span class="m">21</span>.720723<span class="o">]</span><span class="w"> </span>hobot_gmac<span class="w"> </span>330f0000.ethernet<span class="w"> </span>eth0:<span class="w"> </span>eth_netdev_open,<span class="w"> </span>Hw<span class="w"> </span>setup<span class="w"> </span>failed
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>故障排除</p>
+<ol class="arabic simple">
+<li><p>检查SGMII参考时钟是否提供，若使用内部时钟检查clock是否使能</p></li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="phy-link">
+<h3 id="phy-link"><span class="section-number">9.10.4.2. </span>phy link不上<a class="headerlink" href="#phy-link" title="此标题的永久链接">¶</a></h3>
+<p>故障排除</p>
+<ul class="simple">
+<li><p>使用mdio/mii/phytool命令能否正常读写phy寄存器</p></li>
+<li><p>检查PHY时钟、phy 复位、PHY供电等</p></li>
+<li><p>检查变压器等</p></li>
+</ul>
+</section>
+<section id="id29">
+<h3 id="id29"><span class="section-number">9.10.4.3. </span>发送异常<a class="headerlink" href="#id29" title="此标题的永久链接">¶</a></h3>
+<p>故障排除</p>
+<ul class="simple">
+<li><p>检查phy link是否UP</p></li>
+<li><p>检查工作模式（速率，双工等）</p></li>
+<li><p>确认transmit接口是否被调用</p></li>
+<li><p>确认发送统计计数</p></li>
+<li><p>对端查看是否错包等</p></li>
+<li><p>使用环回定位故障点</p></li>
+</ul>
+</section>
+<section id="id30">
+<h3 id="id30"><span class="section-number">9.10.4.4. </span>接收异常<a class="headerlink" href="#id30" title="此标题的永久链接">¶</a></h3>
+<p>故障排除</p>
+<ul class="simple">
+<li><p>测量phy tx时钟</p></li>
+<li><p>mac环回，若正常收包。可判定phy tx时钟 与 MAC rx接收配合问题</p></li>
+</ul>
+<p>查看是否有错包，如果有ECC错包可推断是信号质量问题</p>
+</section>
+<section id="id31">
+<h3 id="id31"><span class="section-number">9.10.4.5. </span>大量错包<a class="headerlink" href="#id31" title="此标题的永久链接">¶</a></h3>
+<p>故障排除</p>
+<ul class="simple">
+<li><p>检查clk是否符合要求</p></li>
+<li><p>条件允许的话，测下信号的眼图</p></li>
+<li><p>降速测试（100M或10M）</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="faq">
+<h1 id="faq"><span class="section-number">9.11. </span>FAQ<a class="headerlink" href="#faq" title="此标题的永久链接">¶</a></h1>
+<section id="id32">
+<h2 id="id32"><span class="section-number">9.11.1. </span>TSN<a class="headerlink" href="#id32" title="此标题的永久链接">¶</a></h2>
+<p>问：J6X支持哪些TSN标准？</p>
+<p>答：基于信用的整形器机制（credit-based shaper，CBS）(IEEE
+802.1-Qav)</p>
+<p>增强型整形机制（Enhancements to Scheduled Traffic，EST）（IEEE
+802.1Qbv-2015）</p>
+<p>帧抢占（Frame Preemption，FPE）（IEEE 802.1Qbu-2016）</p>
+</section>
+<section id="id33">
+<h2 id="id33"><span class="section-number">9.11.2. </span>PHY<a class="headerlink" href="#id33" title="此标题的永久链接">¶</a></h2>
+<p>问：J6适配过哪些PHY？</p>
+<p>答：Marvell 88E1512、Marvell 88Q2121、Marvell 88Q2220、TI dp83867。</p>
+</section>
+<section id="phcgptp">
+<h2 id="phcgptp"><span class="section-number">9.11.3. </span>PHC与gptp<a class="headerlink" href="#phcgptp" title="此标题的永久链接">¶</a></h2>
+<p>问：gptp 在同步的时候，会影响到 输出给lpwm的PPS吗</p>
+<p>答：使用fix mode,跟随秒进位输出PPS。可用于CAM/Lidar融合</p>
+</section>
+<section id="id34">
+<h2 id="id34"><span class="section-number">9.11.4. </span>网络环境<a class="headerlink" href="#id34" title="此标题的永久链接">¶</a></h2>
+<p>问：J6X无法ping通Windwons，Windwons可以ping通J6X</p>
+<p>答：检查Windwons的防火墙是否关闭，windwons自带防火墙如下图：</p>
+<img alt="../../_images/image241.png" src="../../_images/image241.png"/>
+<p>问：外部为什么可以ping通 J6X已经down掉的网口</p>
+<p>答：双网口时 Linux IP协议内部路由，非问题。可以通过如下命令关闭</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.conf.all.arp_ignore<span class="o">=</span><span class="m">1</span>
+sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.conf.all.arp_announce<span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</section>
+<section id="id35">
+<h2 id="id35"><span class="section-number">9.11.5. </span>uboot调试与升级<a class="headerlink" href="#id35" title="此标题的永久链接">¶</a></h2>
+<p>问：uboot网络自协商失败或协商成千兆后无法PING通</p>
+<p>答：检查网络是否线6类线。5类线或超5类线目前只能降速到100M。如果不降速PHY和对端可能在百兆或千兆之间切换，导致mac与phy之间的速率不匹配。</p>
+<p>问：uboot无法读写phy</p>
+<p>答：检查phy是否解复位，软件使用的mdio地址与硬件配置是否一致</p>
+<p>问：uboot升级失败（ping不通）</p>
+<p>答：检查IP的配置，serverip，使用小局域网或直连PC</p>
+<p>检查MAC的配置，配置命令参考 <a class="reference internal" href="#mac-address"><span class="std std-ref">MAC地址</span></a></p>
+<p>检查使用的网口是否为期望的网口</p>
+<p>检查网线是否为6类线，如果不是，在PC端降速到100M通信</p>
+<p>检查防火墙是否关闭</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="9. ETH量产指导手册"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">9. </span>ETH量产指导手册 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../pcie/index.html" title="10. PCIe使用指南"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">10. </span>PCIe使用指南 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

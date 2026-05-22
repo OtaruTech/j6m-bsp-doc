@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.1. 版本追溯</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="prev" title="1. v0.5.1" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#release_note/v0.5.1/release_note_v0.5.1" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.1. 版本追溯 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">发行说明</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>v0.5.1</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_mcalcdd/index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">发行说明</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. v0.5.1</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.1. 版本追溯 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.1. 版本追溯</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#release-note-v0-5-1-release-note-v0-5-1--page-root" class="md-nav__link">1.1. 版本追溯</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.2. 编译说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.3. 下载烧写说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.4. 工具说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#camera-tuning" class="md-nav__link">1.5. Camera Tuning工具说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.6. 主要变更说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.6.1. 重点更新</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.6.2. 新增功能</a>
+        </li>
+        <li class="md-nav__item"><a href="#bug" class="md-nav__link">1.6.3. 修复BUG</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.6.4. 已知问题</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#sdk" class="md-nav__link">1.7. SDK说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.7.1. SDK包说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#appsdk" class="md-nav__link">1.7.2. AppSDK说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#platform-sdk" class="md-nav__link">1.7.3. platform_sdk说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#img-packages" class="md-nav__link">1.7.4. img_packages说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-packages" class="md-nav__link">1.7.5. ota_packages说明</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">1.2. 编译说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">1.3. 下载烧写说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">1.4. 工具说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#camera-tuning" class="md-nav__link">1.5. Camera Tuning工具说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">1.6. 主要变更说明</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id6" class="md-nav__link">1.6.1. 重点更新</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id7" class="md-nav__link">1.6.2. 新增功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#bug" class="md-nav__link">1.6.3. 修复BUG</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id8" class="md-nav__link">1.6.4. 已知问题</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#sdk" class="md-nav__link">1.7. SDK说明</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id9" class="md-nav__link">1.7.1. SDK包说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#appsdk" class="md-nav__link">1.7.2. AppSDK说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#platform-sdk" class="md-nav__link">1.7.3. platform_sdk说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#img-packages" class="md-nav__link">1.7.4. img_packages说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ota-packages" class="md-nav__link">1.7.5. ota_packages说明</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#release-note-v0-5-1-release-note-v0-5-1--page-root" class="md-nav__link">1.1. 版本追溯</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.2. 编译说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.3. 下载烧写说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.4. 工具说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#camera-tuning" class="md-nav__link">1.5. Camera Tuning工具说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.6. 主要变更说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.6.1. 重点更新</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.6.2. 新增功能</a>
+        </li>
+        <li class="md-nav__item"><a href="#bug" class="md-nav__link">1.6.3. 修复BUG</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.6.4. 已知问题</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#sdk" class="md-nav__link">1.7. SDK说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.7.1. SDK包说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#appsdk" class="md-nav__link">1.7.2. AppSDK说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#platform-sdk" class="md-nav__link">1.7.3. platform_sdk说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#img-packages" class="md-nav__link">1.7.4. img_packages说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-packages" class="md-nav__link">1.7.5. ota_packages说明</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="release-note-v0-5-1-release-note-v0-5-1--page-root"><span class="section-number">1.1. </span>版本追溯<a class="headerlink" href="#release-note-v0-5-1-release-note-v0-5-1--page-root" title="此标题的永久链接">¶</a></h1>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>发布日期</p></th>
+<th class="head"><p>版本信息</p></th>
+<th class="head"><p>支持硬件平台</p></th>
+<th class="head"><p>关联信息</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>20240630</p></td>
+<td><p>版本号： v0.5.1</p>
+<p>XML： LNX-PL4.0-V0.5.1-fips.xml</p>
+<p>版本获取： repo init –depth=1 -u
+<a class="reference external" href="ssh:/">ssh:/</a>/&lt;username&gt;@10.9.12.42:29418/build/manifest
+-b rel-j6 -m LNX-PL4.0-V0.5.1-fips.xml</p>
+</td>
+<td><p>EVM-PCB-J6E-V1P0</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>MATRIX-PCB-J6M-V1P1</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>MATRIX-SIP-J6E-V1P1</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h1 id="id2"><span class="section-number">1.2. </span>编译说明<a class="headerlink" href="#id2" title="此标题的永久链接">¶</a></h1>
+<p>参看J6X系统软件开发手册 <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build.html"><span class="doc">Build与生成镜像</span></a></p>
+<dl>
+<dt>默认是编译国际密钥（fips）版本镜像。编译国密（oscca）版本镜像，需要在source envsetup.sh后执行以下脚本：</dt><dd><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'8,$s/xspicp_se.pkg/xspicp_nose.pkg/'</span><span class="w"> </span>device/horizon/j6/partition_config_files/sub_config/fpt.json
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'8,$s/ivt_se.pkg/ivt_nose.pkg/'</span><span class="w"> </span>device/horizon/j6/partition_config_files/sub_config/fpt.json
+<span class="nb">export</span><span class="w"> </span><span class="nv">PART_MISC_ENC_MODE</span><span class="o">=</span>oscca
+<span class="nb">export</span><span class="w"> </span><span class="nv">PART_KEYIMAGE_ENCRYPT_TYPE</span><span class="o">=</span>SM4-GCM
+<span class="nb">export</span><span class="w"> </span><span class="nv">PART_SBL_ENCRYPT_TYPE</span><span class="o">=</span>SM4-GCM
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/PART_KEYIMAGE_ENCRYPT_TYPE="aes128"/PART_KEYIMAGE_ENCRYPT_TYPE="SM4-GCM"/'</span><span class="w"> </span>.config
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/PART_SBL_ENCRYPT_TYPE="aes256"/PART_SBL_ENCRYPT_TYPE="SM4-GCM"/'</span><span class="w"> </span>.config
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/PART_MISC_ENC_MODE="fips"/PART_MISC_ENC_MODE="oscca"/'</span><span class="w"> </span>.config
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id3">
+<h1 id="id3"><span class="section-number">1.3. </span>下载烧写说明<a class="headerlink" href="#id3" title="此标题的永久链接">¶</a></h1>
+<p>参看J6X系统软件开发手册 <a class="reference internal" href="../../j6_sysdev/download/j6_sysdev_download.html"><span class="doc">刷写方案</span></a></p>
+<p>参看J6X升级工具使用指南 <a class="reference internal" href="../../pc_tools/download_tool/index.html"><span class="doc">J6X升级工具使用指南</span></a></p>
+<p>下载工具在dev-j6-tool-1.41.zip压缩包中，解压后路径是：windows_ui/navigation-win32-x64/。</p>
+<p>注意：下载工具解压后，运行路径中不能出现中文字符。</p>
+</section>
+<section id="id4">
+<h1 id="id4"><span class="section-number">1.4. </span>工具说明<a class="headerlink" href="#id4" title="此标题的永久链接">¶</a></h1>
+<p>参看J6X平台PC工具使用手册 <a class="reference internal" href="../../pc_tools/index.html"><span class="doc">J6X平台PC工具使用手册</span></a></p>
+</section>
+<section id="camera-tuning">
+<h1 id="camera-tuning"><span class="section-number">1.5. </span>Camera Tuning工具说明<a class="headerlink" href="#camera-tuning" title="此标题的永久链接">¶</a></h1>
+<p>参看摄像头调优工具 <a class="reference internal" href="../../pc_tools/tuning_tool/index.html"><span class="doc">摄像头调优工具</span></a></p>
+<p>hbplayer raw图显示将raw10/12/14/16压缩为raw8转rgb显示。</p>
+</section>
+<section id="id5">
+<h1 id="id5"><span class="section-number">1.6. </span>主要变更说明<a class="headerlink" href="#id5" title="此标题的永久链接">¶</a></h1>
+<section id="id6">
+<h2 id="id6"><span class="section-number">1.6.1. </span>重点更新<a class="headerlink" href="#id6" title="此标题的永久链接">¶</a></h2>
+<p>完成A核BOOT、OS、memory、BPU、VIN、VPS等关键驱动开发。完成M核BOOT、MCAL CDD、电源管理等基础功能开发。
+完成hbupdate等下载工具。以及对应以上完成功能的文档。
+可支持客户bringup、pre DV实验、关键功能调试、智驾应用基础联调。具体完成情况参见下表：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>A核基础软件功能</p></th>
+<th class="head"><p>子功能</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BOOT启动</p></td>
+<td><p>SPL 加载BL31</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>SPL 加载uboot</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>BL31启动uboot</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>uboot 加载 kernel rootfs启动，系统启动到console</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>uboot fastboot 支持从eth uart 或者usb烧录</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>系统支持从UFS或者eMMC两种介质启动</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>uboot支持LX board 适配</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>kernel支持LX board 适配，支持LX Board dtb</p></td>
+</tr>
+<tr class="row-even"><td><p>OS rootfs和基础库</p></td>
+<td><p>linux kernel 6.1 RT-patch</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>编译系统支持客户下载ubuntu 22.04制作rootfs</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>glibc v2.3X</p></td>
+</tr>
+<tr class="row-odd"><td><p>build</p></td>
+<td><p>arm gcc v11.4</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>支持OTA 下载包编译</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>支持disk image的制作</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>支持各个子系统软件版本号获取</p></td>
+</tr>
+<tr class="row-odd"><td><p>OTA</p></td>
+<td><p>ota tool支持all-in-one包升级emmc，ufs，nor 镜像</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>OTA hal</p></td>
+</tr>
+<tr class="row-odd"><td><p>memory 管理</p></td>
+<td><p>DDR： 支持12G memory layout</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>DDR： 支持客户使用的DDR参数（同内部Matrix）</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Hbmem：支持跨进程内部申请和访问</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>ION：支持物理设备（codec pym等）分配大量内存</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>SMMU：支持IO虚拟地址访问</p></td>
+</tr>
+<tr class="row-even"><td><p>SOC最小系统</p></td>
+<td><p>支持芯片ID读取</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>支持thermal读取</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>最小系统工作正常（cpu， timer， interrupt controller， DMA， RTC）</p></td>
+</tr>
+<tr class="row-odd"><td><p>存储</p></td>
+<td><p>支持emmc基础读写</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>支持UFS基础读写</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>支持EXT4文件系统</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>norflash主线分区和客户对齐</p></td>
+</tr>
+<tr class="row-odd"><td><p>时间同步</p></td>
+<td><p>支持eth pps 时间同步</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>满足客户要求的时间同步方案</p></td>
+</tr>
+<tr class="row-odd"><td><p>BPU</p></td>
+<td><p>基础BPU RISCV Firmware（二进制）</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>基础BPU host API</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>基础BPU host driver</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>支持BPU拉升负载压力到90%</p></td>
+</tr>
+<tr class="row-odd"><td><p>VIN（Camere接入）</p></td>
+<td><p>MIPI/CIM driver</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>支持客户的Camera Sensor/Serdes基础接入功能</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>支持Camera 帧率获取</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Camera接入支持自恢复功能</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>支持Camera系统诊断功能（基于客户使用的camera通路）</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>完整的Camera接入功能，包含诊断，自恢复，驱动，动态库</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>支持泊车鱼眼 emb data 接入</p></td>
+</tr>
+<tr class="row-even"><td><p>VPS</p></td>
+<td><p>数据通路基本接入可用，支持单路以及多路场景（包含ISP/PYM等模块功能）</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>PYM基本功能可用</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>ISP 基本功能可用</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>GDC 功能可用</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>支持ISP tunning环境部署</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>完整的CIM， ISP， GDC， PYM， STICTH功能支持（除诊断）</p></td>
+</tr>
+<tr class="row-even"><td><p>Display</p></td>
+<td><p>IDU 回环功能，支持1路前视，2路周视合并一路bypass</p></td>
+</tr>
+<tr class="row-odd"><td><p>网络</p></td>
+<td><p>Eth MAC driver</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>支持基础网络功能（ping scp tcp udp）</p></td>
+</tr>
+<tr class="row-odd"><td><p>低速总线</p></td>
+<td><p>I2C/UART功能正常，支持客户接入Camera GPS</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>GPIO PINCTRL 基础功能正常</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>支持uart打印</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>系统支持adb调试</p></td>
+</tr>
+<tr class="row-odd"><td><p>多媒体</p></td>
+<td><p>支持H264 H265编码</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>支持H264 H265解码</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>支持JPEG编解码</p></td>
+</tr>
+<tr class="row-even"><td><p>Log系统</p></td>
+<td><p>支持应用和kernel log存到log系统</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>完整的log分区管控功能</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>支持MCU bl31 log存到log系统</p></td>
+</tr>
+<tr class="row-odd"><td><p>电源管理</p></td>
+<td><p>支持main-domain下电</p></td>
+</tr>
+<tr class="row-even"><td><p>Sample</p></td>
+<td><p>Sensor接入演示（基于地平线开发板）</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>7V数据通路使用演示（基于地平线开发板）</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>编解码功能演示（基于地平线开发板）</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>基础内存库功能使用演示（基于地平线开发板）</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>IPC使用演示（A78和MCU）</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Diagnose Sample（A核）</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>GPS接入使用演示</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>CAN接入演示（A78和MCU）</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>时间同步使用演示（A78和MCU）</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>cgroup使用演示</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>GDC使用演示</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>IDU TX回环演示</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>STITCH图像拼接演示</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>PYM图像回灌演示</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>ACore ETH 收发包Sample</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>密码学算法使用示例</p></td>
+</tr>
+<tr class="row-even"><td><p>IPC</p></td>
+<td><p>IPC驱动</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>IPC HAL</p></td>
+</tr>
+<tr class="row-even"><td><p>工具</p></td>
+<td><p>hbupdate下载工具</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>camera tuning 工具（内部）</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>GDC调试工具</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hobotplayer（内部）</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>efuse烧录工具</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>老化测试工具</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>EOL产线测试工具</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>J6E功耗测试软件工具</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>M核基础功能</strong></p></td>
+<td><p><strong>子功能</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>MCU SDK运行环境</p></td>
+<td><p>MCU启动代码</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>参考链接脚本</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>参考编译选项</p></td>
+</tr>
+<tr class="row-even"><td><p>BOOT启动</p></td>
+<td><p>MCU 加载 SPL 启动A核</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>控制J6上电功能， PMIC配置</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>MCU clock默认配置正确</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCAL CDD</p></td>
+<td><p>CAN</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>flash</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>DIO</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Ethernet</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>GPT</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>I2C</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>IPC</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Port</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>SPI</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Uart</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Adc</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Crc</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Icu</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Pvt</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>RTC</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>CpuSys</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>BdIso</p></td>
+</tr>
+<tr class="row-even"><td><p>MCAL-CDD EB-TRESOS配置工具</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>MCU sample</p></td>
+<td><p>IPC使用演示（A78和MCU）</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>CAN接入演示（A78和MCU）</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>时间同步使用演示（A78和MCU）</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Diagnose Sample（A78和MCU）</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>高温关机Sample</p></td>
+</tr>
+<tr class="row-even"><td><p>LOG</p></td>
+<td><p>MCU log打印功能模块，需要提供一个宏开关可以关闭，建议走autosar det标准。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>信息安全</strong></p></td>
+<td><p><strong>子功能</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>密钥安全存储和使用 keyimage</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>加解密</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h2 id="id7"><span class="section-number">1.6.2. </span>新增功能<a class="headerlink" href="#id7" title="此标题的永久链接">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>需求编号</strong></p></th>
+<th class="head"><p><strong>模块</strong></p></th>
+<th class="head"><p><strong>功能描述</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>无</p></td>
+<td><p>无</p></td>
+<td><p>无</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bug">
+<h2 id="bug"><span class="section-number">1.6.3. </span>修复BUG<a class="headerlink" href="#bug" title="此标题的永久链接">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>BUG编号</strong></p></th>
+<th class="head"><p><strong>模块</strong></p></th>
+<th class="head"><p><strong>修复说明</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>无</p></td>
+<td><p>无</p></td>
+<td><p>无</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id8">
+<h2 id="id8"><span class="section-number">1.6.4. </span>已知问题<a class="headerlink" href="#id8" title="此标题的永久链接">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>BUG编号</strong></p></th>
+<th class="head"><p><strong>模块</strong></p></th>
+<th class="head"><p><strong>问题说明</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>J6X-729</p></td>
+<td><p>Codec</p></td>
+<td><p><strong>问题</strong></p>
+<p>H265/264 多路编解码后，有概率vpu挂死。</p>
+<p><strong>影响分析</strong></p>
+<p>循环反复start-stop测试出现此问题。常用场景长稳压测正常。</p>
+<p><strong>修复计划</strong></p>
+<p>下个版本修复。</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>J6X-1448</p></td>
+<td><p>MCU watchdog</p></td>
+<td><p><strong>问题</strong></p>
+<p>MCU wdg正常喂狗测试也会出现wdg重启，并且wdg重启中断的数量和Gpt喂狗中断的数量一致。</p>
+<p><strong>影响分析</strong></p>
+<p>由踩内存引起的问题，正常使用没问题，修改源码后，可能会暴露此问题。</p>
+<p><strong>修复计划</strong></p>
+<p>下个版本修复。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="sdk">
+<h1 id="sdk"><span class="section-number">1.7. </span>SDK说明<a class="headerlink" href="#sdk" title="此标题的永久链接">¶</a></h1>
+<p>内部释放产物，如果需要联系项目经理。</p>
+<section id="id9">
+<h2 id="id9"><span class="section-number">1.7.1. </span>SDK包说明<a class="headerlink" href="#id9" title="此标题的永久链接">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>目录或文件</strong></p></th>
+<th class="head"><p><strong>说明</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AppSDK/</p></td>
+<td><p>包含头库件，库和编译器，用于编译生成应用，生成的应用可以传到开发板上运行</p></td>
+</tr>
+<tr class="row-odd"><td><p>img_packages/</p></td>
+<td><p>各分区镜像包</p></td>
+</tr>
+<tr class="row-even"><td><p>ota_packages/</p></td>
+<td><p>ota镜像包</p></td>
+</tr>
+<tr class="row-odd"><td><p>tools/</p></td>
+<td><p>工具包</p></td>
+</tr>
+<tr class="row-even"><td><p>mcu/</p></td>
+<td><p>mcu镜像源</p></td>
+</tr>
+<tr class="row-odd"><td><p>symbols/</p></td>
+<td><p>调试符号表</p></td>
+</tr>
+<tr class="row-even"><td><p>xmodem_tools/</p></td>
+<td><p>用于支持从USB/UART启动到uboot， 使用xmodem_tools/out/j6e/evm/目录下的bin文件</p></td>
+</tr>
+<tr class="row-odd"><td><p>platform_sdk.7z</p></td>
+<td><p>platform_sdk包</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="appsdk">
+<h2 id="appsdk"><span class="section-number">1.7.2. </span>AppSDK说明<a class="headerlink" href="#appsdk" title="此标题的永久链接">¶</a></h2>
+<p>AppSDK/目录，包含头库件，库和编译器，用于编译生成应用，生成的应用可以传到开发板上运行。</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>deb包</strong></p></th>
+<th class="head"><p><strong>说明</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AppSDK/toolchain/aarch64-linux-hb-gcc_11.4.0_amd64.deb</p></td>
+<td><p>Acore SDK 编译工具链， 仅支持ubuntu 22.04服务器， 安装到当前目录： dpkg-deb -x aarch64-linux-hb-gcc_11.4.0_amd64.deb ./</p></td>
+</tr>
+<tr class="row-odd"><td><p>AppSDK/appuser/rootfs-sdk*.deb</p></td>
+<td><p>Acore SDK， roofs的头文件、库等文件， 安装到当前目录： dpkg-deb -x rootfs-sdk*.deb ./</p></td>
+</tr>
+<tr class="row-even"><td><p>AppSDK/appuser/hbrootfs-sdk*.deb</p></td>
+<td><p>Acore SDK， hobot rootfs的头文件、库等文件， 安装到当前目录： dpkg-deb -x hbrootfs-sdk*.deb ./</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="platform-sdk">
+<h2 id="platform-sdk"><span class="section-number">1.7.3. </span>platform_sdk说明<a class="headerlink" href="#platform-sdk" title="此标题的永久链接">¶</a></h2>
+<p>7z x platform_sdk.7z解压后， 有如下文件及目录：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>目录或文件</strong></p></th>
+<th class="head"><p><strong>说明</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>build_tools</p></td>
+<td><p>编译工具</p></td>
+</tr>
+<tr class="row-odd"><td><p>debian</p></td>
+<td><p>debian rootfs配置</p></td>
+</tr>
+<tr class="row-even"><td><p>device</p></td>
+<td><p>编译配置</p></td>
+</tr>
+<tr class="row-odd"><td><p>document</p></td>
+<td><p>文档</p></td>
+</tr>
+<tr class="row-even"><td><p>external</p></td>
+<td><p>第三方代码目录</p></td>
+</tr>
+<tr class="row-odd"><td><p>hbbin</p></td>
+<td><p>二进制文件</p></td>
+</tr>
+<tr class="row-even"><td><p>hbre</p></td>
+<td><p>部分用户库源码</p></td>
+</tr>
+<tr class="row-odd"><td><p>hobot-drivers</p></td>
+<td><p>hobot内核驱动源码</p></td>
+</tr>
+<tr class="row-even"><td><p>kernel</p></td>
+<td><p>kernel源码</p></td>
+</tr>
+<tr class="row-odd"><td><p>mcu</p></td>
+<td><p>部分mcu源码</p></td>
+</tr>
+<tr class="row-even"><td><p>prebuilts</p></td>
+<td><p>预编译的库和工具</p></td>
+</tr>
+<tr class="row-odd"><td><p>test</p></td>
+<td><p>samples示例源码</p></td>
+</tr>
+<tr class="row-even"><td><p>tools</p></td>
+<td><p>工具</p></td>
+</tr>
+<tr class="row-odd"><td><p>uboot</p></td>
+<td><p>uboot源码</p></td>
+</tr>
+<tr class="row-even"><td><p>vdsp</p></td>
+<td><p>vdsp源码</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="img-packages">
+<h2 id="img-packages"><span class="section-number">1.7.4. </span>img_packages说明<a class="headerlink" href="#img-packages" title="此标题的永久链接">¶</a></h2>
+<p>img_packages/目录，包含可以烧录到开发板的二进制镜像，有如下文件：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>镜像名字</strong></p></th>
+<th class="head"><p><strong>说明</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>flash_all.sh</p></td>
+<td><p>fastboot升级脚本</p></td>
+</tr>
+<tr class="row-odd"><td><p>j6e-gpt.json</p></td>
+<td><p>分区表配置文件</p></td>
+</tr>
+<tr class="row-even"><td><p>fpt.img</p></td>
+<td><p>secureboot norflash分区表镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>fpt_nose.img</p></td>
+<td><p>non-secureboot norflash分区表镜像</p></td>
+</tr>
+<tr class="row-even"><td><p>HSM_FW.img</p></td>
+<td><p>hsm镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>HSM_RCA.img</p></td>
+<td><p>secure证书镜像</p></td>
+</tr>
+<tr class="row-even"><td><p>keyimage.img</p></td>
+<td><p>keyimage镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCU_Cluster*.img</p></td>
+<td><p>各个硬件平台mcu镜像</p></td>
+</tr>
+<tr class="row-even"><td><p>SBL.img</p></td>
+<td><p>secureboot sbl镜像，用于启动scp、spl</p></td>
+</tr>
+<tr class="row-odd"><td><p>SBL_nose.img</p></td>
+<td><p>non-secureboot sbl镜像，用于启动scp、spl</p></td>
+</tr>
+<tr class="row-even"><td><p>ddrc.img</p></td>
+<td><p>ddrc镜像， 用于初始化ddr</p></td>
+</tr>
+<tr class="row-odd"><td><p>misc.img</p></td>
+<td><p>misc镜像， 用于默认a slot启动</p></td>
+</tr>
+<tr class="row-even"><td><p>scp.img</p></td>
+<td><p>Acore初始化power/clk镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>spl.img</p></td>
+<td><p>Acore启动镜像， 加载启动bl31/optee/uboot</p></td>
+</tr>
+<tr class="row-even"><td><p>gpt_main.img</p></td>
+<td><p>emmc gpt分区表镜像，用于emmc/ufs启动的分区表</p></td>
+</tr>
+<tr class="row-odd"><td><p>gpt_main_ufs.img</p></td>
+<td><p>ufs gpt分区表镜像，用于emmc/ufs启动的分区表</p></td>
+</tr>
+<tr class="row-even"><td><p>gpt_backup.img</p></td>
+<td><p>emmc gpt备份分区表镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>gpt_backup_ufs.img</p></td>
+<td><p>ufs gpt备份分区表镜像</p></td>
+</tr>
+<tr class="row-even"><td><p>bl31.img</p></td>
+<td><p>bl31镜像，初始化arm，gic和syscounter，处理security相关操作，管理power和clock等功能</p></td>
+</tr>
+<tr class="row-odd"><td><p>Acore_cfg.img</p></td>
+<td><p>Acore 配置文件镜像，包含bl31 dts</p></td>
+</tr>
+<tr class="row-even"><td><p>optee.img</p></td>
+<td><p>optee os镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>uboot.img</p></td>
+<td><p>bootloader，启动kernel</p></td>
+</tr>
+<tr class="row-even"><td><p>boot.img</p></td>
+<td><p>用于系统正常模式下的kernel镜像（image+dtb）</p></td>
+</tr>
+<tr class="row-odd"><td><p>vbmeta.img</p></td>
+<td><p>用于系统AVB启动校验的签名镜像</p></td>
+</tr>
+<tr class="row-even"><td><p>rootfs.cpio.gz</p></td>
+<td><p>recovery rootfs镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>system.img</p></td>
+<td><p>rootfs镜像</p></td>
+</tr>
+<tr class="row-even"><td><p>system_verity.img</p></td>
+<td><p>rootfs镜像校验信息镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>basesystem.img</p></td>
+<td><p>hobot工具和库的镜像</p></td>
+</tr>
+<tr class="row-even"><td><p>middleware.img</p></td>
+<td><p>软件中间件镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>app.img</p></td>
+<td><p>sample镜像</p></td>
+</tr>
+<tr class="row-even"><td><p>cmd_load_hsmfw</p></td>
+<td><p>dfu启动hsm相关固件</p></td>
+</tr>
+<tr class="row-odd"><td><p>cmd_exit_hsmfw</p></td>
+<td><p>dfu启动hsm相关固件</p></td>
+</tr>
+<tr class="row-even"><td><p>hsmfw_se.pkg</p></td>
+<td><p>dfu启动hsm相关固件</p></td>
+</tr>
+<tr class="row-odd"><td><p>recovery_img/*</p></td>
+<td><p>recovery镜像</p></td>
+</tr>
+<tr class="row-even"><td><p>disk/flash_disk*</p></td>
+<td><p>flash disk镜像， 用于整烧nor flash. 带有nonsec的是nonsecure镜像， 不带有nonsec的是secure镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>ota_signed_img/*</p></td>
+<td><p>经过签名的nor flash镜像</p></td>
+</tr>
+<tr class="row-even"><td><p>ota_tools/*</p></td>
+<td><p>ota升级程序等</p></td>
+</tr>
+<tr class="row-odd"><td><p>provision_tool/*</p></td>
+<td><p>hsmpt， 烧写efuse的工具</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ota-packages">
+<h2 id="ota-packages"><span class="section-number">1.7.5. </span>ota_packages说明<a class="headerlink" href="#ota-packages" title="此标题的永久链接">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>镜像名字</strong></p></th>
+<th class="head"><p><strong>说明</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>all_in_one_full_signed.zip</p></td>
+<td><p>secure镜像， 包含mcu/Acore升级镜像， 不包含app镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>all_in_one_full_signed.signature</p></td>
+<td><p>文件签名</p></td>
+</tr>
+<tr class="row-even"><td><p>all_in_one_full.zip</p></td>
+<td><p>non-secure镜像， 包含mcu/Acore升级镜像， 不包含app镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>all_in_one_full.signature</p></td>
+<td><p>文件签名</p></td>
+</tr>
+<tr class="row-even"><td><p>all_in_one.zip</p></td>
+<td><p>包含Acore升级镜像， 不包含app镜像</p></td>
+</tr>
+<tr class="row-odd"><td><p>all_in_one.signature</p></td>
+<td><p>文件签名</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="1. v0.5.1"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1. </span>v0.5.1 </span>
+              </div>
+            </a>
+          
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.3. PCIe High Level API</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="1.4. VDSP" href="api_basic_VDSP.html" />
+    <link rel="prev" title="1.2. BPU Platform API" href="api_basic_BPU_Platform_API.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#api/basic_api/api_basic_PCIe_highlevel" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.3. PCIe High Level API </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X平台底层软件接口手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>基础接口</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_mcalcdd/index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. 基础接口</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_overview.html" class="md-nav__link">1.1. 概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_BPU_Platform_API.html" class="md-nav__link">1.2. BPU Platform API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.3. PCIe High Level API </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.3. PCIe High Level API</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-pcie-highlevel--page-root" class="md-nav__link">1.3. PCIe High Level API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.3.1. 简介</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.3.2. API错误码</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.3.3. 接口函数详解</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pcieinit" class="md-nav__link">1.3.3.1. pcieInit</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciedeinit" class="md-nav__link">1.3.3.2. pcieDeInit</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciegetmaxtopicsize" class="md-nav__link">1.3.3.3. pcieGetMaxTopicSize</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciepublish" class="md-nav__link">1.3.3.4. pciePublish</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciesubscribe" class="md-nav__link">1.3.3.5. pcieSubscribe</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciegetmaxinnerbufsize" class="md-nav__link">1.3.3.6. pcieGetMaxInnerBufSize</a>
+        </li>
+        <li class="md-nav__item"><a href="#pcieallocinnerbuf" class="md-nav__link">1.3.3.7. pcieAllocInnerBuf</a>
+        </li>
+        <li class="md-nav__item"><a href="#pcieregisteruserbuf" class="md-nav__link">1.3.3.8. pcieRegisterUserBuf</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciestartrecv" class="md-nav__link">1.3.3.9. pcieStartRecv</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciesenddata" class="md-nav__link">1.3.3.10. pcieSendData</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">1.3.1. 简介</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#api" class="md-nav__link">1.3.2. API错误码</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">1.3.3. 接口函数详解</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_VDSP.html" class="md-nav__link">1.4. VDSP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_Security_API.html" class="md-nav__link">1.5. Security API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_hbmem.html" class="md-nav__link">1.6. hbmem</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_ota.html" class="md-nav__link">1.7. J6X OTA API介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_boardinfo.html" class="md-nav__link">1.8. Boardinfo API 介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_powerctl.html" class="md-nav__link">1.9. Powerctl介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_canhal.html" class="md-nav__link">1.10. CanHal</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_timesynchal.html" class="md-nav__link">1.11. Timesync HAL</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_ipcf.html" class="md-nav__link">1.12. IPC API 介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_diagnosis.html" class="md-nav__link">1.13. 诊断API</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../media_api/index.html" class="md-nav__link">2. 媒体接口</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-pcie-highlevel--page-root" class="md-nav__link">1.3. PCIe High Level API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.3.1. 简介</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.3.2. API错误码</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.3.3. 接口函数详解</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pcieinit" class="md-nav__link">1.3.3.1. pcieInit</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciedeinit" class="md-nav__link">1.3.3.2. pcieDeInit</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciegetmaxtopicsize" class="md-nav__link">1.3.3.3. pcieGetMaxTopicSize</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciepublish" class="md-nav__link">1.3.3.4. pciePublish</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciesubscribe" class="md-nav__link">1.3.3.5. pcieSubscribe</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciegetmaxinnerbufsize" class="md-nav__link">1.3.3.6. pcieGetMaxInnerBufSize</a>
+        </li>
+        <li class="md-nav__item"><a href="#pcieallocinnerbuf" class="md-nav__link">1.3.3.7. pcieAllocInnerBuf</a>
+        </li>
+        <li class="md-nav__item"><a href="#pcieregisteruserbuf" class="md-nav__link">1.3.3.8. pcieRegisterUserBuf</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciestartrecv" class="md-nav__link">1.3.3.9. pcieStartRecv</a>
+        </li>
+        <li class="md-nav__item"><a href="#pciesenddata" class="md-nav__link">1.3.3.10. pcieSendData</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="pcie-high-level-api">
+<h1 id="api-basic-api-api-basic-pcie-highlevel--page-root"><span class="section-number">1.3. </span>PCIe High Level API<a class="headerlink" href="#api-basic-api-api-basic-pcie-highlevel--page-root" title="此标题的永久链接">¶</a></h1>
+<p>头文件：hb_pcie_hl.h</p>
+<p>链接库：libhbpciehl.so</p>
+<section id="id1">
+<h2 id="id1"><span class="section-number">1.3.1. </span>简介<a class="headerlink" href="#id1" title="此标题的永久链接">¶</a></h2>
+<p>High Level API 基于 Low Level
+API（libhbpcie.so），抽象出通用的 Topic / Subscribe / Publish
+概念，屏蔽不同系列地平线芯片的硬件差异，让用户能够更加便捷的使用
+PCIe 进行数据通信。</p>
+<p>主要支持如下功能：</p>
+<ul class="simple">
+<li><p>数据的发送（Publish）</p></li>
+<li><p>数据的接收（Subscribe）</p></li>
+<li><p>发送/接收缓冲区的管理</p>
+<ul>
+<li><p>使用内建缓冲区</p></li>
+<li><p>使用用户申请的缓冲区（要求物理地址连续）</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="api">
+<h2 id="api"><span class="section-number">1.3.2. </span>API错误码<a class="headerlink" href="#api" title="此标题的永久链接">¶</a></h2>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ERR_NONE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ERR_PARAMETER_INVALID</span><span class="p">,</span><span class="w">                  </span><span class="cm">/* invalid parameter */</span>
+<span class="w">    </span><span class="n">ERR_HANDLER_INVALID</span><span class="p">,</span><span class="w">                    </span><span class="cm">/* invalid handler */</span>
+<span class="w">    </span><span class="n">ERR_CONFIG_FILE_NOT_EXIST</span><span class="p">,</span><span class="w">              </span><span class="cm">/* config file not exist */</span>
+<span class="w">    </span><span class="n">ERR_CONFIG_FILE_INVALID</span><span class="p">,</span><span class="w">                </span><span class="cm">/* config file content has error */</span>
+<span class="w">    </span><span class="n">ERR_CHIP_ID_INVALID</span><span class="p">,</span><span class="w">                    </span><span class="cm">/* invalid Chip ID */</span>
+<span class="w">    </span><span class="n">ERR_CHIP_NOT_FOUND</span><span class="p">,</span><span class="w">                             </span><span class="cm">/* Chip not found in config */</span>
+<span class="w">    </span><span class="n">ERR_CHIP_NOT_READY</span><span class="p">,</span><span class="w">                             </span><span class="cm">/* Chip not ready in PCI bus */</span>
+<span class="w">    </span><span class="n">ERR_OUT_OF_MEM</span><span class="p">,</span><span class="w">                                 </span><span class="cm">/* No free memory */</span>
+<span class="w">    </span><span class="n">ERR_BAR_REQUEST_FAIL</span><span class="p">,</span><span class="w">                   </span><span class="cm">/* request BAR resource fail */</span>
+<span class="w">    </span><span class="n">ERR_DMA_REQUEST_FAIL</span><span class="p">,</span><span class="w">                   </span><span class="cm">/* request DMA resource fail */</span>
+<span class="w">    </span><span class="n">ERR_TOPIC_NOT_AVAILABLE</span><span class="p">,</span><span class="w">                </span><span class="cm">/* topic in using */</span>
+<span class="w">    </span><span class="n">ERR_TOPIC_ID_INVAILD</span><span class="p">,</span><span class="w">                   </span><span class="cm">/* invalid topic ID */</span>
+<span class="w">    </span><span class="n">ERR_RECV_HANDLER_INSTALL_FAIL</span><span class="p">,</span><span class="w">  </span><span class="cm">/* register receive callback function fail */</span>
+<span class="w">    </span><span class="n">ERR_INNERBUF_NOT_READY</span><span class="p">,</span><span class="w">                 </span><span class="cm">/* inner buffer not ready */</span>
+<span class="w">    </span><span class="n">ERR_IOMMU_MAP_FAIL</span><span class="p">,</span><span class="w">                             </span><span class="cm">/* IOMMU MAP fail */</span>
+<span class="w">    </span><span class="n">ERR_MMAP_FAIL</span><span class="p">,</span><span class="w">                                  </span><span class="cm">/* MMAP fail */</span>
+<span class="w">    </span><span class="n">ERR_OPERATION_INVALID</span><span class="p">,</span><span class="w">                  </span><span class="cm">/* invalid operation */</span>
+<span class="w">    </span><span class="n">ERR_FEATURE_NOT_SUPPORT</span><span class="p">,</span><span class="w">                </span><span class="cm">/* feature not support */</span>
+<span class="w">    </span><span class="n">ERR_SUBSCRIBE_NOT_EXIST</span><span class="p">,</span><span class="w">                </span><span class="cm">/* subscriber not exist */</span>
+<span class="w">    </span><span class="n">ERR_RECV_BUF_NOT_READY</span><span class="p">,</span><span class="w">                 </span><span class="cm">/* receive buffer not alloced or registered */</span>
+<span class="w">    </span><span class="n">ERR_RECV_BUF_IN_BUSY</span><span class="p">,</span><span class="w">                   </span><span class="cm">/* receive buffer in using */</span>
+<span class="w">    </span><span class="n">ERR_MUTEX_INIT_FAIL</span><span class="p">,</span><span class="w">                    </span><span class="cm">/* mutex init fail */</span>
+<span class="w">    </span><span class="n">ERR_MUTEX_LOCK_FAIL</span><span class="p">,</span><span class="w">                    </span><span class="cm">/* mutex lock fail */</span>
+<span class="w">    </span><span class="n">ERR_MUTEX_UNLOCK_FAIL</span><span class="p">,</span><span class="w">                  </span><span class="cm">/* mutex unlock fail */</span>
+<span class="w">    </span><span class="n">ERR_DMA_XFER_FAIL</span><span class="p">,</span><span class="w">                              </span><span class="cm">/* DMA transfer fail */</span>
+<span class="w">    </span><span class="n">ERR_INTERRUPT_TRIGGER_FAIL</span><span class="p">,</span><span class="w">             </span><span class="cm">/* trigger interrupt fail */</span>
+<span class="w">    </span><span class="n">ERR_USER_BUFFER_REGISTERED</span><span class="p">,</span><span class="w">             </span><span class="cm">/* User buffer already resistered */</span>
+<span class="w">    </span><span class="n">ERR_INNER_BUFFER_ALLOCED</span><span class="p">,</span><span class="w">               </span><span class="cm">/* Inner buffer already alloced */</span>
+<span class="w">    </span><span class="n">ERR_BUFFER_NOT_AVAILABLE</span><span class="p">,</span><span class="w">               </span><span class="cm">/* Inner or User buffer not ready */</span>
+<span class="w">    </span><span class="n">ERR_SEND_SIZE_INVAILD</span><span class="p">,</span><span class="w">                  </span><span class="cm">/* invaild send size */</span>
+<span class="w">    </span><span class="n">ERR_PTHREAD_OPERATION_FAIL</span><span class="p">,</span><span class="w">             </span><span class="cm">/* pthread operation fail */</span>
+<span class="w">    </span><span class="n">ERR_IOMMU_UNMAP_FAIL</span><span class="p">,</span><span class="w">                   </span><span class="cm">/* IOMMU UNMAP fail */</span>
+<span class="w">    </span><span class="n">ERR_INNERBUF_CACHE_FAIL</span><span class="p">,</span><span class="w">                </span><span class="cm">/* inner buffer cache clean or invaild fail */</span>
+<span class="p">}</span><span class="w"> </span><span class="n">pcieErrCode</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">1.3.3. </span>接口函数详解<a class="headerlink" href="#id2" title="此标题的永久链接">¶</a></h2>
+<section id="pcieinit">
+<h3 id="pcieinit"><span class="section-number">1.3.3.1. </span>pcieInit<a class="headerlink" href="#pcieinit" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>pcieErrCode pcieInit(pcieHandler *ph, uint8_t chipID, uint8_t topicID);</p>
+<p>【函数说明】</p>
+<p>初始化指定TopicID的通讯资源</p>
+<p>配置文件的选择逻辑:</p>
+<ol class="arabic simple">
+<li><p>优先使用环境变量 HB_PCIE_HL_CONFIG_FILE 指定的配置文件</p></li>
+<li><p>使用硬件信息自动选择配置文件</p></li>
+</ol>
+<p>【函数参数】</p>
+<p>输出 - ph: 通讯句柄</p>
+<p>输入 - chipID: 对端芯片ID</p>
+<p>输入 - topicID: Topic ID</p>
+<p>【返回值说明】</p>
+<p>ret =0: 成功</p>
+<p>ret &gt;0: 失败</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">pcieHandler</span><span class="w"> </span><span class="n">ph</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pcieInit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ph</span><span class="p">,</span><span class="w"> </span><span class="n">remotechip</span><span class="p">,</span><span class="w"> </span><span class="n">topic</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ERR_NONE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="n">printf</span><span class="p">(</span><span class="s">"pcie init fail</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="pciedeinit">
+<h3 id="pciedeinit"><span class="section-number">1.3.3.2. </span>pcieDeInit<a class="headerlink" href="#pciedeinit" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>pcieErrCode pcieDeInit(pcieHandler ph);</p>
+<p>【函数说明】</p>
+<p>释放所有资源</p>
+<p>【函数参数】</p>
+<p>输入 - ph: 通讯句柄</p>
+<p>【返回值说明】</p>
+<p>ret =0: 成功</p>
+<p>ret &gt;0: 失败</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">pcieHandler</span><span class="w"> </span><span class="n">ph</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pcieDeInit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ph</span><span class="p">,</span><span class="w"> </span><span class="n">remotechip</span><span class="p">,</span><span class="w"> </span><span class="n">topic</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ERR_NONE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="n">printf</span><span class="p">(</span><span class="s">"pcie deinit fail</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">pcieDeInit</span><span class="p">(</span><span class="n">ph</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="pciegetmaxtopicsize">
+<h3 id="pciegetmaxtopicsize"><span class="section-number">1.3.3.3. </span>pcieGetMaxTopicSize<a class="headerlink" href="#pciegetmaxtopicsize" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>pcieErrCode pcieGetMaxTopicSize(pcieHandler ph, uint8_t *topicSize);</p>
+<p>【函数说明】</p>
+<p>获取支持的最大通讯 Topic 数量</p>
+<p>【函数参数】</p>
+<p>输入 - ph: 通讯句柄</p>
+<p>输出 - topicSize: 支持的最大数量</p>
+<p>【返回值说明】</p>
+<p>ret =0: 成功</p>
+<p>ret &gt;0: 失败</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">topicsize</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pcieGetMaxTopicSize</span><span class="p">(</span><span class="n">ph</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">topicsize</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ERR_NONE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="n">printf</span><span class="p">(</span><span class="s">"get max topic size fail</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"max topic size: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">topicsize</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="pciepublish">
+<h3 id="pciepublish"><span class="section-number">1.3.3.4. </span>pciePublish<a class="headerlink" href="#pciepublish" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>pcieErrCode pciePublish(pcieHandler ph, uint8_t weight);</p>
+<p>【函数说明】</p>
+<p>发布通讯句柄关联的 topic</p>
+<p>【函数参数】</p>
+<p>输入 - ph: 通讯句柄</p>
+<p>输入 - weight: Topic 优先级，范围 1-31，数值越大优先级越高</p>
+<p>【返回值说明】</p>
+<p>ret =0: 成功</p>
+<p>ret &gt;0: 失败</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pciePublish</span><span class="p">(</span><span class="n">ph</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ERR_NONE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">printf</span><span class="p">(</span><span class="s">"pcie publish fail</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="pciesubscribe">
+<h3 id="pciesubscribe"><span class="section-number">1.3.3.5. </span>pcieSubscribe<a class="headerlink" href="#pciesubscribe" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>pcieErrCode pcieSubscribe(pcieHandler ph);</p>
+<p>【函数说明】</p>
+<p>订阅句柄关联的 topic</p>
+<p>【函数参数】</p>
+<p>输入 - ph: 通讯句柄</p>
+<p>【返回值说明】</p>
+<p>ret =0: 成功</p>
+<p>ret &gt;0: 失败</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pcieSubscribe</span><span class="p">(</span><span class="n">ph</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ERR_NONE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="n">printf</span><span class="p">(</span><span class="s">"pcie pcieSubscribe fail</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="pciegetmaxinnerbufsize">
+<h3 id="pciegetmaxinnerbufsize"><span class="section-number">1.3.3.6. </span>pcieGetMaxInnerBufSize<a class="headerlink" href="#pciegetmaxinnerbufsize" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>pcieErrCode pcieGetMaxInnerBufSize(pcieHandler ph, uint32_t *size);</p>
+<p>【函数说明】</p>
+<p>获取内建缓冲区的大小</p>
+<p>【函数参数】</p>
+<p>输入 - ph: 通讯句柄</p>
+<p>输出 - size: 最大值，单位为字节</p>
+<p>【返回值说明】</p>
+<p>ret =0: 成功</p>
+<p>ret &gt;0: 失败</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">innerbufsize</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pcieGetMaxInnerBufSize</span><span class="p">(</span><span class="n">ph</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">innerbufsize</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ERR_NONE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="n">printf</span><span class="p">(</span><span class="s">"get max innerbuf size fail</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"maxinnerbuf size: 0x%x</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">innerbufsize</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="pcieallocinnerbuf">
+<h3 id="pcieallocinnerbuf"><span class="section-number">1.3.3.7. </span>pcieAllocInnerBuf<a class="headerlink" href="#pcieallocinnerbuf" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>pcieErrCode pcieAllocInnerBuf(pcieHandler ph, uint32_t size, void **virtualAddr, uint64_t *physAddr);</p>
+<p>【函数说明】</p>
+<p>分配指定大小的内建缓冲区（不可大于从pcieGetMaxInnerBufSize获得的大小），用于发送或者接收数据</p>
+<p>【函数参数】</p>
+<p>输入 - ph: 通讯句柄</p>
+<p>输入 - size: buffer size</p>
+<p>输出 - virtualAddr: 分配的缓冲区虚拟地址，用户态可以直接访问</p>
+<p>输出 - physAddr: 分配的缓冲区物理地址</p>
+<p>【返回值说明】</p>
+<p>ret =0: 成功</p>
+<p>ret &gt;0: 失败</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">bufsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
+<span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="kt">uint64_t</span><span class="w"> </span><span class="n">phys</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pcieAllocInnerBuf</span><span class="p">(</span><span class="n">ph</span><span class="p">,</span><span class="w"> </span><span class="n">bufsize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">phys</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ERR_NONE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="n">printf</span><span class="p">(</span><span class="s">"alloc inner buf fail</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"get %u bytes in phys:%lx, mapped to virtual addr:%p</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">bufsize</span><span class="p">,</span><span class="w"> </span><span class="n">phys</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="pcieregisteruserbuf">
+<h3 id="pcieregisteruserbuf"><span class="section-number">1.3.3.8. </span>pcieRegisterUserBuf<a class="headerlink" href="#pcieregisteruserbuf" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>pcieErrCode pcieRegisterUserBuf(pcieHandler ph, uint64_t physAddr, uint32_t size);</p>
+<p>【函数说明】</p>
+<p>注册用户自定义的缓冲区，用于发送或者接收数据</p>
+<p>【函数参数】</p>
+<p>输入 - ph: 通讯句柄</p>
+<p>输入 - physAddr: 缓冲区的物理地址</p>
+<p>输入 - size: 缓冲区的大小，单位为字节</p>
+<p>【返回值说明】</p>
+<p>ret =0: 成功</p>
+<p>ret &gt;0: 失败</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">bufSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
+<span class="n">hbmem_addr_t</span><span class="w"> </span><span class="n">hbmem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">bufSize</span><span class="p">,</span><span class="w"> </span><span class="n">MEM_CACHEABLE</span><span class="p">,</span><span class="w"> </span><span class="s">"pcie_dmatest"</span><span class="p">);</span>
+<span class="kt">uint64_t</span><span class="w"> </span><span class="n">phys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_phyaddr</span><span class="p">(</span><span class="n">hbmem</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pcieRegisterUserBuf</span><span class="p">(</span><span class="n">ph</span><span class="p">,</span><span class="w"> </span><span class="n">phys</span><span class="p">,</span><span class="w"> </span><span class="n">bufsize</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ERR_NONE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="n">printf</span><span class="p">(</span><span class="s">"pcieRegisterUserBuf fail</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">     </span><span class="n">returnn</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="pciestartrecv">
+<h3 id="pciestartrecv"><span class="section-number">1.3.3.9. </span>pcieStartRecv<a class="headerlink" href="#pciestartrecv" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>pcieErrCode pcieStartRecv(pcieHandler ph, recvDataCallBack fun, void *funData);</p>
+<p>【函数说明】</p>
+<p>注册用于接收对端数据的回调函数，传入的函数 <code class="docutils literal notranslate"><span class="pre">fun</span></code> 会在收到数据后被调用</p>
+<p>【函数参数】</p>
+<p>输入 - ph: 通讯句柄</p>
+<p>输入 - fun: 用于接收数据的回调函数</p>
+<p>输入 - funData: 传递给回调函数的参数</p>
+<p>【返回值说明】</p>
+<p>ret =0: 成功</p>
+<p>ret &gt;0: 失败</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">receverFun</span><span class="p">(</span><span class="n">pcieHandler</span><span class="w"> </span><span class="n">ph</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">readsize</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">     </span><span class="c1">//deal with the data</span>
+<span class="p">}</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pcieStartRecv</span><span class="p">(</span><span class="n">ph</span><span class="p">,</span><span class="w"> </span><span class="n">receverFun</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">userobj</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ERR_NONE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="n">printf</span><span class="p">(</span><span class="s">"pcieStartRecv fail</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">     </span><span class="n">returnn</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="pciesenddata">
+<h3 id="pciesenddata"><span class="section-number">1.3.3.10. </span>pcieSendData<a class="headerlink" href="#pciesenddata" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>pcieErrCode pcieSendData(pcieHandler ph, uint32_t size);</p>
+<p>【函数说明】</p>
+<p>发送数据到对端</p>
+<p>【函数参数】</p>
+<p>输入 - ph: 通讯句柄</p>
+<p>输入 - size: 将要发送数据的大小，单位为字节</p>
+<p>【返回值说明】</p>
+<p>ret =0: 成功</p>
+<p>ret &gt;0: 失败</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pcieSendData</span><span class="p">(</span><span class="n">ph</span><span class="p">,</span><span class="w"> </span><span class="n">bufsize</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ERR_NONE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="n">printf</span><span class="p">(</span><span class="s">"send data fail</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="api_basic_BPU_Platform_API.html" title="1.2. BPU Platform API"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.2. </span>BPU Platform API </span>
+              </div>
+            </a>
+          
+          
+            <a href="api_basic_VDSP.html" title="1.4. VDSP"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.4. </span>VDSP </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

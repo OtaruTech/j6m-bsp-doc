@@ -1,0 +1,30 @@
+使用示例
+=====================================================================
+
+示例1：
+
+通过Uart接口完成Uart数据的发送
+
+.. code:: c
+
+    #define MSG_LEN (69)
+    #define TEST_TIEMOUT (0xFFFFF)
+    uint8 Channel = 1;
+    uint8 TestTx[69] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F,
+        ...
+    };
+    Uart_SyncDataTrans(Channel, &TestTx[0], MSG_LEN, TEST_TIMEOUT);
+
+示例2：
+
+通过Uart接口完成Uart数据的接收：
+
+.. code:: c
+
+    #define MSG_LEN (69)
+    uint8 Channel = 1;
+    uint8 TestRx[69] = {0};
+
+    Uart_AsyncDataReceive(Channel, &TestRx[0], MSG_LEN);
+
+更多示例可以参考qualitytest示例代码

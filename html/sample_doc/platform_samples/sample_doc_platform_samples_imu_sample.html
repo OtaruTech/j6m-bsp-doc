@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.11. imu sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="1.12. gps sample" href="sample_doc_platform_samples_gps_sample.html" />
+    <link rel="prev" title="1.10. hbmem sample" href="sample_doc_platform_samples_hbmem_sample.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_imu_sample" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.11. imu sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample用户手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>平台Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_mcalcdd/index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. 平台Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample.html" class="md-nav__link">1.2. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_server_sample.html" class="md-nav__link">1.3. display server sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_sample.html" class="md-nav__link">1.4. gdc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gpu_sample.html" class="md-nav__link">1.5. gpu sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample.html" class="md-nav__link">1.6. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample.html" class="md-nav__link">1.7. isp sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample.html" class="md-nav__link">1.8. codec decoder sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample.html" class="md-nav__link">1.9. codec encoder sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample.html" class="md-nav__link">1.10. hbmem sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.11. imu sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.11. imu sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-imu-sample--page-root" class="md-nav__link">1.11. imu sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.11.1. 功能概述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.11.1.1. 软件架构说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.11.1.2. 硬件数据流说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.11.1.3. 代码位置与目录结构</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.11.1.4. API流程说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.11.2. 编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.11.2.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.11.2.2. 编译说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.11.3. 运行</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.11.3.1. 支持平台</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.11.3.2. 硬件环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.11.3.3. 运行指南</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.11.3.4. 运行结果说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.11.3.5. 程序输出结果的说明</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">1.11.1. 功能概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">1.11.2. 编译</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id8" class="md-nav__link">1.11.3. 运行</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gps_sample.html" class="md-nav__link">1.12. gps sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pcie_sample.html" class="md-nav__link">1.13. PCIe sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample.html" class="md-nav__link">1.14. can接入sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_network_sample.html" class="md-nav__link">1.15. network sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_timesync_sample.html" class="md-nav__link">1.16. timesync sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_videostitch.html" class="md-nav__link">1.17. videostitch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_stitch_sample.html" class="md-nav__link">1.18. gdc stitch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample.html" class="md-nav__link">1.19. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample.html" class="md-nav__link">1.20. mcu safetylib sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_full_link_sample.html" class="md-nav__link">1.21. vio full link sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_typical_sample.html" class="md-nav__link">1.22. vio typical sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cgroup_sample.html" class="md-nav__link">1.23. cgroup sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_ipc_sample.html" class="md-nav__link">1.24. ipc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample.html" class="md-nav__link">1.25. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample.html" class="md-nav__link">1.26. diagnose sample(acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample.html" class="md-nav__link">1.27. chip log sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-imu-sample--page-root" class="md-nav__link">1.11. imu sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.11.1. 功能概述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.11.1.1. 软件架构说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.11.1.2. 硬件数据流说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.11.1.3. 代码位置与目录结构</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.11.1.4. API流程说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.11.2. 编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.11.2.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.11.2.2. 编译说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.11.3. 运行</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.11.3.1. 支持平台</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.11.3.2. 硬件环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.11.3.3. 运行指南</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.11.3.4. 运行结果说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.11.3.5. 程序输出结果的说明</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="imu-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-imu-sample--page-root"><span class="section-number">1.11. </span>imu sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-imu-sample--page-root" title="此标题的永久链接">¶</a></h1>
+<section id="id1">
+<h2 id="id1"><span class="section-number">1.11.1. </span>功能概述<a class="headerlink" href="#id1" title="此标题的永久链接">¶</a></h2>
+<p>本文档为J6X(Journey 6)系列SOC芯片平台的spi0.0总线外接的imu(Inertial Measurement Unit是以由加速度传感器和陀螺仪构成的组件为主体，用以检测物体加速度和角速度的装置)设备的连接验证，排查imu的硬件链路和spi控制器对设备的接入识别，用于最小系统启动和debug分析，验证platform层的连通性。</p>
+<section id="id2">
+<h3 id="id2"><span class="section-number">1.11.1.1. </span>软件架构说明<a class="headerlink" href="#id2" title="此标题的永久链接">¶</a></h3>
+<p>Sample code的软件架构图如下:</p>
+<figure class="align-default">
+<img alt="" src="../../_images/imu-2.png"/>
+</figure>
+<p>Test sample: Sample code，其中包含了imu_sample的实现和获取device id的spi总线驱动的调用。</p>
+<p>imu_sample: Sample code源码实现，imu_sample调用ioctl(fd,
+SPI_IOC_MESSAGE(1), &amp;tr)实现spi总线的读写，进行芯片的reset和device id的读取。</p>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">1.11.1.2. </span>硬件数据流说明<a class="headerlink" href="#id3" title="此标题的永久链接">¶</a></h3>
+<figure class="align-default">
+<img alt="" src="../../_images/imu-4.png"/>
+</figure>
+<p>本文档提及的sample code是指两个基于不同的imu设备型号，参考设备驱动编写的读取device id的程序文件。运行示例程序时，程序会调用imu在spi0.0总线注册的设备节点，使用指定的模式、速率、数据位数等参数进行通信(这些参数也可以自定义)，开启spi设备通信，reset设备，读取设备的device id，并将结果打印到控制台。</p>
+<p>asm330的device id为0x6b，iam20685的device id为0xaa55。</p>
+<p>若读到的数据都是0，可能就是链路出现问题，此时需要检查MCU的软件版本，用万用表检查imu的供电和reset引脚(若有)电平是否正常。</p>
+</section>
+<section id="id4">
+<h3 id="id4"><span class="section-number">1.11.1.3. </span>代码位置与目录结构<a class="headerlink" href="#id4" title="此标题的永久链接">¶</a></h3>
+<p>imu sample相关代码都放在<strong>$project/test/samples/platform_samples/source/S83_Sample/S83E01_SensorAccess/imu_sample</strong>目录下</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>sdk_dir<span class="o">}</span>/test/samples/platform_samples/source/S83_Sample/S83E01_SensorAccess/imu_sample<span class="w"> </span><span class="o">(</span>dev-j6<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>tree
+
+├──<span class="w"> </span>Kconfig
+├──<span class="w"> </span>Makefile
+├──<span class="w"> </span>Makefile.in
+└──<span class="w"> </span>src
+<span class="w">   </span>├──<span class="w"> </span>common.h
+<span class="w">   </span>├──<span class="w"> </span>imu_sample.c<span class="w">                          </span><span class="c1"># imu_sample测试程序入口</span>
+<span class="w">   </span>├──<span class="w"> </span>Makefile
+<span class="w">   </span>└──<span class="w"> </span>sensors
+<span class="w">      </span>├──<span class="w"> </span>asm330.c<span class="w">                           </span><span class="c1"># asm330 imu传感器测试代码</span>
+<span class="w">      </span>├──<span class="w"> </span>iam20685.c<span class="w">                         </span><span class="c1"># iam20685 imu传感器测试代码</span>
+<span class="w">      </span>├──<span class="w"> </span>sensor.h
+<span class="w">      </span>├──<span class="w"> </span>spi_utils.c<span class="w">                        </span><span class="c1"># 通用代码</span>
+<span class="w">      </span>└──<span class="w"> </span>spi_utils.h
+</pre></div>
+</div>
+</section>
+<section id="api">
+<h3 id="api"><span class="section-number">1.11.1.4. </span>API流程说明<a class="headerlink" href="#api" title="此标题的永久链接">¶</a></h3>
+<p>imu_sample函数调用关系：</p>
+<figure class="align-default">
+<img alt="" src="../../_images/imu-3.png"/>
+</figure>
+</section>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">1.11.2. </span>编译<a class="headerlink" href="#id5" title="此标题的永久链接">¶</a></h2>
+<section id="id6">
+<h3 id="id6"><span class="section-number">1.11.2.1. </span>编译环境<a class="headerlink" href="#id6" title="此标题的永久链接">¶</a></h3>
+<p>本sample的编译环境使用SDK中的build工具，请参考: <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build.html"><span class="doc">Build环境建立</span></a>。</p>
+</section>
+<section id="id7">
+<h3 id="id7"><span class="section-number">1.11.2.2. </span>编译说明<a class="headerlink" href="#id7" title="此标题的永久链接">¶</a></h3>
+<p>编译全部工程的时候可以编译出imu的sample工具，二进制可执行文件成果物在SOC的/app/sample/S83_Sample/S83E01_SensorAccess/imu_sample/bin/目录下，</p>
+<p>根据板子使用的具体imu型号，调用相应的工具。</p>
+<p>编译命令如下:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入SDK所有目录{sdk_dir}，并source构建环境（参见上）。</span>
+<span class="c1"># 编译本sample:</span>
+bdm<span class="w"> </span>imu-sample
+<span class="c1"># 输出文件:</span>
+<span class="o">{</span>sdk_dir<span class="o">}</span>/out/debug-gcc_<span class="o">{</span>gcc_version<span class="o">}</span>/build/test/samples/platform_samples/source/S83_Sample/S83E01_SensorAccess/imu_sample/
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id8">
+<h2 id="id8"><span class="section-number">1.11.3. </span>运行<a class="headerlink" href="#id8" title="此标题的永久链接">¶</a></h2>
+<section id="id9">
+<h3 id="id9"><span class="section-number">1.11.3.1. </span>支持平台<a class="headerlink" href="#id9" title="此标题的永久链接">¶</a></h3>
+<ul class="simple">
+<li><p>J6X SOC平台运行</p></li>
+<li><p>Linux OS</p></li>
+<li><p>SOC与IMU芯片的通信，IMU接入SOC的SPI0.0总线，使用标准SPI通信协议</p></li>
+</ul>
+</section>
+<section id="id10">
+<h3 id="id10"><span class="section-number">1.11.3.2. </span>硬件环境搭建<a class="headerlink" href="#id10" title="此标题的永久链接">¶</a></h3>
+<ul class="simple">
+<li><p>SOC平台串口连接PC，并且PC能够通过串口访问SOC平台。</p></li>
+<li><p>SOC平台网口连接PC，并且PC能够通过SSH访问SOC平台。</p></li>
+</ul>
+</section>
+<section id="id11">
+<h3 id="id11"><span class="section-number">1.11.3.3. </span>运行指南<a class="headerlink" href="#id11" title="此标题的永久链接">¶</a></h3>
+<p>运行方法</p>
+<ul class="simple">
+<li><p>Step1: 确认SOC平台和其他芯片平台(如,MCU)软件版本，并更新软件版本至当前发版的最新版本。</p></li>
+<li><p>Step2: 升级SOC的全量包。确保/app分区被升级。</p></li>
+<li><p>Step3: 通过网络或者串口访问SOC平台，并在SOC平台打开shell终端。</p></li>
+<li><p>Step4: 进入/app/sample/S83_Sample/S83E01_SensorAccess/imu_sample/bin/目录下执行二进制文件:</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#:/app/sample/S83_Sample/S83E01_SensorAccess/imu_sample/bin/imu_sample
+usage:<span class="w"> </span>imu_sample<span class="w"> </span>/your/spibus.cs<span class="w"> </span>sensorname
+<span class="w">  </span>e.g.
+<span class="w">      </span>imu_sample<span class="w"> </span>/dev/spidev0.0<span class="w"> </span>asm330
+<span class="w">      </span>imu_sample<span class="w"> </span>/dev/spidev0.0<span class="w"> </span>iam20685
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h3 id="id12"><span class="section-number">1.11.3.4. </span>运行结果说明<a class="headerlink" href="#id12" title="此标题的永久链接">¶</a></h3>
+<p>在 Matrix 上外接的imu传感器为 asm330，测试命令及结果如下所示：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/userdata#<span class="w"> </span>/app/sample/S83_Sample/S83E01_SensorAccess/imu_sample/bin/imu_sample<span class="w"> </span>/dev/spidev0.0<span class="w"> </span>asm330
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>func<span class="w"> </span>match_sensor<span class="w"> </span>enter<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">34</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_init<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">194</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>spi<span class="w"> </span>mode:<span class="w"> </span>0x0
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>spi<span class="w"> </span>bits<span class="w"> </span>per<span class="w"> </span>word:<span class="w"> </span><span class="m">8</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>spi<span class="w"> </span>max<span class="w"> </span>speed:<span class="w"> </span><span class="m">1000000</span><span class="w"> </span>Hz<span class="w"> </span><span class="o">(</span><span class="m">1000</span><span class="w"> </span>kHz<span class="o">)</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>spi<span class="w"> </span>setup<span class="w"> </span>success
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>device<span class="w"> </span>init<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_probe<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">223</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_read_burst<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">46</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>check<span class="w"> </span>id<span class="w"> </span>should<span class="w"> </span>0x6b,<span class="w"> </span><span class="nb">read</span><span class="w"> </span>0x6b,<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_change_bits<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">121</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_read_burst<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">46</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_write_burst<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">85</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>software<span class="w"> </span>reset<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_change_bits<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">121</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_read_burst<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">46</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_write_burst<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">85</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>update<span class="w"> </span>mode<span class="w"> </span>config<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_change_bits<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">121</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_read_burst<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">46</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_write_burst<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">85</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>accelerometer<span class="w"> </span>control<span class="w"> </span>init<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_change_bits<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">121</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_read_burst<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">46</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_write_burst<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">85</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>gyroscope<span class="w"> </span>control<span class="w"> </span>init<span class="w"> </span>success
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>probe<span class="w"> </span>sensor<span class="w"> </span>&lt;asm330&gt;<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_update_gryo_accel<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">149</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_read_burst<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">46</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>raw:<span class="w"> </span>gyro<span class="w"> </span><span class="m">66</span>,<span class="w"> </span>-111,<span class="w"> </span>-45<span class="w">   </span>accel<span class="w"> </span><span class="m">308</span>,<span class="w"> </span>-125,<span class="w"> </span>-16032
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>cov:<span class="w"> </span>gyro<span class="w"> </span><span class="m">0</span>.58<span class="w"> </span>dps,<span class="w"> </span>-0.97<span class="w"> </span>dps,<span class="w"> </span>-0.39<span class="w"> </span>dps<span class="w">   </span>accel<span class="w"> </span><span class="m">0</span>.02<span class="w"> </span>g,<span class="w"> </span>-0.01<span class="w"> </span>g,<span class="w"> </span>-0.98<span class="w"> </span>g
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>timestamp:<span class="w"> </span><span class="m">0</span><span class="w"> </span>us
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_update_gryo_accel<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">149</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_read_burst<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">46</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>raw:<span class="w"> </span>gyro<span class="w"> </span><span class="m">77</span>,<span class="w"> </span>-98,<span class="w"> </span>-38<span class="w">   </span>accel<span class="w"> </span><span class="m">320</span>,<span class="w"> </span>-134,<span class="w"> </span>-16044
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>cov:<span class="w"> </span>gyro<span class="w"> </span><span class="m">0</span>.67<span class="w"> </span>dps,<span class="w"> </span>-0.86<span class="w"> </span>dps,<span class="w"> </span>-0.33<span class="w"> </span>dps<span class="w">   </span>accel<span class="w"> </span><span class="m">0</span>.02<span class="w"> </span>g,<span class="w"> </span>-0.01<span class="w"> </span>g,<span class="w"> </span>-0.98<span class="w"> </span>g
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>timestamp:<span class="w"> </span><span class="m">0</span><span class="w"> </span>us
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_update_gryo_accel<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">149</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_read_burst<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">46</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>raw:<span class="w"> </span>gyro<span class="w"> </span><span class="m">81</span>,<span class="w"> </span>-98,<span class="w"> </span>-39<span class="w">   </span>accel<span class="w"> </span><span class="m">289</span>,<span class="w"> </span>-120,<span class="w"> </span>-16040
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>cov:<span class="w"> </span>gyro<span class="w"> </span><span class="m">0</span>.71<span class="w"> </span>dps,<span class="w"> </span>-0.86<span class="w"> </span>dps,<span class="w"> </span>-0.34<span class="w"> </span>dps<span class="w">   </span>accel<span class="w"> </span><span class="m">0</span>.02<span class="w"> </span>g,<span class="w"> </span>-0.01<span class="w"> </span>g,<span class="w"> </span>-0.98<span class="w"> </span>g
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>timestamp:<span class="w"> </span><span class="m">0</span><span class="w"> </span>us
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_release<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">283</span>
+</pre></div>
+</div>
+<p>如果外接的imu传感器为 iam20685，测试命令及结果如下所示：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#/app/sample/S83_Sample/S83E01_SensorAccess/imu_sample/bin/imu_sample<span class="w"> </span>/dev/spidev0.0<span class="w"> </span>iam20685
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>func<span class="w"> </span>match_sensor<span class="w"> </span>enter<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">34</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_init<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">445</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>spi<span class="w"> </span>mode:<span class="w"> </span>0x0
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>spi<span class="w"> </span>bits<span class="w"> </span>per<span class="w"> </span>word:<span class="w"> </span><span class="m">8</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>spi<span class="w"> </span>max<span class="w"> </span>speed:<span class="w"> </span><span class="m">2000000</span><span class="w"> </span>Hz<span class="w"> </span><span class="o">(</span><span class="m">2000</span><span class="w"> </span>kHz<span class="o">)</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>spi<span class="w"> </span>setup<span class="w"> </span>success
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>device<span class="w"> </span>init<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_probe<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">543</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_reset<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">370</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>device<span class="w"> </span>reset<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_unlock_chip<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">398</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>device<span class="w"> </span>unlock<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_read_one_reg<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">299</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span><span class="nb">read</span><span class="w"> </span>0x000b
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_bank_sel<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">223</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>bank<span class="w"> </span>switched<span class="w"> </span>to<span class="w"> </span><span class="m">0</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span><span class="nb">read</span><span class="w"> </span>0x000b:0xaa55<span class="w"> </span>success
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>check<span class="w"> </span>fixvalue<span class="w"> </span>should<span class="w"> </span>0xaa55,<span class="w"> </span><span class="nb">read</span><span class="w"> </span>0xaa55,<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_read_one_reg<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">299</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span><span class="nb">read</span><span class="w"> </span>0x010e
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_bank_sel<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">223</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>bank<span class="w"> </span>switched<span class="w"> </span>to<span class="w"> </span><span class="m">1</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span><span class="nb">read</span><span class="w"> </span>0x010e:0x00f2<span class="w"> </span>success
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>check<span class="w"> </span>id<span class="w"> </span>should<span class="w"> </span>0xf2,<span class="w"> </span><span class="nb">read</span><span class="w"> </span>0xf2,<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_write_one_reg<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">259</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>write<span class="w"> </span>0x0017:1234
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_bank_sel<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">223</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>bank<span class="w"> </span>switched<span class="w"> </span>to<span class="w"> </span><span class="m">0</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>write<span class="w"> </span>0x0017:0x1234<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_read_one_reg<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">299</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span><span class="nb">read</span><span class="w"> </span>0x0017
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span><span class="nb">read</span><span class="w"> </span>0x0017:0x1234<span class="w"> </span>success
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span><span class="nb">test</span><span class="w"> </span>reg<span class="w"> </span>check<span class="w"> </span>w:0x1234,r:0x1234,<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_capmode_enable<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">426</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_change_bits<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">340</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_read_one_reg<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">299</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span><span class="nb">read</span><span class="w"> </span>0x0019
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span><span class="nb">read</span><span class="w"> </span>0x0019:0x0387<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_write_one_reg<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">259</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>write<span class="w"> </span>0x0019:0387
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>write<span class="w"> </span>0x0019:0x0387<span class="w"> </span>success
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>probe<span class="w"> </span>sensor<span class="w"> </span>&lt;iam20685&gt;<span class="w"> </span>success
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_update_gryo_accel<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">480</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>update_gryo_accel<span class="w"> </span>success
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>raw:<span class="w"> </span>gyro<span class="w"> </span><span class="m">10</span>,<span class="w"> </span><span class="m">6</span>,<span class="w"> </span><span class="m">1</span><span class="w">   </span>accel<span class="w"> </span>-2,<span class="w"> </span>-4,<span class="w"> </span>-1967
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>cov:<span class="w"> </span>gyro<span class="w"> </span><span class="m">0</span>.20<span class="w"> </span>dps,<span class="w"> </span><span class="m">0</span>.12<span class="w"> </span>dps,<span class="w"> </span><span class="m">0</span>.02<span class="w"> </span>dps<span class="w">   </span>accel<span class="w"> </span>-0.00<span class="w"> </span>g,<span class="w"> </span>-0.00<span class="w"> </span>g,<span class="w"> </span>-0.98<span class="w"> </span>g
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>timestamp:<span class="w"> </span><span class="m">0</span><span class="w"> </span>us
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_update_gryo_accel<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">480</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>update_gryo_accel<span class="w"> </span>success
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>raw:<span class="w"> </span>gyro<span class="w"> </span><span class="m">8</span>,<span class="w"> </span><span class="m">9</span>,<span class="w"> </span><span class="m">4</span><span class="w">   </span>accel<span class="w"> </span><span class="m">6</span>,<span class="w"> </span>-15,<span class="w"> </span>-1983
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>cov:<span class="w"> </span>gyro<span class="w"> </span><span class="m">0</span>.16<span class="w"> </span>dps,<span class="w"> </span><span class="m">0</span>.18<span class="w"> </span>dps,<span class="w"> </span><span class="m">0</span>.08<span class="w"> </span>dps<span class="w">   </span>accel<span class="w"> </span><span class="m">0</span>.00<span class="w"> </span>g,<span class="w"> </span>-0.01<span class="w"> </span>g,<span class="w"> </span>-0.99<span class="w"> </span>g
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>timestamp:<span class="w"> </span><span class="m">0</span><span class="w"> </span>us
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_update_gryo_accel<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">480</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_send_frames<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">163</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_check_response<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">192</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>iam20685_spi_crc<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">112</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>update_gryo_accel<span class="w"> </span>success
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>raw:<span class="w"> </span>gyro<span class="w"> </span><span class="m">11</span>,<span class="w"> </span><span class="m">13</span>,<span class="w"> </span><span class="m">1</span><span class="w">   </span>accel<span class="w"> </span><span class="m">11</span>,<span class="w"> </span>-7,<span class="w"> </span>-2001
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>cov:<span class="w"> </span>gyro<span class="w"> </span><span class="m">0</span>.22<span class="w"> </span>dps,<span class="w"> </span><span class="m">0</span>.26<span class="w"> </span>dps,<span class="w"> </span><span class="m">0</span>.02<span class="w"> </span>dps<span class="w">   </span>accel<span class="w"> </span><span class="m">0</span>.01<span class="w"> </span>g,<span class="w"> </span>-0.00<span class="w"> </span>g,<span class="w"> </span>-1.00<span class="w"> </span>g
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>timestamp:<span class="w"> </span><span class="m">0</span><span class="w"> </span>us
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>imu:<span class="w"> </span>enter<span class="w"> </span>sensor_release<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">605</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h3 id="id13"><span class="section-number">1.11.3.5. </span>程序输出结果的说明<a class="headerlink" href="#id13" title="此标题的永久链接">¶</a></h3>
+<p>Sample可执行程序输出结果有:</p>
+<p>（1）执行imu_sample命令时，程序将输出当前可支持的命令行及其功能描述。</p>
+<p>（2）执行二进制文件时，程序将成功输出对应imu芯片的device id，将device id与芯片数据手册对比，查看是否一致，如asm330的device id为0x6b，iam20685的device id为0xaa55。</p>
+<p>若输出结果为00，表示imu设备回传的数据为0，此时一般是设备或者链路故障，需要检查imu外设的供电和reset(若有)引脚电平是否正常。</p>
+<p>若输出device id与芯片数据手册不符，可能是传输过程出现CS异常或者链路异常的情况，需要连接示波器测量SPI四根信号线的波形，再做分析。</p>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_hbmem_sample.html" title="1.10. hbmem sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.10. </span>hbmem sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_gps_sample.html" title="1.12. gps sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.12. </span>gps sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

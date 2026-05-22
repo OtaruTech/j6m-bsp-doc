@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>2.5. 集成指导</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="3. DIO用户手册" href="../dio/index.html" />
+    <link rel="prev" title="2.4. 应用程序接口" href="mcu_mcallcdd_can_3_api.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#mcu_mcalcdd/can/mcu_mcallcdd_can_4_integration" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 2.5. 集成指导 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X MCU MCAL/CDD开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">2. </span>CAN用户手册</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">1. ADC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">2. CAN用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_can_0_introduction.html" class="md-nav__link">2.1. 简介</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_can_1_overview.html" class="md-nav__link">2.2. 概览</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_can_2_configuration.html" class="md-nav__link">2.3. 配置说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_can_3_api.html" class="md-nav__link">2.4. 应用程序接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 2.5. 集成指导 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">2.5. 集成指导</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#mcu-mcalcdd-can-mcu-mcallcdd-can-4-integration--page-root" class="md-nav__link">2.5. 集成指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">2.5.1. 配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#cangeneral" class="md-nav__link">2.5.1.1. 示例：CanGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#cancontroller" class="md-nav__link">2.5.1.2. 示例：CanController</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#controllergeneral-configuration" class="md-nav__link">2.5.1.2.1. ControllerGeneral configuration：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">2.5.1.2.2. 波特率配置：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">2.5.1.2.3. 波特率参数配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#m" class="md-nav__link">2.5.1.2.4. 5M及以上波特率配置:</a>
+        </li>
+        <li class="md-nav__item"><a href="#fifo-fifo-filter-optional" class="md-nav__link">2.5.1.2.5. 激活 FIFO 及 FIFO Filter类型配置（Optional）</a>
+        </li>
+        <li class="md-nav__item"><a href="#ramblock-optional" class="md-nav__link">2.5.1.2.6. 激活 RamBlock（Optional）</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#canhardwareobject" class="md-nav__link">2.5.1.3. 示例：CanHardwareObject</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hrh-fifo" class="md-nav__link">2.5.1.3.1. Hrh 使用 FIFO：</a>
+        </li>
+        <li class="md-nav__item"><a href="#hth-mb" class="md-nav__link">2.5.1.3.2. Hth 使用多个 MB:</a>
+        </li>
+        <li class="md-nav__item"><a href="#hoh-mb-enhenced-mb" class="md-nav__link">2.5.1.3.3. Hoh 使用某个普通 MB/enhenced MB</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">2.5.2. 初始化和调度</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">2.5.3. 时序图</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#transmission-request" class="md-nav__link">2.5.3.1. Transmission request</a>
+        </li>
+        <li class="md-nav__item"><a href="#transmit-confirmation-interrupt-mode" class="md-nav__link">2.5.3.2. Transmit confirmation (interrupt mode)</a>
+        </li>
+        <li class="md-nav__item"><a href="#receive-indication-interrupt-mode" class="md-nav__link">2.5.3.3. Receive indication (interrupt mode)</a>
+        </li>
+        <li class="md-nav__item"><a href="#transmit-confirmation-polling-mode" class="md-nav__link">2.5.3.4. Transmit confirmation (polling mode)</a>
+        </li>
+        <li class="md-nav__item"><a href="#receive-indication-polling-mode" class="md-nav__link">2.5.3.5. Receive indication (polling mode)</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">2.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">2.5.5. 多核支持</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">2.5.6. 其他</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">2.5.1. 配置</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">2.5.2. 初始化和调度</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id6" class="md-nav__link">2.5.3. 时序图</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#memmap" class="md-nav__link">2.5.4. Memmap</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id7" class="md-nav__link">2.5.5. 多核支持</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id8" class="md-nav__link">2.5.6. 其他</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3. DIO用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">4. ETH用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">5. PWM用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">6. FLS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">7. GPT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">8. ICU用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">9. Mcu用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">10. PORT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">11. SPI用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">12. WDG用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">13. CPUSYS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">14. Resource及EcuC模块配置指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">15. Firewall用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">16. PVT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">17. IPC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">18. UAR用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">19. RTC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">20. I2C用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">21. CRC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">22. J6 EB 安装指导[对外]</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../sbl_bootloader/index.html" class="md-nav__link">23. SBL 用户手册</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#mcu-mcalcdd-can-mcu-mcallcdd-can-4-integration--page-root" class="md-nav__link">2.5. 集成指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">2.5.1. 配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#cangeneral" class="md-nav__link">2.5.1.1. 示例：CanGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#cancontroller" class="md-nav__link">2.5.1.2. 示例：CanController</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#controllergeneral-configuration" class="md-nav__link">2.5.1.2.1. ControllerGeneral configuration：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">2.5.1.2.2. 波特率配置：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">2.5.1.2.3. 波特率参数配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#m" class="md-nav__link">2.5.1.2.4. 5M及以上波特率配置:</a>
+        </li>
+        <li class="md-nav__item"><a href="#fifo-fifo-filter-optional" class="md-nav__link">2.5.1.2.5. 激活 FIFO 及 FIFO Filter类型配置（Optional）</a>
+        </li>
+        <li class="md-nav__item"><a href="#ramblock-optional" class="md-nav__link">2.5.1.2.6. 激活 RamBlock（Optional）</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#canhardwareobject" class="md-nav__link">2.5.1.3. 示例：CanHardwareObject</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hrh-fifo" class="md-nav__link">2.5.1.3.1. Hrh 使用 FIFO：</a>
+        </li>
+        <li class="md-nav__item"><a href="#hth-mb" class="md-nav__link">2.5.1.3.2. Hth 使用多个 MB:</a>
+        </li>
+        <li class="md-nav__item"><a href="#hoh-mb-enhenced-mb" class="md-nav__link">2.5.1.3.3. Hoh 使用某个普通 MB/enhenced MB</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">2.5.2. 初始化和调度</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">2.5.3. 时序图</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#transmission-request" class="md-nav__link">2.5.3.1. Transmission request</a>
+        </li>
+        <li class="md-nav__item"><a href="#transmit-confirmation-interrupt-mode" class="md-nav__link">2.5.3.2. Transmit confirmation (interrupt mode)</a>
+        </li>
+        <li class="md-nav__item"><a href="#receive-indication-interrupt-mode" class="md-nav__link">2.5.3.3. Receive indication (interrupt mode)</a>
+        </li>
+        <li class="md-nav__item"><a href="#transmit-confirmation-polling-mode" class="md-nav__link">2.5.3.4. Transmit confirmation (polling mode)</a>
+        </li>
+        <li class="md-nav__item"><a href="#receive-indication-polling-mode" class="md-nav__link">2.5.3.5. Receive indication (polling mode)</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">2.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">2.5.5. 多核支持</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">2.5.6. 其他</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="mcu-mcalcdd-can-mcu-mcallcdd-can-4-integration--page-root"><span class="section-number">2.5. </span>集成指导<a class="headerlink" href="#mcu-mcalcdd-can-mcu-mcallcdd-can-4-integration--page-root" title="此标题的永久链接">¶</a></h1>
+<section id="id2">
+<h2 id="id2"><span class="section-number">2.5.1. </span>配置<a class="headerlink" href="#id2" title="此标题的永久链接">¶</a></h2>
+<section id="cangeneral">
+<h3 id="cangeneral"><span class="section-number">2.5.1.1. </span>示例：CanGeneral<a class="headerlink" href="#cangeneral" title="此标题的永久链接">¶</a></h3>
+<p>通过勾选CanGeneral中相应功能与否，决定对应的功能是否在CAN驱动中开启。</p>
+<img alt="../../_images/image23.png" class="align-center" src="../../_images/image23.png"/>
+</section>
+<section id="cancontroller">
+<h3 id="cancontroller"><span class="section-number">2.5.1.2. </span>示例：CanController<a class="headerlink" href="#cancontroller" title="此标题的永久链接">¶</a></h3>
+<p>通过设置Name参数，设置CanController在配置文件中的符号名，配置controller相关的通用配置、波特率参数、RamBlock及FIFO配置。</p>
+<section id="controllergeneral-configuration">
+<h4 id="controllergeneral-configuration"><span class="section-number">2.5.1.2.1. </span>ControllerGeneral configuration：<a class="headerlink" href="#controllergeneral-configuration" title="此标题的永久链接">¶</a></h4>
+<img alt="../../_images/image33.png" class="align-center" src="../../_images/image33.png"/>
+<img alt="../../_images/image42.png" class="align-center" src="../../_images/image42.png"/>
+<p>选择当前配置的对应于硬件哪路CAN；配置处理模式Polling/interrupt；勾选各feature特性是否使能；配置Can模块的参考时钟。</p>
+</section>
+<section id="id3">
+<h4 id="id3"><span class="section-number">2.5.1.2.2. </span>波特率配置：<a class="headerlink" href="#id3" title="此标题的永久链接">¶</a></h4>
+<p>每个controller可以配置多个可选的波特率组合：</p>
+<img alt="../../_images/image52.png" class="align-center" src="../../_images/image52.png"/>
+<p>静态初始化的默认参数通过如下位置的配置项来选定：</p>
+<img alt="../../_images/image61.png" class="align-center" src="../../_images/image61.png"/>
+</section>
+<section id="id4">
+<h4 id="id4"><span class="section-number">2.5.1.2.3. </span>波特率参数配置<a class="headerlink" href="#id4" title="此标题的永久链接">¶</a></h4>
+<p>CAN配置（500K，采样点80%）举例：</p>
+<img alt="../../_images/image72.png" class="align-center" src="../../_images/image72.png"/>
+<p>Disable FD部分的参数，根据时钟及波特率配置合适的分频及参数即可。
+CANFD（500k+2M，采样点80%）配置举例：</p>
+<img alt="../../_images/image81.png" class="align-center" src="../../_images/image81.png"/>
+<p>激活FD部分的参数，根据时钟及波特率配置合适的分频及参数即可。若不配置CanFd部分的分频，则会默认使用与仲裁场相同的分频系数。</p>
+</section>
+<section id="m">
+<h4 id="m"><span class="section-number">2.5.1.2.4. </span>5M及以上波特率配置:<a class="headerlink" href="#m" title="此标题的永久链接">¶</a></h4>
+<p>当配置5M及以上波特率时，需配置补偿参数，例如：</p>
+<img alt="../../_images/image92.png" class="align-center" src="../../_images/image92.png"/>
+<p>补偿参数计算公式如下：
+TDC offset = (Seg1+Prop+1)*Fd Prescaler</p>
+</section>
+<section id="fifo-fifo-filter-optional">
+<h4 id="fifo-fifo-filter-optional"><span class="section-number">2.5.1.2.5. </span>激活 FIFO 及 FIFO Filter类型配置（Optional）<a class="headerlink" href="#fifo-fifo-filter-optional" title="此标题的永久链接">¶</a></h4>
+<p>Controller 若使用 fifo，须使用 enhenced fifo。
+例如：</p>
+<img alt="../../_images/image102.png" class="align-center" src="../../_images/image102.png"/>
+<p>需选择一种filter类型，比如RANGE_FILTER_SCHEME，即fifo按照范围进行过滤。该配置项会影响各个 CanHardwareObject的filter配置情况，比如：</p>
+<img alt="../../_images/image113.png" class="align-center" src="../../_images/image113.png"/>
+<p>当选择RANGE_FILTER_SCHEME时需要至少配置2对filter，每对中一个为id范围的low，一个为id范围的high。
+驱动实际工作中，会逐个检索每对配置，如果接收ID不在范围内，则会检索第二对filter对应的id范围，直至检索完毕所有的filter对。
+上述图中的举例，第一对id filter范围为：0x0~0x7ff（不区分can或canfd），已经包含了标准帧所有的正常通信id范围，因此不会向0x600~0x7ff检索。</p>
+</section>
+<section id="ramblock-optional">
+<h4 id="ramblock-optional"><span class="section-number">2.5.1.2.6. </span>激活 RamBlock（Optional）<a class="headerlink" href="#ramblock-optional" title="此标题的永久链接">¶</a></h4>
+<p>CANFD必须配置CanRamBlock；FIFO模式下该配置项不影响其深度。
+普通CAN可以不配置CanRamBlock，其layout会默认按照8byte划分。
+RamBlock有两种划分layout的方式，一种是统一的layout，也就是各个Block的划分一样；一种是自定义选择layout（8/16/32/64byte），也就是每个Block的划分可以不同：</p>
+<img alt="../../_images/image121.png" class="align-center" src="../../_images/image121.png"/>
+<img alt="../../_images/image131.png" class="align-center" src="../../_images/image131.png"/>
+<p>不同的Block layout定义会影响Block0~3的Hoh容量，例如：
+1）当layout配置为8byte时，Block0~3的Hoh容量为32个；
+2）当layout配置为64byte时，Block0~3的Hoh容量为7个；
+Block4~7的 Hoh layout及容量固定：64byte*7个。
+Can0~Can3的hardware object只可以关联Block0~3；Can4~Can9的hardware object可以关联Block0~7。</p>
+</section>
+</section>
+<section id="canhardwareobject">
+<h3 id="canhardwareobject"><span class="section-number">2.5.1.3. </span>示例：CanHardwareObject<a class="headerlink" href="#canhardwareobject" title="此标题的永久链接">¶</a></h3>
+<p>发送(hth)/接收(hrh)单元：</p>
+<img alt="../../_images/image141.png" class="align-center" src="../../_images/image141.png"/>
+<p>注意ObjectID，tx要在rx后面。
+同一路CAN上可以配置一个或多个hrh或者hth。
+Hrh或hth的配置都需要reference相应的controller。
+CanController配置的Default Baudrate决定了该路是CANorCANFD。</p>
+<section id="hrh-fifo">
+<h4 id="hrh-fifo"><span class="section-number">2.5.1.3.1. </span>Hrh 使用 FIFO：<a class="headerlink" href="#hrh-fifo" title="此标题的永久链接">¶</a></h4>
+<p>示例：</p>
+<img alt="../../_images/image15.png" class="align-center" src="../../_images/image15.png"/>
+<p>Can0~Can3 fifo 深度为 64byte*8；
+Can4~Can9 fifo 深度为 64byte*32。</p>
+</section>
+<section id="hth-mb">
+<h4 id="hth-mb"><span class="section-number">2.5.1.3.2. </span>Hth 使用多个 MB:<a class="headerlink" href="#hth-mb" title="此标题的永久链接">¶</a></h4>
+<img alt="../../_images/image16.png" class="align-center" src="../../_images/image16.png"/>
+<p>本质上还是MB，Can Hw Object Count受到所选择的Block的限制。</p>
+</section>
+<section id="hoh-mb-enhenced-mb">
+<h4 id="hoh-mb-enhenced-mb"><span class="section-number">2.5.1.3.3. </span>Hoh 使用某个普通 MB/enhenced MB<a class="headerlink" href="#hoh-mb-enhenced-mb" title="此标题的永久链接">¶</a></h4>
+<p>当tx和rx全部使用MB方式时，需将fifo disable掉：</p>
+<img alt="../../_images/image171.png" class="align-center" src="../../_images/image171.png"/>
+<p>hrh若使用MB，则类型配置为 FULL，Count数量配置为 1：</p>
+<img alt="../../_images/image181.png" class="align-center" src="../../_images/image181.png"/>
+<p>配置选择RAM_BLOCK_0~3相当于配置了普通MB（layout默认8byte，激活RamBlock后可配置）；选择RAM_BLOCK_4~7相当于配置了enhenced MB（layout固定的64byte），例如：</p>
+<img alt="../../_images/image191.png" class="align-center" src="../../_images/image191.png"/>
+<p>对于MB/enhanced MB，需对Hrh配置filter，否则任意id的报文将抢占使用该MB。例如：</p>
+<img alt="../../_images/image20.png" class="align-center" src="../../_images/image20.png"/>
+<p>MCU特定的CAN通道和HardwareOject符号名称在Can_Cfg.h生成文件中定义。
+下面的代码片段显示了CAN通道和HardwareObjects的MCU特定的符号名称举例：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*=================================================================================================</span>
+<span class="cm">*                                      DEFINES AND MACROS</span>
+<span class="cm">=================================================================================================*/</span>
+<span class="cm">/**</span>
+<span class="cm">*   @brief      Symbolic Name generated for Can Controller</span>
+<span class="cm">*/</span>
+<span class="cp">#define CanController_0    ((uint8)0U)</span>
+<span class="cp">#define CanController_1    ((uint8)1U)</span>
+<span class="cp">#define CanController_2    ((uint8)2U)</span>
+<span class="cp">#define CanController_3    ((uint8)3U)</span>
+<span class="cp">#define CanController_4    ((uint8)4U)</span>
+<span class="cp">#define CanController_5    ((uint8)5U)</span>
+<span class="cp">#define CanController_6    ((uint8)6U)</span>
+<span class="cp">#define CanController_7    ((uint8)7U)</span>
+<span class="cp">#define CanController_8    ((uint8)8U)</span>
+<span class="cp">#define CanController_9    ((uint8)9U)</span>
+
+<span class="cm">/**</span>
+<span class="cm">*   @brief      Symbolic Name generated for Can HardwareObject</span>
+<span class="cm">*/</span>
+<span class="cp">#define Can0_Rx    ((Can_HwHandleType)0U)</span>
+<span class="cp">#define Can1_Rx    ((Can_HwHandleType)1U)</span>
+<span class="cp">#define Can2_Rx    ((Can_HwHandleType)2U)</span>
+<span class="cp">#define Can3_Rx    ((Can_HwHandleType)3U)</span>
+<span class="cp">#define Can4_Rx    ((Can_HwHandleType)4U)</span>
+<span class="cp">#define Can5_Rx    ((Can_HwHandleType)5U)</span>
+<span class="cp">#define Can6_Rx    ((Can_HwHandleType)6U)</span>
+<span class="cp">#define Can7_Rx    ((Can_HwHandleType)7U)</span>
+<span class="cp">#define Can8_Rx    ((Can_HwHandleType)8U)</span>
+<span class="cp">#define Can9_Rx    ((Can_HwHandleType)9U)</span>
+<span class="cp">#define Can0_Tx_BL0    ((Can_HwHandleType)10U)</span>
+<span class="cp">#define Can1_Tx_BL0    ((Can_HwHandleType)11U)</span>
+<span class="cp">#define Can2_Tx_BL0    ((Can_HwHandleType)12U)</span>
+<span class="p">......</span>
+</pre></div>
+</div>
+<p>CAN模块相关的所有配置集合，在Can_PBcfg.c生成文件中定义，外部可extern声明后使用。
+下面的代码片段显示了CAN模块所有配置集合的MCU特定的符号名称：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*==================================================================================================</span>
+<span class="cm">*                                      GLOBAL CONSTANTS</span>
+<span class="cm">==================================================================================================*/</span>
+<span class="cm">/**</span>
+<span class="cm">*   @brief  Top level structure contain all Can driver Config</span>
+<span class="cm">*/</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">Can_ConfigType</span><span class="w"> </span><span class="n">Can_Config</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Configuration Core ID */</span>
+<span class="w">    </span><span class="p">(</span><span class="n">uint32</span><span class="p">)</span><span class="mi">0U</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* The HTH first Index after HRH consecutive */</span>
+<span class="w">    </span><span class="p">(</span><span class="n">Can_HwHandleType</span><span class="p">)</span><span class="mi">10U</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Mapping Controller ID to Controller Hw Offset */</span>
+<span class="w">    </span><span class="n">Can_aCtrlOffsetToCtrlIDMap</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Mapping Controller ID to Hardware Object ID */</span>
+<span class="w">    </span><span class="n">Can_aHwObjIDToCtrlIDMap</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Pointer point to Can Hw Object Config */</span>
+<span class="w">    </span><span class="n">Can_aHwObjectConfig</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Array of Pointer to Controller infomation have aligned by Controller ID */</span>
+<span class="w">    </span><span class="n">Can_apController</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">2.5.2. </span>初始化和调度<a class="headerlink" href="#id5" title="此标题的永久链接">¶</a></h2>
+<p>通用I/O引脚的初始化不在CAN驱动程序的范围内，应由端口驱动程序完成。CAN驱动应该在Port驱动初始化后使用。
+CAN驱动初始化函数为Can_Init(…);
+当使用轮询模式时，需使用调度函数：
+Can_MainFunction_Write();和Can_MainFunction_Read();</p>
+</section>
+<section id="id6">
+<h2 id="id6"><span class="section-number">2.5.3. </span>时序图<a class="headerlink" href="#id6" title="此标题的永久链接">¶</a></h2>
+<p>下图显示了调用Can_Write()、中断模式下的CanIf_TxConfirmation()和CanIf_RxIndication()，以及轮询模式下的CanIf_TxConfirmation()和CanIf_RxIndication()服务时的顺序。它们显示上层模块与CAN驱动之间的交互关系。
+如下序列图来自于 AUTOSAR_SWS_CANInterface.pdf。</p>
+<section id="transmission-request">
+<h3 id="transmission-request"><span class="section-number">2.5.3.1. </span>Transmission request<a class="headerlink" href="#transmission-request" title="此标题的永久链接">¶</a></h3>
+<img alt="../../_images/image211.png" class="align-center" src="../../_images/image211.png"/>
+</section>
+<section id="transmit-confirmation-interrupt-mode">
+<h3 id="transmit-confirmation-interrupt-mode"><span class="section-number">2.5.3.2. </span>Transmit confirmation (interrupt mode)<a class="headerlink" href="#transmit-confirmation-interrupt-mode" title="此标题的永久链接">¶</a></h3>
+<img alt="../../_images/image221.png" class="align-center" src="../../_images/image221.png"/>
+</section>
+<section id="receive-indication-interrupt-mode">
+<h3 id="receive-indication-interrupt-mode"><span class="section-number">2.5.3.3. </span>Receive indication (interrupt mode)<a class="headerlink" href="#receive-indication-interrupt-mode" title="此标题的永久链接">¶</a></h3>
+<img alt="../../_images/image231.png" class="align-center" src="../../_images/image231.png"/>
+</section>
+<section id="transmit-confirmation-polling-mode">
+<h3 id="transmit-confirmation-polling-mode"><span class="section-number">2.5.3.4. </span>Transmit confirmation (polling mode)<a class="headerlink" href="#transmit-confirmation-polling-mode" title="此标题的永久链接">¶</a></h3>
+<img alt="../../_images/image24.png" class="align-center" src="../../_images/image24.png"/>
+</section>
+<section id="receive-indication-polling-mode">
+<h3 id="receive-indication-polling-mode"><span class="section-number">2.5.3.5. </span>Receive indication (polling mode)<a class="headerlink" href="#receive-indication-polling-mode" title="此标题的永久链接">¶</a></h3>
+<img alt="../../_images/image25.png" class="align-center" src="../../_images/image25.png"/>
+</section>
+</section>
+<section id="memmap">
+<h2 id="memmap"><span class="section-number">2.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="此标题的永久链接">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Section name</strong></p></td>
+<td><p><strong>Type of
+section</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>CAN_START_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration
+Data</p></td>
+<td><p>Start of Memory Section
+for Config Data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN_STOP_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration
+Data</p></td>
+<td><p>End of Memory Section
+for Config Data.</p></td>
+</tr>
+<tr class="row-even"><td><p>CAN_START_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>Start of memory Section
+for Code.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN_STOP_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>End of memory Section
+for Code.</p></td>
+</tr>
+<tr class="row-even"><td><p>CAN_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,
+structures, arrays.
+These variables are
+initialized with zero
+after every reset.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN_STOP_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+</tr>
+<tr class="row-even"><td><p>CAN_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>Start of Memory Section
+for Constant Data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>End of Memory Section
+for Constant Data.</p></td>
+</tr>
+<tr class="row-even"><td><p>CAN_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,
+structures, arrays.
+These variables are
+initialized with
+certain values after
+every reset.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h2 id="id7"><span class="section-number">2.5.5. </span>多核支持<a class="headerlink" href="#id7" title="此标题的永久链接">¶</a></h2>
+<p>Can根据类型II实现“Autosar4.4 MCAL多核分配”，其中可映射元素设置为HW单元。有关更多详细信息，请参阅AUTOSAR_EXP_BSWDistributionGuide。</p>
+<ol class="arabic simple">
+<li><p>Can和可映射元素可以通过“CanEcucPartionRef”分配给零个、一个或多个ECUC分区。如果Can映射到零个ECUC分区，则Can行为将恢复为单核实现。如果Can映射到一个或多个ECUC分区，则Can强制执行以下多核假设：假设EcucCoreID以紧凑/连续的顺序定义，从零开始。其原理EcucPartitions的数量用于确定Can内部数组的大小，而EcucCoreID用于索引这些变量。</p></li>
+<li><p>假设每个核心分配一个EcucPartition。在Can驱动内，模块将使用GetCoreID API返回的核心ID来引用配置。</p></li>
+<li><p>Can假设在每个核心上执行初始化，Can_Init()使用不同的配置结构为每个核心单独调用。（类型II）Can初始化期望上层将正确的初始化指针传递给要使用驱动程序的分区。例如：EcucPartition_1被分配给CoreID1；Can_Init函数将与核心1上的Can_Confing_EcucPartition_1配置结构一起调用。</p></li>
+<li><p>如果启用了DET错误报告，Can将在每次API调用时检查请求的资源是否配置在当前core上可用。</p></li>
+<li><p>Can要求对NonCacheable MemMap部分中的相关变量进行相应的分配，以避免多核上下文中的数据损坏。</p></li>
+<li><p>Can假设RTE模块实现的EXCLUSIVE AREAS仅是核心感知的。其原理是，模块实现通过分离不同核心的可映射元素来确保数据完整性，从而在多核心作用域上以阻塞方式（例如：旋转锁定）实现排他性区域，可能会影响两个核心上的驱动程序的性能，尽管它们可能会访问单独的硬件元素。</p></li>
+</ol>
+</section>
+<section id="id8">
+<h2 id="id8"><span class="section-number">2.5.6. </span>其他<a class="headerlink" href="#id8" title="此标题的永久链接">¶</a></h2>
+<p>无</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcallcdd_can_3_api.html" title="2.4. 应用程序接口"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">2.4. </span>应用程序接口 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../dio/index.html" title="3. DIO用户手册"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3. </span>DIO用户手册 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

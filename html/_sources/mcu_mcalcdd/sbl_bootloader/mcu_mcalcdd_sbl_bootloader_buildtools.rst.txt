@@ -1,0 +1,39 @@
+SBL 编译打包工具
+====================
+
+编译
+-------
+
+在MCU代码仓库中的BootLoader目录下执行以下命令：
+
+.. code:: c
+
+     python build_autosar.py boot
+
+执行完编译命令之后，会在 ``output/dbg`` 目录生成 J6_BootLoader_DEBUG.bin。
+
+hpack打包工具
+-----------------
+
+如果使用Serial的NonSecure Boot方式，需要使用hpack打包工具（在MCU代码仓库的tools目录）将J6_BootLoader_DEBUG.bin打包生成bootrom可以识别的文件格式。
+
+- 将SBL镜像（J6_BootLoader_DEBUG.bin）放到 ``hpack/images/j6e/hsm/in/slot_a/`` 目录下
+- 在hpack目录下执行： ``./mk_pkg.sh -e``
+-  ``hpack/output/hsm/img/mt35xu/efusekey/non-secure/`` 目录下会生成 cmd_load_sbl， cmd_exit； ``hpack/output/hsm/img/mt35xu/efusekey/non-secure/slot_a/`` 目录下会生成 sbl.pkg
+
+build打包工具
+-----------------
+
+build打包工具开发环境参考 :doc:`开发环境准备 <../../j6_sysdev/j6_sysdev_development_environment>`
+
+build打包工具环境搭建参考 :doc:`Build 环境建立 <../../j6_sysdev/build/j6_sysdev_build>`
+
+如果使用Flash Boot或Serial Secure Boot方式，需要使用build打包工具（在Acore代码仓库，SBL镜像在 ``hbbin/mcubin/sbl/`` 目录下）将J6_BootLoader_DEBUG.bin打包生成带header的img文件。
+
+- 将SBL镜像（J6_BootLoader_DEBUG.bin）放到 ``hbbin/mcubin/sbl/`` 目录下
+- 在hbbin目录执行 ``./build.sh``
+- 执行 ``bd img flash_disk``
+- 在 ``out/debug-gcc_11.4-64/target/product/img_packages/`` 目录下会生成 SBL.img和 SBL_nose.img
+
+SBL.img是Secure Boot方式使用到的镜像，SBL_nose.img是NonSecure Boot使用到镜像。
+

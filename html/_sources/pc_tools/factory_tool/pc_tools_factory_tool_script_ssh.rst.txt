@@ -1,0 +1,134 @@
+板端测试脚本使用方法（ssh_tool）
+==================================
+
+在 resources\\app\\artifacts\\x86_64-win64\\hbfactory 中有两个文件夹uart_tool 和 ssh_tool，分别对应串口发送命令和ssh登录执行命令。
+
+本章节介绍修改ssh_tool的测试用例。
+
+板端测试脚本调用关系
+------------------------
+
+j6_evm_factory.tar.gz会在板子/userdata/test/路径解压，解压后执行tc_alltest.sh脚本。
+
+.. image:: ./media/userdata_test.png
+
+其中bins、jsonstat、jsonwriter、test_out.sh无需修改。
+
+tc_alltest.sh脚本内容比较简单，请将需要添加的内容加在红框区域，也可以不使用test_burn_pubkey.sh，自行开发。
+
+.. image:: ./media/tc_alltest.png
+
+板端测试脚本修改
+--------------------
+
+注意：需要添加case且能将结果返回给上位机。
+
+测试脚本使用分三步：
+
+1. 测试环境准备：包括设置测试用到的可执行文件的权限，删除上次的测试结果，只需要按照模板改一下就行了。
+
+2. 测试部分：执行测试，处理测试结果，准备jsonwrite的参数。
+
+3. 调用jsonwriter将测试结果dump成json文件到指定的文件夹。
+
+.. image:: ./media/burn_pubkey.png
+
+.. image:: ./media/burn_pubkey_result.png
+
+其中
+
+casename：测试名称。
+
+casedesc：测试case的描述，目前没在测试结果中体现。
+
+caseresult：测试结果。
+
+casestatus：补充详细的测试结果说明。
+
+板端测试脚本打包
+--------------------
+
+解压：tar zxvf j6_evm_factory.tar.gz，会产生alltc文件夹。
+
+打包：tar acvf j6_evm_factory.tar.gz
+alltc，之后替换system_config\\j6_evm_factory.tar.gz即可。
+
+举例说明
+------------
+
+比如要增加一个i2c1设备的测试脚本，测试的是个pmic设备，设备地址0x11。
+
+第一步：创建test_i2c1.sh，修改上一节的相关log/json名称
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: bash
+
+   if [ -f .pubkey_test.log ]; then
+       rm .pubkey_test.log
+   fi
+
+   chmod 0755 -R bins/
+
+   if [ ! -f "/userdata/tc/pubkey.json" ];then
+       echo "no pubkey.json"
+   else
+       echo "clean pubkey.json"
+       rm -rf /userdata/tc/pubkey.json
+   fi
+
+修改为
+
+.. code:: bash
+
+   if [ -f .i2c1.log ]; then
+       rm .i2c1.log
+   fi
+
+   chmod 0755 -R bins/
+
+   if [ ! -f "/userdata/tc/i2c1.json" ];then
+       echo "no i2c1.json"
+   else
+       echo "clean i2c1.json"
+       rm -rf /userdata/tc/i2c1.json
+   fi
+
+第二步：添加测试内容
+~~~~~~~~~~~~~~~~~~~~~~
+
+这里通过i2ctransfer读取pmic芯片的厂商信息进行测试。
+
+.. code:: bash
+
+   FS5600ID="0x11 0xb0"
+
+   deviceid=`i2ctransfer -f -y 1 w1@0x18 0x27 r2`
+   echo "detect FS5600 id: $deviceid"
+   if [ "$deviceid" != "$FS5600ID" ];then
+       echo "FS5600 detect fail."
+       caseresult="fail"
+       casestatus="Fail: No FS5600 Detected!"
+       casename="J6-I2C1"
+       casedesc="FS5600 detect"
+       ./bins/jsonwriter /userdata/tc $casename "$casedesc" $caseresult "$casestatus"
+       exit 1
+   fi
+
+第三步：增加测试通过结果输出
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: bash
+
+   caseresult="pass"
+   casestatus="OK:  FS5600  PF7100 MAX20411C MPQ2967 detected."
+   casename="J6-I2C1"
+   casedesc="detect i2c1 bus"
+   ./bins/jsonwriter /userdata/tc $casename "$casedesc" $caseresult "$casestatus"
+
+第四步：在tc_alltest.sh中添加执行test_i2c1.sh
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: bash
+
+   ./test_pubkey.sh
+   ./test_i2c1.sh

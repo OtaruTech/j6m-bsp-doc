@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>13.2. ptp时间同步</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="13.3. 全局时间源配置" href="j6_sysdev_global_time.html" />
+    <link rel="prev" title="13.1. 名词缩写及解释" href="j6_sysdev_timesync_abbreviation_zh_CN.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/timesync/j6_sysdev_ptp_timesync" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 13.2. ptp时间同步 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">13. </span>时间同步方案</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview.html" class="md-nav__link">1. 概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment.html" class="md-nav__link">2. 开发环境准备</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../build/index.html" class="md-nav__link">3. Build与生成镜像</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. 刷写方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">8. 低速总线</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">9. ETH量产指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pcie/index.html" class="md-nav__link">10. PCIe使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hbmem/index.html" class="md-nav__link">11. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ipc/index.html" class="md-nav__link">12. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">13. 时间同步方案</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_timesync_abbreviation_zh_CN.html" class="md-nav__link">13.1. 名词缩写及解释</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 13.2. ptp时间同步 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">13.2. ptp时间同步</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync--page-root" class="md-nav__link">13.2. ptp时间同步</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">13.2.1. 功能</a>
+        </li>
+        <li class="md-nav__item"><a href="#ptp4l" class="md-nav__link">13.2.2. ptp4l使用方法</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">13.2.2.1. 命令行参数</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">13.2.2.2. 配置文件的使用</a>
+        </li>
+        <li class="md-nav__item"><a href="#automotive" class="md-nav__link">13.2.2.3. automotive配置示例</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#phc2sys" class="md-nav__link">13.2.3. phc2sys使用方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">13.2.4. 综合示例</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">13.2.4.1. 命令行参数</a>
+        </li>
+        <li class="md-nav__item"><a href="#log" class="md-nav__link">13.2.4.2. Log示例</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">13.2.1. 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ptp4l" class="md-nav__link">13.2.2. ptp4l使用方法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#phc2sys" class="md-nav__link">13.2.3. phc2sys使用方法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">13.2.4. 综合示例</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_global_time.html" class="md-nav__link">13.3. 全局时间源配置</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_mcu_timesync.html" class="md-nav__link">13.4. MCU时间同步说明</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">14. 曝光同步</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">15. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">16. 存储</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">17. Log系统介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../usb/index.html" class="md-nav__link">18. USB使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">19. MCU系统开发指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_mcalcdd/index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync--page-root" class="md-nav__link">13.2. ptp时间同步</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">13.2.1. 功能</a>
+        </li>
+        <li class="md-nav__item"><a href="#ptp4l" class="md-nav__link">13.2.2. ptp4l使用方法</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">13.2.2.1. 命令行参数</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">13.2.2.2. 配置文件的使用</a>
+        </li>
+        <li class="md-nav__item"><a href="#automotive" class="md-nav__link">13.2.2.3. automotive配置示例</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#phc2sys" class="md-nav__link">13.2.3. phc2sys使用方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">13.2.4. 综合示例</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">13.2.4.1. 命令行参数</a>
+        </li>
+        <li class="md-nav__item"><a href="#log" class="md-nav__link">13.2.4.2. Log示例</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="ptp">
+<h1 id="j6-sysdev-timesync-j6-sysdev-ptp-timesync--page-root"><span class="section-number">13.2. </span>ptp时间同步<a class="headerlink" href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync--page-root" title="此标题的永久链接">¶</a></h1>
+<section id="id1">
+<h2 id="id1"><span class="section-number">13.2.1. </span>功能<a class="headerlink" href="#id1" title="此标题的永久链接">¶</a></h2>
+<p>该软件包含两个程序：ptp4l和phc2sys。这两个软件结合使用，就可以实现从master获取时间，同步J6X的PHC时间和Linux系统时间。</p>
+</section>
+<section id="ptp4l">
+<h2 id="ptp4l"><span class="section-number">13.2.2. </span>ptp4l使用方法<a class="headerlink" href="#ptp4l" title="此标题的永久链接">¶</a></h2>
+<section id="id2">
+<h3 id="id2"><span class="section-number">13.2.2.1. </span>命令行参数<a class="headerlink" href="#id2" title="此标题的永久链接">¶</a></h3>
+<p>ptp4l支持gptp功能，可以作为master，也可以作为slave；如果作为slave，可以从master获取时间，同步J6X的PHC时间和RTC时间。</p>
+<p>可以通过ptp4l -h查看帮助信息：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@:~#<span class="w"> </span>ptp4l<span class="w"> </span>-h
+
+usage:<span class="w"> </span>ptp4l<span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
+
+<span class="w"> </span>Delay<span class="w"> </span>Mechanism
+
+<span class="w"> </span>-A<span class="w">        </span>Auto,<span class="w"> </span>starting<span class="w"> </span>with<span class="w"> </span>E2E
+<span class="w"> </span>-E<span class="w">        </span>E2E,<span class="w"> </span>delay<span class="w"> </span>request-response<span class="w"> </span><span class="o">(</span>default<span class="o">)</span>
+<span class="w"> </span>-P<span class="w">        </span>P2P,<span class="w"> </span>peer<span class="w"> </span>delay<span class="w"> </span>mechanism
+
+<span class="w"> </span>Network<span class="w"> </span>Transport
+
+<span class="w"> </span>-2<span class="w">        </span>IEEE<span class="w"> </span><span class="m">802</span>.3
+<span class="w"> </span>-4<span class="w">        </span>UDP<span class="w"> </span>IPV4<span class="w"> </span><span class="o">(</span>default<span class="o">)</span>
+<span class="w"> </span>-6<span class="w">        </span>UDP<span class="w"> </span>IPV6
+
+<span class="w"> </span>Time<span class="w"> </span>Stamping
+
+<span class="w"> </span>-H<span class="w">        </span>HARDWARE<span class="w"> </span><span class="o">(</span>default<span class="o">)</span>
+<span class="w"> </span>-S<span class="w">        </span>SOFTWARE
+<span class="w"> </span>-L<span class="w">        </span>LEGACY<span class="w"> </span>HW
+
+<span class="w"> </span>Other<span class="w"> </span>Options
+
+<span class="w"> </span>-f<span class="w"> </span><span class="o">[</span>file<span class="o">]</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>configuration<span class="w"> </span>from<span class="w"> </span><span class="s1">'file'</span>
+<span class="w"> </span>-i<span class="w"> </span><span class="o">[</span>dev<span class="o">]</span><span class="w">  </span>interface<span class="w"> </span>device<span class="w"> </span>to<span class="w"> </span>use,<span class="w"> </span><span class="k">for</span><span class="w"> </span>example<span class="w"> </span><span class="s1">'eth0'</span>
+<span class="w">           </span><span class="o">(</span>may<span class="w"> </span>be<span class="w"> </span>specified<span class="w"> </span>multiple<span class="w"> </span><span class="nb">times</span><span class="o">)</span>
+<span class="w"> </span>-p<span class="w"> </span><span class="o">[</span>dev<span class="o">]</span><span class="w">  </span>Clock<span class="w"> </span>device<span class="w"> </span>to<span class="w"> </span>use,<span class="w"> </span>default<span class="w"> </span>auto
+<span class="w">           </span><span class="o">(</span>ignored<span class="w"> </span><span class="k">for</span><span class="w"> </span>SOFTWARE/LEGACY<span class="w"> </span>HW<span class="w"> </span><span class="nb">time</span><span class="w"> </span>stamping<span class="o">)</span>
+<span class="w"> </span>-d<span class="w"> </span><span class="o">[</span>pps<span class="w"> </span>dev<span class="o">]</span><span class="w">  </span>eth<span class="w"> </span>pps<span class="w"> </span>device<span class="w"> </span>to<span class="w"> </span>use
+<span class="w"> </span>-s<span class="w">        </span>slave<span class="w"> </span>only<span class="w"> </span>mode<span class="w"> </span><span class="o">(</span>overrides<span class="w"> </span>configuration<span class="w"> </span>file<span class="o">)</span>
+<span class="w"> </span>-l<span class="w"> </span><span class="o">[</span>num<span class="o">]</span><span class="w">  </span><span class="nb">set</span><span class="w"> </span>the<span class="w"> </span>logging<span class="w"> </span>level<span class="w"> </span>to<span class="w"> </span><span class="s1">'num'</span>
+<span class="w"> </span>-m<span class="w">        </span>print<span class="w"> </span>messages<span class="w"> </span>to<span class="w"> </span>stdout
+<span class="w"> </span>-q<span class="w">        </span><span class="k">do</span><span class="w"> </span>not<span class="w"> </span>print<span class="w"> </span>messages<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>syslog
+<span class="w"> </span>-v<span class="w">        </span>prints<span class="w"> </span>the<span class="w"> </span>software<span class="w"> </span>version<span class="w"> </span>and<span class="w"> </span>exits
+<span class="w"> </span>-h<span class="w">        </span>prints<span class="w"> </span>this<span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span>exits
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">13.2.2.2. </span>配置文件的使用<a class="headerlink" href="#id3" title="此标题的永久链接">¶</a></h3>
+<p>ptp4l可以通过-f参数指定配置文件。</p>
+<p>配置文件按段划分，空行和#开头的行会被忽略。</p>
+<p>有三种段类型：</p>
+<ol class="arabic simple">
+<li><p>[global]段，用来配置program选项，clock选项，默认port选项。</p></li>
+<li><p>port段使用被配置的网口的名字，如[eth0]段，其配置的选项会覆盖[global]段中默认port选项。port段可以为空内容，作用只是指定网口，这样命令行中不必使用-i选项。</p></li>
+<li><p>[unicast_master_table]段，配置单播table。</p></li>
+</ol>
+<p>配置文件的详细信息可以参考：<a class="reference external" href="https://linuxptp.nwtime.org/documentation/ptp4l/">https://linuxptp.nwtime.org/documentation/ptp4l/</a></p>
+</section>
+<section id="automotive">
+<h3 id="automotive"><span class="section-number">13.2.2.3. </span>automotive配置示例<a class="headerlink" href="#automotive" title="此标题的永久链接">¶</a></h3>
+<p>automotive-master.cfg:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
+<span class="c1"># Automotive Profile example configuration for master containing those</span>
+<span class="c1"># attributes which differ from the defaults.  See the file, default.cfg, for</span>
+<span class="c1"># the complete list of available options.</span>
+<span class="c1">#</span>
+<span class="o">[</span>global<span class="o">]</span>
+<span class="c1"># Options carried over from gPTP.</span>
+gmCapable<span class="w">       </span><span class="m">1</span>
+priority1<span class="w">       </span><span class="m">248</span>
+priority2<span class="w">       </span><span class="m">248</span>
+logSyncInterval<span class="w">     </span>-3
+syncReceiptTimeout<span class="w">  </span><span class="m">3</span>
+neighborPropDelayThresh<span class="w"> </span><span class="m">800</span>
+min_neighbor_prop_delay<span class="w"> </span>-20000000
+assume_two_step<span class="w">     </span><span class="m">1</span>
+path_trace_enabled<span class="w">  </span><span class="m">1</span>
+follow_up_info<span class="w">      </span><span class="m">1</span>
+transportSpecific<span class="w">   </span>0x1
+ptp_dst_mac<span class="w">     </span><span class="m">01</span>:80:C2:00:00:0E
+network_transport<span class="w">   </span>L2
+delay_mechanism<span class="w">     </span>P2P
+<span class="c1">#</span>
+<span class="c1"># Automotive Profile specific options</span>
+<span class="c1">#</span>
+BMCA<span class="w">            </span>noop
+masterOnly<span class="w">      </span><span class="m">1</span>
+inhibit_announce<span class="w">    </span><span class="m">1</span>
+asCapable<span class="w">               </span><span class="nb">true</span>
+inhibit_delay_req<span class="w">       </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>automotive-slave.cfg:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
+<span class="c1"># Automotive Profile example configuration for slaves containing those</span>
+<span class="c1"># attributes which differ from the defaults.  See the file, default.cfg, for</span>
+<span class="c1"># the complete list of available options.</span>
+<span class="c1">#</span>
+<span class="o">[</span>global<span class="o">]</span>
+<span class="c1">#</span>
+<span class="c1"># Options carried over from gPTP.</span>
+<span class="c1">#</span>
+gmCapable<span class="w">       </span><span class="m">1</span>
+priority1<span class="w">       </span><span class="m">248</span>
+priority2<span class="w">       </span><span class="m">248</span>
+logSyncInterval<span class="w">     </span>-3
+syncReceiptTimeout<span class="w">  </span><span class="m">3</span>
+neighborPropDelayThresh<span class="w"> </span><span class="m">800</span>
+min_neighbor_prop_delay<span class="w"> </span>-20000000
+assume_two_step<span class="w">     </span><span class="m">1</span>
+path_trace_enabled<span class="w">  </span><span class="m">1</span>
+follow_up_info<span class="w">      </span><span class="m">1</span>
+transportSpecific<span class="w">   </span>0x1
+ptp_dst_mac<span class="w">     </span><span class="m">01</span>:80:C2:00:00:0E
+network_transport<span class="w">   </span>L2
+delay_mechanism<span class="w">     </span>P2P
+<span class="c1">#</span>
+<span class="c1"># Automotive Profile specific options</span>
+<span class="c1">#</span>
+BMCA<span class="w">            </span>noop
+slaveOnly<span class="w">       </span><span class="m">1</span>
+inhibit_announce<span class="w">    </span><span class="m">1</span>
+asCapable<span class="w">               </span><span class="nb">true</span>
+ignore_source_id<span class="w">    </span><span class="m">1</span>
+<span class="c1"># Required to quickly correct Time Jumps in master</span>
+step_threshold<span class="w">          </span><span class="m">1</span>
+operLogSyncInterval<span class="w">     </span><span class="m">0</span>
+operLogPdelayReqInterval<span class="w"> </span><span class="m">2</span>
+msg_interval_request<span class="w">     </span><span class="m">1</span>
+servo_offset_threshold<span class="w">   </span><span class="m">30</span>
+servo_num_offset_values<span class="w">  </span><span class="m">10</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="phc2sys">
+<h2 id="phc2sys"><span class="section-number">13.2.3. </span>phc2sys使用方法<a class="headerlink" href="#phc2sys" title="此标题的永久链接">¶</a></h2>
+<p>phc2sys运行后，可以将Linux系统时间，设置为J6X的PHC时间。</p>
+<p>可以通过phc2sys –h查看使用说明：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@:~#<span class="w"> </span>phc2sys<span class="w"> </span>-h
+
+usage:<span class="w"> </span>phc2sys<span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
+
+
+<span class="w"> </span>automatic<span class="w"> </span>configuration:
+<span class="w"> </span>-a<span class="w">             </span>turn<span class="w"> </span>on<span class="w"> </span>autoconfiguration
+<span class="w"> </span>-r<span class="w">             </span>synchronize<span class="w"> </span>system<span class="w"> </span><span class="o">(</span>realtime<span class="o">)</span><span class="w"> </span>clock
+<span class="w">                </span>repeat<span class="w"> </span>-r<span class="w"> </span>to<span class="w"> </span>consider<span class="w"> </span>it<span class="w"> </span>also<span class="w"> </span>as<span class="w"> </span>a<span class="w"> </span><span class="nb">time</span><span class="w"> </span><span class="nb">source</span>
+<span class="w"> </span>manual<span class="w"> </span>configuration:
+<span class="w"> </span>-c<span class="w"> </span><span class="o">[</span>dev<span class="p">|</span>name<span class="o">]</span><span class="w">  </span>slave<span class="w"> </span>clock<span class="w"> </span><span class="o">(</span>CLOCK_REALTIME<span class="o">)</span>
+<span class="w"> </span>-d<span class="w"> </span><span class="o">[</span>dev<span class="o">]</span><span class="w">       </span>master<span class="w"> </span>PPS<span class="w"> </span>device
+<span class="w"> </span>-s<span class="w"> </span><span class="o">[</span>dev<span class="p">|</span>name<span class="o">]</span><span class="w">  </span>master<span class="w"> </span>clock
+<span class="w"> </span>-O<span class="w"> </span><span class="o">[</span>offset<span class="o">]</span><span class="w">    </span>slave-master<span class="w"> </span><span class="nb">time</span><span class="w"> </span>offset<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="o">)</span>
+<span class="w"> </span>-w<span class="w">             </span><span class="nb">wait</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>ptp4l
+<span class="w"> </span>common<span class="w"> </span>options:
+<span class="w"> </span>-f<span class="w"> </span><span class="o">[</span>file<span class="o">]</span><span class="w">      </span>configuration<span class="w"> </span>file
+<span class="w"> </span>-E<span class="w"> </span><span class="o">[</span>pi<span class="p">|</span>linreg<span class="o">]</span><span class="w"> </span>clock<span class="w"> </span>servo<span class="w"> </span><span class="o">(</span>pi<span class="o">)</span>
+<span class="w"> </span>-P<span class="w"> </span><span class="o">[</span>kp<span class="o">]</span><span class="w">        </span>proportional<span class="w"> </span>constant<span class="w"> </span><span class="o">(</span><span class="m">0</span>.7<span class="o">)</span>
+<span class="w"> </span>-I<span class="w"> </span><span class="o">[</span>ki<span class="o">]</span><span class="w">        </span>integration<span class="w"> </span>constant<span class="w"> </span><span class="o">(</span><span class="m">0</span>.3<span class="o">)</span>
+<span class="w"> </span>-S<span class="w"> </span><span class="o">[</span>step<span class="o">]</span><span class="w">      </span>step<span class="w"> </span>threshold<span class="w"> </span><span class="o">(</span>disabled<span class="o">)</span>
+<span class="w"> </span>-F<span class="w"> </span><span class="o">[</span>step<span class="o">]</span><span class="w">      </span>step<span class="w"> </span>threshold<span class="w"> </span>only<span class="w"> </span>on<span class="w"> </span>start<span class="w"> </span><span class="o">(</span><span class="m">0</span>.00002<span class="o">)</span>
+<span class="w"> </span>-R<span class="w"> </span><span class="o">[</span>rate<span class="o">]</span><span class="w">      </span>slave<span class="w"> </span>clock<span class="w"> </span>update<span class="w"> </span>rate<span class="w"> </span><span class="k">in</span><span class="w"> </span>HZ<span class="w"> </span><span class="o">(</span><span class="m">1</span>.0<span class="o">)</span>
+<span class="w"> </span>-N<span class="w"> </span><span class="o">[</span>num<span class="o">]</span><span class="w">       </span>number<span class="w"> </span>of<span class="w"> </span>master<span class="w"> </span>clock<span class="w"> </span>readings<span class="w"> </span>per<span class="w"> </span>update<span class="w"> </span><span class="o">(</span><span class="m">5</span><span class="o">)</span>
+<span class="w"> </span>-L<span class="w"> </span><span class="o">[</span>limit<span class="o">]</span><span class="w">     </span>sanity<span class="w"> </span>frequency<span class="w"> </span>limit<span class="w"> </span><span class="k">in</span><span class="w"> </span>ppb<span class="w"> </span><span class="o">(</span><span class="m">200000000</span><span class="o">)</span>
+<span class="w"> </span>-M<span class="w"> </span><span class="o">[</span>num<span class="o">]</span><span class="w">       </span>NTP<span class="w"> </span>SHM<span class="w"> </span>segment<span class="w"> </span>number<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="o">)</span>
+<span class="w"> </span>-u<span class="w"> </span><span class="o">[</span>num<span class="o">]</span><span class="w">       </span>number<span class="w"> </span>of<span class="w"> </span>clock<span class="w"> </span>updates<span class="w"> </span><span class="k">in</span><span class="w"> </span>summary<span class="w"> </span>stats<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="o">)</span>
+<span class="w"> </span>-n<span class="w"> </span><span class="o">[</span>num<span class="o">]</span><span class="w">       </span>domain<span class="w"> </span>number<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="o">)</span>
+<span class="w"> </span>-x<span class="w">             </span>apply<span class="w"> </span>leap<span class="w"> </span>seconds<span class="w"> </span>by<span class="w"> </span>servo<span class="w"> </span>instead<span class="w"> </span>of<span class="w"> </span>kernel
+<span class="w"> </span>-z<span class="w"> </span><span class="o">[</span>path<span class="o">]</span><span class="w">      </span>server<span class="w"> </span>address<span class="w"> </span><span class="k">for</span><span class="w"> </span>UDS<span class="w"> </span><span class="o">(</span>/var/run/ptp4l<span class="o">)</span>
+<span class="w"> </span>-l<span class="w"> </span><span class="o">[</span>num<span class="o">]</span><span class="w">       </span><span class="nb">set</span><span class="w"> </span>the<span class="w"> </span>logging<span class="w"> </span>level<span class="w"> </span>to<span class="w"> </span><span class="s1">'num'</span><span class="w"> </span><span class="o">(</span><span class="m">6</span><span class="o">)</span>
+<span class="w"> </span>-t<span class="w"> </span><span class="o">[</span>tag<span class="o">]</span><span class="w">       </span>add<span class="w"> </span>tag<span class="w"> </span>to<span class="w"> </span>log<span class="w"> </span>messages
+<span class="w"> </span>-m<span class="w">             </span>print<span class="w"> </span>messages<span class="w"> </span>to<span class="w"> </span>stdout
+<span class="w"> </span>-q<span class="w">             </span><span class="k">do</span><span class="w"> </span>not<span class="w"> </span>print<span class="w"> </span>messages<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>syslog
+<span class="w"> </span>-v<span class="w">             </span>prints<span class="w"> </span>the<span class="w"> </span>software<span class="w"> </span>version<span class="w"> </span>and<span class="w"> </span>exits
+<span class="w"> </span>-h<span class="w">             </span>prints<span class="w"> </span>this<span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span>exits
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">13.2.4. </span>综合示例<a class="headerlink" href="#id4" title="此标题的永久链接">¶</a></h2>
+<section id="id5">
+<h3 id="id5"><span class="section-number">13.2.4.1. </span>命令行参数<a class="headerlink" href="#id5" title="此标题的永久链接">¶</a></h3>
+<p>下面示范如何通过ptp4l和phc2sys，将master的网卡时间同步到slave的网卡时间和系统时间。用户需要保证master设备和slave设备之间网络联通。</p>
+<p>Master端执行如下命令:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ptp4l<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-f<span class="w"> </span>/usr/conf/automotive-master.cfg<span class="w"> </span>-m<span class="w"> </span>-l<span class="w"> </span><span class="m">7</span>
+</pre></div>
+</div>
+<p>Slave端执行如下命令:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ptp4l<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-f<span class="w"> </span>/usr/conf/automotive-slave.cfg<span class="w"> </span>-m<span class="w"> </span>-l<span class="w"> </span><span class="m">7</span><span class="w"> </span>&gt;<span class="w"> </span>ptp4l.log<span class="w"> </span><span class="p">&amp;</span>
+phc2sys<span class="w"> </span>-s<span class="w"> </span>eth0<span class="w"> </span>-c<span class="w"> </span>CLOCK_REALTIME<span class="w"> </span>--transportSpecific<span class="o">=</span><span class="m">1</span><span class="w"> </span>-m<span class="w"> </span>--step_threshold<span class="o">=</span><span class="m">1000</span><span class="w"> </span>-w<span class="w"> </span>&gt;<span class="w"> </span>phc2sys.log<span class="w"> </span><span class="p">&amp;</span>
+</pre></div>
+</div>
+</section>
+<section id="log">
+<h3 id="log"><span class="section-number">13.2.4.2. </span>Log示例<a class="headerlink" href="#log" title="此标题的永久链接">¶</a></h3>
+<p>Slave端log:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ptp4l<span class="o">[</span><span class="m">8330</span>.884<span class="o">]</span>:<span class="w"> </span>PI<span class="w"> </span>servo:<span class="w"> </span>sync<span class="w"> </span>interval<span class="w"> </span><span class="m">1</span>.000<span class="w"> </span>kp<span class="w"> </span><span class="m">0</span>.700<span class="w"> </span>ki<span class="w"> </span><span class="m">0</span>.300000
+ptp4l<span class="o">[</span><span class="m">8330</span>.885<span class="o">]</span>:<span class="w"> </span>master<span class="w"> </span>offset<span class="w">         </span><span class="m">21</span><span class="w"> </span>s3<span class="w"> </span>freq<span class="w">    </span>-391<span class="w"> </span>path<span class="w"> </span>delay<span class="w">       </span><span class="m">690</span>
+ptp4l<span class="o">[</span><span class="m">8330</span>.998<span class="o">]</span>:<span class="w"> </span>port<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>delay<span class="w"> </span>timeout
+ptp4l<span class="o">[</span><span class="m">8330</span>.999<span class="o">]</span>:<span class="w"> </span>delay<span class="w">   </span>filtered<span class="w">        </span><span class="m">689</span><span class="w">   </span>raw<span class="w">        </span><span class="m">687</span>
+ptp4l<span class="o">[</span><span class="m">8331</span>.884<span class="o">]</span>:<span class="w"> </span>master<span class="w"> </span>offset<span class="w">         </span><span class="m">35</span><span class="w"> </span>s3<span class="w"> </span>freq<span class="w">    </span>-371<span class="w"> </span>path<span class="w"> </span>delay<span class="w">       </span><span class="m">689</span>
+ptp4l<span class="o">[</span><span class="m">8332</span>.885<span class="o">]</span>:<span class="w"> </span>master<span class="w"> </span>offset<span class="w">         </span><span class="m">47</span><span class="w"> </span>s3<span class="w"> </span>freq<span class="w">    </span>-349<span class="w"> </span>path<span class="w"> </span>delay<span class="w">       </span><span class="m">689</span>
+ptp4l<span class="o">[</span><span class="m">8333</span>.885<span class="o">]</span>:<span class="w"> </span>master<span class="w"> </span>offset<span class="w">         </span><span class="m">50</span><span class="w"> </span>s3<span class="w"> </span>freq<span class="w">    </span>-332<span class="w"> </span>path<span class="w"> </span>delay<span class="w">       </span><span class="m">689</span>
+ptp4l<span class="o">[</span><span class="m">8334</span>.885<span class="o">]</span>:<span class="w"> </span>master<span class="w"> </span>offset<span class="w">         </span><span class="m">22</span><span class="w"> </span>s3<span class="w"> </span>freq<span class="w">    </span>-345<span class="w"> </span>path<span class="w"> </span>delay<span class="w">       </span><span class="m">689</span>
+</pre></div>
+</div>
+<p>Master端log:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ptp4l<span class="o">[</span><span class="m">3469</span>.136<span class="o">]</span>:<span class="w"> </span>config<span class="w"> </span>item<span class="w"> </span>/var/run/ptp4l.inhibit_delay_req<span class="w"> </span>is<span class="w"> </span><span class="m">1</span>
+ptp4l<span class="o">[</span><span class="m">3469</span>.136<span class="o">]</span>:<span class="w"> </span>config<span class="w"> </span>item<span class="w"> </span><span class="o">(</span>null<span class="o">)</span>.uds_address<span class="w"> </span>is<span class="w"> </span><span class="s1">'/var/run/ptp4l'</span>
+ptp4l<span class="o">[</span><span class="m">3469</span>.136<span class="o">]</span>:<span class="w"> </span>port<span class="w"> </span><span class="m">0</span>:<span class="w"> </span>INITIALIZING<span class="w"> </span>to<span class="w"> </span>LISTENING<span class="w"> </span>on<span class="w"> </span>INIT_COMPLETE
+ptp4l<span class="o">[</span><span class="m">3469</span>.136<span class="o">]</span>:<span class="w"> </span>config<span class="w"> </span>item<span class="w"> </span><span class="o">(</span>null<span class="o">)</span>.slaveOnly<span class="w"> </span>is<span class="w"> </span><span class="m">0</span>
+ptp4l<span class="o">[</span><span class="m">3469</span>.136<span class="o">]</span>:<span class="w"> </span>port<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>received<span class="w"> </span>link<span class="w"> </span>status<span class="w"> </span>notification
+ptp4l<span class="o">[</span><span class="m">3469</span>.136<span class="o">]</span>:<span class="w"> </span>interface<span class="w"> </span>index<span class="w"> </span><span class="m">2</span><span class="w"> </span>is<span class="w"> </span>up
+ptp4l<span class="o">[</span><span class="m">3469</span>.261<span class="o">]</span>:<span class="w"> </span>port<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>master<span class="w"> </span>sync<span class="w"> </span>timeout
+ptp4l<span class="o">[</span><span class="m">3469</span>.386<span class="o">]</span>:<span class="w"> </span>port<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>master<span class="w"> </span>sync<span class="w"> </span>timeout
+ptp4l<span class="o">[</span><span class="m">3469</span>.511<span class="o">]</span>:<span class="w"> </span>port<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>master<span class="w"> </span>sync<span class="w"> </span>timeout
+ptp4l<span class="o">[</span><span class="m">3469</span>.636<span class="o">]</span>:<span class="w"> </span>port<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>master<span class="w"> </span>sync<span class="w"> </span>timeout
+ptp4l<span class="o">[</span><span class="m">3469</span>.761<span class="o">]</span>:<span class="w"> </span>port<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>master<span class="w"> </span>sync<span class="w"> </span>timeout
+ptp4l<span class="o">[</span><span class="m">3469</span>.886<span class="o">]</span>:<span class="w"> </span>port<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>master<span class="w"> </span>sync<span class="w"> </span>timeout
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_timesync_abbreviation_zh_CN.html" title="13.1. 名词缩写及解释"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">13.1. </span>名词缩写及解释 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_sysdev_global_time.html" title="13.3. 全局时间源配置"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">13.3. </span>全局时间源配置 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

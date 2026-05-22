@@ -1,0 +1,9 @@
+.. generated toc file
+
+J6X老化工具使用指南
+====================
+
+.. toctree::
+   :caption: Contents:
+
+   ./pc_tools_burn_in_tool_introduce.rst

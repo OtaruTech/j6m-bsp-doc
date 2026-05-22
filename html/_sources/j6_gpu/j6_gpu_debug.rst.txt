@@ -1,0 +1,220 @@
+调试方法
+================
+
+EGL
+---------------------------------
+借助EGL提供的调试功能，应用开发者可以根据调试功能的打印信息，结合 `EGL spec <https://registry.khronos.org/EGL/>`_，找出应用程序存在的错误。
+
+eglGetError接口
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| 每调用一次EGL的接口，相应的错误状态都会被记录下来，eglGetError可获取该错误状态（也可通过EGL接口的返回值判断当前状态）。
+| egl的所有版本都支持eglGetError。
+| 下面是eglGetError接口的使用例子，
+| 关于eglGetError的详细信息可参考 `EGL spec <https://registry.khronos.org/EGL/>`_。
+
+.. code:: CPP
+
+        void eglCheckError_(const char *file, int line);
+        #define eglCheckError() eglCheckError_(__FILE__, __LINE__)
+        void eglCheckError_(const char *file, int line)
+        {
+                EGLint errorCode;
+                while ((errorCode = eglGetError()) != EGL_SUCCESS)
+                {
+                        std::string error;
+                        switch (errorCode)
+                        {
+                                case EGL_NOT_INITIALIZED:                       error = "EGL_NOT_INITIALIZED"; break;
+                                case EGL_BAD_ACCESS:                            error = "EGL_BAD_ACCESS"; break;
+                                case EGL_BAD_ALLOC:                             error = "EGL_BAD_ALLOC"; break;
+                                case EGL_BAD_ATTRIBUTE:                         error = "EGL_BAD_ATTRIBUTE"; break;
+                                case EGL_BAD_CONTEXT:                           error = "EGL_BAD_CONTEXT"; break;
+                                case EGL_BAD_CONFIG:                            error = "EGL_BAD_CONFIG"; break;
+                                case EGL_BAD_CURRENT_SURFACE:                   error = "EGL_BAD_CURRENT_SURFACE"; break;
+                                case EGL_BAD_DISPLAY:                           error = "EGL_BAD_DISPLAY"; break;
+                                case EGL_BAD_SURFACE:                           error = "EGL_BAD_SURFACE"; break;
+                                case EGL_BAD_MATCH:                             error = "EGL_BAD_MATCH"; break;
+                                case EGL_BAD_PARAMETER:                         error = "EGL_BAD_PARAMETER"; break;
+                                case EGL_BAD_NATIVE_PIXMAP:                     error = "EGL_BAD_NATIVE_PIXMAP"; break;
+                                case EGL_BAD_NATIVE_WINDOW:                     error = "EGL_BAD_NATIVE_WINDOW"; break;
+                                case EGL_CONTEXT_LOST:                          error = "EGL_CONTEXT_LOST"; break;
+                        }
+                        std::cout << error << " | " << file << " (" << line << ")" << std::endl;
+                }
+        }
+
+	......
+	/* 此处是业务逻辑 */
+	imported_egl_images[image_index] = eglCreateImage(winsys->egl_display, EGL_NO_CONTEXT,
+					                  EGL_LINUX_DMA_BUF_EXT, NULL, image_attribs);
+	if (imported_egl_images[image_index] == EGL_NO_IMAGE) { // 判断返回值
+		eglCheckError(); // 进行状态检查
+		throw std::runtime_error("egl import external image failed");
+	}
+	......
+
+OpenGL ES
+---------------------------------
+
+借助OpenGL ES提供的调试功能，应用开发者可以根据调试功能的打印信息，
+结合 `OpenGL ES spec <https://registry.khronos.org/OpenGL/index_es.php>`_，找出应用程序存在的错误。
+
+glGeterror接口
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| 每调用一次OpenGL ES的接口，相应的错误状态都会被记录下来，glGeterror可获取该错误状态。
+| OpenGL ES的所有版本都支持glGeterror接口。
+| 下面是glGetError接口的使用例子，
+| 关于glGeterror的详细信息可参考 `OpenGL ES spec <https://registry.khronos.org/OpenGL/index_es.php>`_。
+
+.. code:: CPP
+
+	GLenum glCheckError_(const char *file, int line);
+        #define glCheckError() glCheckError_(__FILE__, __LINE__)
+        
+        GLenum glCheckError_(const char *file, int line)
+        {
+            GLenum errorCode;
+            while ((errorCode = glGetError()) != GL_NO_ERROR)
+            {
+                std::string error;
+                switch (errorCode)
+                {
+                    case GL_CONTEXT_LOST:                  error = "CONTEXT_LOST"; break;
+                    case GL_INVALID_ENUM:                  error = "INVALID_ENUM"; break;
+                    case GL_INVALID_VALUE:                 error = "INVALID_VALUE"; break;
+                    case GL_INVALID_OPERATION:             error = "INVALID_OPERATION"; break;
+                    case GL_STACK_OVERFLOW:                error = "STACK_OVERFLOW"; break;
+                    case GL_STACK_UNDERFLOW:               error = "STACK_UNDERFLOW"; break;
+                    case GL_OUT_OF_MEMORY:                 error = "OUT_OF_MEMORY"; break;
+                    case GL_INVALID_FRAMEBUFFER_OPERATION: error = "INVALID_FRAMEBUFFER_OPERATION"; break;
+                }
+                std::cout << error << " | " << file << " (" << line << ")" << std::endl;
+            }
+            return errorCode;
+        }
+
+	......
+	/* 此处是业务逻辑 */
+	glUniform1i(glGetUniformLocation(program_id[CALIBRATION_SHADER_INDEX], "gdc_texture"), 0);
+	glCheckError(); // 进行状态检查
+	glUniform1i(glGetUniformLocation(program_id[CALIBRATION_SHADER_INDEX], "m_texture"), 1);
+	glCheckError(); // 进行状态检查
+	......
+
+OpenGL ES3.2版本的debug output功能
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+| OpenGL ES3.2新增了debug output功能，借助该功能可更方便的进行OpenGL ES应用的开发，用户可自定义回调函数进行调试输出。
+| 当错误出现时，回调函数会被调用，打印相关信息。
+| 下面是一个debug output的使用示例（GPU Sample中也有debug output的示例），
+| 关于debug output的详细信息可参考 `OpenGL ES spec <https://registry.khronos.org/OpenGL/index_es.php>`_。
+
+.. code:: CPP
+
+	/* 这是回调函数 */
+	void glDebugContexOutput(GLenum source,
+                                 GLenum type,
+                                 unsigned int id,
+                                 GLenum severity,
+                                 GLsizei length,
+                                 const char *glmessage,
+                                 const void *user_param)
+        {
+                std::cout << "gles debug message:" <<  glmessage << std::endl;
+        }
+        
+        glGetIntegerv(GL_CONTEXT_FLAGS, &flags);
+        if (flags & GL_CONTEXT_FLAG_DEBUG_BIT)
+        {
+		glEnable(GL_DEBUG_OUTPUT); // 打开debug output功能
+		glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
+		glDebugMessageCallback(glDebugContexOutput, nullptr); // 设置回调函数
+		glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE);
+        } else {
+		std::cout << "Failed to set gles debug context!" << std::endl;
+		return -INIT_FAILED;
+        }
+
+.. hint::
+	| debug output功能会影响性能，建议只在调试时使用。
+
+Vulkan
+---------------------------------
+
+| Vulkan驱动程序内部仅完成最小的错误检查，应用程序应该肩负起正确使用API的责任。
+| 任何Vulkan API的使用错误都可能导致崩溃，如果不借助其他的工具，应用开发者很难找到错误位置。
+| 以下是Vulkan应用程序的调试方法介绍。
+
+Vulkan validation layer
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+VK_LAYER_KHRONOS_validation 是khronos实现的一个Vulkan layer，该layer可以作为Vulkan的验证层，为使用Vulkan API提供错误检查的辅助功能。
+开启validation layer后，Vulkan API使用上的错误会在应用程序运行时被打印出来，详细的资料请参考
+`VK_LAYER_KHRONOS_validation <https://vulkan.lunarg.com/doc/view/latest/linux/khronos_validation_layer.html>`_。
+与之相关还有VK_EXT_debug_report功能，详情请参考
+`VK_EXT_debug_report <https://registry.khronos.org/vulkan/specs/1.3-extensions/man/html/VK_EXT_debug_report.html>`_。
+
+OpenCL
+---------------------------------
+可通过OpenCL API接口返回值或者抛出异常对应用程序进行调试。
+
+接口返回值
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+调用OpenCL的接口后，接口会返回错误码，可根据错误码判断运行状态，以下以C风格为例（CPP风格上可能存在差异，但原理是相同的）：
+
+.. code:: CPP
+
+	// 形式1，通过传入指针返回错误码
+	cl_command_queue queue = clCreateCommandQueue(context, device_id, 0, &err);
+	if (err != CL_SUCCESS)
+	{
+		print_error(errCodeResult, msg);
+		return retValue;
+	}
+	// 形式2，通过返回值返回错误码
+	err = clEnqueueNDRangeKernel(queue, kernel[1], 2, NULL, threads, NULL, 0, NULL, NULL);
+	if (err != CL_SUCCESS)
+	{
+		print_error(errCodeResult, msg);
+		return retValue;
+	}
+
+
+抛出异常
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+在进行OpenCL CPP风格编程时，可通过定义宏开启OpenCL CPP的抛出异常功能，示例如下：
+
+.. code:: CPP
+
+	// 开启抛出异常功能
+	......
+	#define CL_HPP_ENABLE_EXCEPTIONS
+	#include <CL/opencl.hpp>
+	......
+	try {
+		// OpenCL 业务逻辑
+	}
+	// 捕捉异常
+	catch (const cl::Error& e) {
+		std::cout << e.what() << ": Error code " << e.err() << std::endl;
+	}
+
+GPU驱动
+----------
+GPU驱动提供sysfs节点调节性能相关的参数，这些参数一般保持默认值即可，如果有特殊需要可以自行更改。
+
+1. js_ctx_scheduling_mode
+
+该节点能够决定GPU的任务调度策略。当节点值设置为0时，GPU的任务调度策略为优先级策略；当节点设置为1时，GPU的调度策略为时间片轮转法。
+
+节点位置为：/sys/class/misc/mali0/device/js_ctx_scheduling_mode
+
+默认值为：0
+
+2. js_scheduling_period
+
+该节点能够决定GPU任务的切换时间。
+
+节点位置为：/sys/class/misc/mali0/device/js_scheduling_period
+
+默认值为：100（单位是ms）

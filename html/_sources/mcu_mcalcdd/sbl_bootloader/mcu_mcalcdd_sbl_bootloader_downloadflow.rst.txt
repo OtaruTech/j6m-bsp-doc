@@ -1,0 +1,135 @@
+SBL 启动方式说明
+====================
+
+SBL支持NonSecure/Secure 两种Boot模式，这两种Boot模式都支持Serial/Flash下载方式，Serial下载方式又可以细分为Uart/Usb两种。本章主要介绍各种启动方式所需镜像，以及具体步骤。
+
+Boot相关模式、下载方式可参考 :doc:`J6X Boot Mode <../../j6_sysdev/boot/j6_sysdev_boot_bootmode>`
+
+镜像烧写流程可参考 :doc:`镜像烧写工具使用 <../../j6_dvb_user/j6_dvb_user_image_burning>`
+
+Usb下载以及dfu工具可参考 :doc:`J6X USB下载功能说明 <../../j6_sysdev/usb/j6_sysdev_peri_usb_download>`
+
+下载并解压发布包，启动所需bin文件在 ``xmodem_tools/out/j6e/evm`` 目录下，所需img文件在 ``img_packages`` 目录下。
+J6_MCU_DEBUG.bin需要根据板子类型进行选择，例如matrix需要选择J6M_MCU_Matrix_V1.0.bin。
+MCU_Cluster0.img需要根据板子类型进行选择，例如matrix需要选择MCU_Cluster0_J6M_Matrix_V1.0.img。
+
+Serial Uart NonSecure Boot
+------------------------------
+
+所需镜像：
+
+.. code:: c
+
+     cmd_load_sbl、sbl.pkg、cmd_exit、scp.bin、ddrc_init_r52.bin、u-boot-spl.bin、J6_MCU_DEBUG.bin
+
+1. 将板子拨码设置Serial Uart NonSecure Boot模式；
+2. 在MCU串口依次加载cmd_load_sbl、sbl.pkg、cmd_exit文件；
+3. 在MCU串口依次加载scp.bin、ddrc_init_r52.bin、u-boot-spl.bin、J6_MCU_DEBUG.bin。
+
+Serial Usb NonSecure Boot
+-------------------------------
+
+所需镜像：
+
+.. code:: c
+
+     cmd_load_sbl、sbl.pkg、cmd_exit、scp.bin、ddrc_init_r52.bin、u-boot-spl.bin、J6_MCU_DEBUG.bin
+
+1. 将板子拨码设置Serial Usb NonSecure Boot模式；
+2. 通过dfu工具依次加载cmd_load_sbl、sbl.pkg、cmd_exit；
+   
+.. code:: c
+
+     dfu-util -d,3652:6610  -a 0 -D cmd_load_sbl
+     timeout /T 2
+     dfu-util -d,3652:6610  -a 0 -D sbl.pkg
+     timeout /T 2
+     dfu-util -d,3652:6610  -a 0 -D cmd_exit
+     timeout /T 3
+
+3. 通过dfu工具依次加载scp.bin、ddrc_init_r52.bin、u-boot-spl.bin、J6_MCU_DEBUG.bin。
+
+.. code:: c
+
+     dfu-util -d,3652:6620  -a 0 -D scp.bin -R
+     timeout /T 5
+     dfu-util -d,3652:6620  -a 0 -D ddrc_init_r52.bin -R
+     timeout /T 5
+     dfu-util -d,3652:6620  -a 0 -D u-boot-spl.bin -R
+     timeout /T 3
+     dfu-util -d,3652:6620  -a 0 -D J6_MCU_DEBUG.bin -R
+     timeout /T 3
+
+Flash NonSecure Boot
+-------------------------------
+
+将板子拨码设置Flash NonSecure Boot模式，重启之后就可以通过Flash NonSecure Boot模式启动。
+
+
+Serial Uart Secure Boot
+------------------------------
+
+所需镜像：
+
+.. code:: c
+
+     cmd_load_hsmfw、hsmfw_se.pkg、cmd_exit_hsmfw、fpt.img、keyimage.img、SBL.img、scp.img、
+     ddrc.img、spl.img、MCU_Cluster0.img
+
+1. 将板子拨码设置Serial Uart Secure Boot模式；
+2. 在MCU串口依次加载cmd_load_hsmfw、hsmfw_se.pkg、cmd_exit_hsmfw文件；
+3. 在HSM串口依次加载fpt.img、keyimage.img、SBL.img文件；
+4. 在MCU串口依次加载scp.img、ddrc.img、spl.img、MCU_Cluster0.img文件。
+
+Serial Usb Secure Boot
+-------------------------------
+
+所需镜像：
+
+.. code:: c
+
+     cmd_load_hsmfw、hsmfw_se.pkg、cmd_exit_hsmfw、fpt.img、keyimage.img、SBL.img、scp.img、
+     ddrc.img、spl.img、MCU_Cluster0.img
+
+1. 将板子拨码设置Serial Usb Secure Boot模式；
+2. 通过dfu工具依次加载cmd_load_hsmfw、hsmfw_se.pkg、cmd_exit_hsmfw；
+   
+.. code:: c
+
+     dfu-util -d,3652:6610  -a 0 -D cmd_load_hsmfw
+     timeout /T 2
+     dfu-util -d,3652:6610  -a 0 -D hsmfw_se.pkg
+     timeout /T 2
+     dfu-util -d,3652:6610  -a 0 -D cmd_exit_hsmfw
+     timeout /T 3
+
+3. 通过dfu工具依次加载fpt.img、keyimage.img、SBL.img；
+
+.. code:: c
+
+     dfu-util -d,3652:6615  -a 0 -D fpt.img -R
+     timeout /T 3
+     dfu-util -d,3652:6615  -a 0 -D keyimage.img -R
+     timeout /T 3
+     dfu-util -d,3652:6615  -a 0 -D SBL.img -R
+     timeout /T 3
+
+4. 通过dfu工具依次加载scp.img、ddrc.img、spl.img、MCU_Cluster0.img。
+
+.. code:: c
+
+     dfu-util -d,3652:6620  -a 0 -D scp.img -R
+     timeout /T 5
+     dfu-util -d,3652:6620  -a 0 -D ddrc.img -R
+     timeout /T 5
+     dfu-util -d,3652:6620  -a 0 -D spl.img -R 
+     timeout /T 3
+     dfu-util -d,3652:6620  -a 0 -D MCU_Cluster0.img -R
+     timeout /T 3
+
+Flash Secure Boot
+-------------------------------
+
+将板子拨码设置Flash Secure Boot模式，重启之后就可以通过Flash Secure Boot模式启动。
+
+

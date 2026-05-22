@@ -1,0 +1,125 @@
+network sample
+==============
+
+功能概述
+~~~~~~~~~
+
+Linux网络的使用是基于标准socket的，使用方法遵循socket标准即可，使用方式也比较多样，本文仅简单介绍下基于udp协议进行收发包的例子。
+
+
+软件架构说明
+-------------
+软件架构框图如下图所示 ：
+
+.. image:: ./media/network_sample.png
+
+代码位置及目录结构
+-------------------
+
+代码位置如下：
+
+.. code:: shell
+
+	$HR_TOP_DIR/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/network_sample
+
+目录结构如下：
+
+.. code:: shell
+
+	.
+	├── client
+	│   ├── Makefile
+	│   └── network_sample_client.c
+	├── Kconfig
+	├── Makefile
+	├── Makefile.in
+	├── server
+	│   ├── Makefile
+	│   └── network_sample_server.c
+
+server作为服务端进行收包，client作为客户端进行发包。
+
+编译
+~~~~~
+
+编译环境
+----------
+
+本sample的编译环境使用SDK中的build工具，请参考: :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build>`。
+
+编译命令
+
+.. code:: bash
+
+        # 进入SDK所有目录{sdk_dir}，并source构建环境（参见上）。
+        # 编译本sample:
+        bdm network_sample
+        # 输出文件:
+        {sdk_dir}/out/debug-gcc_{gcc_version}/build/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/network_sample
+
+
+
+
+运行
+~~~~~
+
+支持平台
+---------------
+
+Matrix6 E/M
+
+运行指南
+-----------
+
+运行环境搭建
+"""""""""""""""""
+- 确保Linux内核正常启动，网络配置正确。可以使用两台Matrix6 E/M直连进行测试，两台设备需要能够相互ping通，其中一台作为server（服务端），另外一台作为client（客户端）。本例子仅作为基础收发演示，**使用需用遵循一定的前提**：
+
+- 1.需要先运行服务端，然后运行客户端，客户端运行后，输入服务端的IP地址；
+
+- 2.该例子是一发一收，回合制的，即客户端输入服务端的IP地址后，由客户端先发送数据，然后服务端再发送数据；
+
+- 3.执行完成后，必须使用ctrl+c关闭该例子的服务端和客户端；
+
+- 4.该例子仅作为一个简单示例代码，暂未实现入参检测等鲁棒性功能，如果需要更多的功能，可以自行添加代码实现。
+
+
+执行测试用例
+"""""""""""""""""
+服务端运行:
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E02_Communication/network_sample/bin/network_sample_server
+
+客户端运行：
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E02_Communication/network_sample/bin/network_sample_client
+
+执行结果
+"""""""""""""""""
+服务端：
+
+.. code:: shell
+
+	root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/network_sample/bin/network_sample_server
+	[Client] hello server, this is client
+	
+	[Server] Enter message: hi client, this is server
+	^C
+	root@hobot:~#
+
+
+客户端：
+
+.. code:: shell
+
+	root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/network_sample/bin/network_sample_client
+	Enter server IP address: 192.168.0.110
+	[Client] Enter message: hello server, this is client
+	[Server] hi client, this is server
+
+	[Client] Enter message: ^C
+	root@hobot:~#

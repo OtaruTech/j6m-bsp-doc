@@ -1,0 +1,85 @@
+hbperfetto工具基本介绍
+======================
+
+工具获取
+-----------
+
+请联系地平线销服人员获取工具包。hbperfetto工具在windows_ui目录下。
+
+主要功能介绍
+---------------
+
+一款性能抓取与分析工具，可提供在线/离线抓取板端事件，可视化性能事件展示，sql数据查询及初步结果分析等功能。
+
+基本操作介绍
+---------------
+
+监控工具支持windows10 64位及以上版本。
+
+用户以压缩包的形式下载到工程文件，需要在对应平台内解压。
+
+解压J6工具集对应文件后，打开文件：
+
+windows平台：双击navigation.exe文件打开，导航栏中选工具箱，工具箱中打开profiling工具。
+
+简单使用介绍
+===================
+
+1. 打开trace文件
+
+.. image:: ./media/perf_1.png
+
+2. 在线抓取trace
+
+左侧选择record new trace
+
+.. image:: ./media/perf_2.png
+
+输入ip进行连接，工具会自动探测可以抓取的trace信息。
+
+.. image:: ./media/perf_3.png
+
+连接成功后可以进行抓取配置，配置CPU、MCU等内容后，可开始抓取。具体内容如下。
+
+.. image:: ./media/perf_4.png
+
+.. image:: ./media/perf_5.png
+
+或者自己选择平台类型
+
+.. image:: ./media/perf_7.png
+
+当前支持的trace类型有：
+
+==========  ====================== =====================
+序号          事件列表                依赖
+==========  ====================== =====================
+1                cpu调度信息         ftrace
+2               线程状态信息          ftrace
+3                cpu用量分析           /proc/stat
+4                系统memory统计        /proc/meminfo
+5                虚拟内存状态        /proc/vmstat
+6                进程状态统计        /proc/${pid}/stat
+7                cpu工作频率          sysfs
+8                cpu状态             ftrace
+9                系统调用跟踪         ftrace
+10                bpu工作频率         sysfs
+11                调用栈(火焰图)
+12            board/chip/power信息    sysfs
+13             创建/销毁线程信息       ftrace
+14                irq信息                ftrace
+15                softirq信息            ftrace
+16                ion用量统计            sysfs
+17                oom信息                ftrace
+18                i2c事件跟踪            ftrace
+19                themal统计            sysfs
+20                vio事件                ftrace
+21                vps flow path        ftrace
+==========  ====================== =====================
+
+3. demo查看
+
+.. image:: ./media/perf_6.png
+
+
+

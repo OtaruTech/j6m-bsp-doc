@@ -1,0 +1,194 @@
+cgroup sample
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+功能概述
+--------------
+本sample实现限制进程cpu占用率和运行的cpu核功能，此处主要介绍该sample的实现与使用方法。
+
+
+软件架构说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample基于自研的libhbcgroup API，通过操作cgroup的cpu子系统和cpuset子系统配置文件，来限制sample进程的cpu占用率和运行的cpu核。
+
+.. image:: media/cgroup/cgroup_sample_software_structure.drawio.png
+
+
+代码位置与目录结构
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample代码位置和目录结构如下：
+
+========== ========================================================================================== ==================================================
+\\         描述                                                                                        备注
+========== ========================================================================================== ==================================================
+sample名称 cgroup_sample
+代码位置   {sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E03_BaseService/cgroup_sample
+代码结构   cgroup_sample                                                                                1. Kconfig为编译系统配置，可配置加入整体编译；
+
+           ├── Kconfig                                                                                  2. Makefile为编译规则，包括部署；
+
+           ├── Makefile                                                                                 3. src下cgroup_sample.c为sample源码，入口为main()；
+
+           ├── Makefile.in
+
+           └── src
+
+           │     ├── cgroup_sample.c
+
+           │     └── Makefile
+
+板上部署       /app/sample/S83_Sample/S83E03_BaseService/cgroup_sample/bin/cgroup_sample
+========== ========================================================================================== ==================================================
+
+API流程说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+以下为sample内API调用流程图：
+
+.. image:: media/cgroup/cgroup_api.png
+
+编译
+----
+
+编译环境
+>>>>>>>>
+
+本sample的编译环境使用SDK中的build工具，请参考: :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build>`。
+
+编译说明
+>>>>>>>>
+
+本sample的编译依赖libhbcgroup API提供的头文件：
+
+.. code:: c
+
+    #include "hb_cgroup.h"
+
+编译依赖的库为：
+
+.. code:: makefile
+
+    LIBS += -lhbcgroup
+
+编译命令:
+
+.. code:: bash
+
+        # 进入SDK所有目录{sdk_dir}，并source构建环境（参见上文：编译环境）。
+        # 编译本sample:
+        bdm cgroup_sample
+        # 输出路径:
+        {sdk_dir}/out/debug-gcc_{gcc_version}/build/test/samples/platform_samples/source/S83_Sample/S83E03_BaseService/cgroup_sample
+
+运行
+-----------
+
+支持平台
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Matrix 6E/M
+
+板端部署及配置
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample的可执行文件位于板端如下路径：
+
+.. code:: bash
+
+    /app/sample/S83_Sample/S83E03_BaseService/cgroup_sample/bin/cgroup_sample
+
+运行指南
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+运行参数说明
+"""""""""""""""""
+
+下面的表格是cgroup_sample具体参数的说明：
+
+================ ========================================= ================================================================== ================
+	参数名           		用法				                                  范围                                          是否必需
+================ ========================================= ================================================================== ================
+  -c				指定限制的cpu占用率                         整数，[1，100]                                                       否
+  -C				指定限制运行的cpu核	                        整数，视芯片的cpu核数量而定，如J6E为[0，5]                             否
+  -t                指定运行进程的演示时间                     整数，[0，∞)，单位为s，默认1s                                           否
+  -h                帮助菜单                                                                                                        否
+================ ========================================= ================================================================== ================
+
+如果-c和-C都不选择，则不会限制cgroup_sample进程的cpu占用率和运行的cpu核。
+
+帮助菜单
+"""""""""""""""""
+
+.. code-block:: text
+
+    Usage: cgroup_sample [OPTION]
+
+    -c  Limit cpu occupancy rate, 1 ~ 100.
+    -C  Limit cpu core 0 ~ 5 for j6e, 0 ~ 13 for j6p.
+    -t  Delay time, 1's default.
+    -h  Show usage.
+
+    Without options, do nothing.
+
+运行方法
+"""""""""""""""""
+
+执行命令示例：
+
+限制cgroup_sample
+进程的cpu占用率为20%：
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E03_BaseService/cgroup_sample/bin/cgroup_sample -c 20
+
+限制cgroup_sample进程只运行在cpu核2：
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E03_BaseService/cgroup_sample/bin/cgroup_sample -C 2
+
+限制cgroup_sample进程运行在cpu核1，4：
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E03_BaseService/cgroup_sample/bin/cgroup_sample -C 1,4
+
+运行结果说明
+"""""""""""""""""
+运行本sample后，可通过top命令验证本sample进程的cpu占用率和运行的cpu核。
+
+**运行结果1**
+
+.. code:: shell
+
+    root@hobot:~# /app/sample/S83_Sample/S83E03_BaseService/cgroup_sample/bin/cgroup_sample -c 20 -C 2 -t 20 &
+    [1] 1514
+
+
+.. image:: media/cgroup/display_cpu20_core2.jpeg
+
+**运行结果2**
+
+.. code:: shell
+
+    root@hobot:~# /app/sample/S83_Sample/S83E03_BaseService/cgroup_sample/bin/cgroup_sample -c 20 -C 1,4 -t 20 &
+    [1] 1522
+
+
+.. image:: media/cgroup/display_cpu20_core1-4.jpeg
+
+
+**特别说明**
+
+查看cpu核，在执行top命令后，需进行如下操作：
+
+1. 按f键，弹出管理窗口；
+2. 按上下键选择下图指示的属性P；
+3. 按空格键选中该属性（选中后会高亮）；
+4. 按q键退出；
+
+即可显示进程运行的cpu核。
+
+.. image:: media/cgroup/cgroup_search_process_core.jpeg

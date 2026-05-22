@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.13. 诊断API</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2. 媒体接口" href="../media_api/index.html" />
+    <link rel="prev" title="1.12. IPC API 介绍" href="api_basic_ipcf.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#api/basic_api/api_basic_diagnosis" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.13. 诊断API </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X平台底层软件接口手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>基础接口</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_mcalcdd/index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. 基础接口</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_overview.html" class="md-nav__link">1.1. 概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_BPU_Platform_API.html" class="md-nav__link">1.2. BPU Platform API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_PCIe_highlevel.html" class="md-nav__link">1.3. PCIe High Level API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_VDSP.html" class="md-nav__link">1.4. VDSP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_Security_API.html" class="md-nav__link">1.5. Security API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_hbmem.html" class="md-nav__link">1.6. hbmem</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_ota.html" class="md-nav__link">1.7. J6X OTA API介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_boardinfo.html" class="md-nav__link">1.8. Boardinfo API 介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_powerctl.html" class="md-nav__link">1.9. Powerctl介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_canhal.html" class="md-nav__link">1.10. CanHal</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_timesynchal.html" class="md-nav__link">1.11. Timesync HAL</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_ipcf.html" class="md-nav__link">1.12. IPC API 介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.13. 诊断API </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.13. 诊断API</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-diagnosis--page-root" class="md-nav__link">1.13. 诊断API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.13.1. API 接口数据描述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.13.1.1. 诊断事件类型定义</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.13.2. API接口</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#diag-send-event-kernel-api" class="md-nav__link">1.13.2.1. diag_send_event（kernel API）</a>
+        </li>
+        <li class="md-nav__item"><a href="#diag-send-event-payload-kernel-api" class="md-nav__link">1.13.2.2. diag_send_event_payload（kernel API）</a>
+        </li>
+        <li class="md-nav__item"><a href="#diag-fusa-register-kernel-api" class="md-nav__link">1.13.2.3. diag_fusa_register（kernel API）</a>
+        </li>
+        <li class="md-nav__item"><a href="#diag-fusa-unregister-kernel-api" class="md-nav__link">1.13.2.4. diag_fusa_unregister（kernel API）</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-diag-send-event-api" class="md-nav__link">1.13.2.5. hb_diag_send_event（应用层 API）</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-diag-send-event-payload-api" class="md-nav__link">1.13.2.6. hb_diag_send_event_payload（应用层 API）</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">1.13.1. API 接口数据描述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">1.13.2. API接口</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../media_api/index.html" class="md-nav__link">2. 媒体接口</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-diagnosis--page-root" class="md-nav__link">1.13. 诊断API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.13.1. API 接口数据描述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.13.1.1. 诊断事件类型定义</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.13.2. API接口</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#diag-send-event-kernel-api" class="md-nav__link">1.13.2.1. diag_send_event（kernel API）</a>
+        </li>
+        <li class="md-nav__item"><a href="#diag-send-event-payload-kernel-api" class="md-nav__link">1.13.2.2. diag_send_event_payload（kernel API）</a>
+        </li>
+        <li class="md-nav__item"><a href="#diag-fusa-register-kernel-api" class="md-nav__link">1.13.2.3. diag_fusa_register（kernel API）</a>
+        </li>
+        <li class="md-nav__item"><a href="#diag-fusa-unregister-kernel-api" class="md-nav__link">1.13.2.4. diag_fusa_unregister（kernel API）</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-diag-send-event-api" class="md-nav__link">1.13.2.5. hb_diag_send_event（应用层 API）</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-diag-send-event-payload-api" class="md-nav__link">1.13.2.6. hb_diag_send_event_payload（应用层 API）</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="api">
+<h1 id="api-basic-api-api-basic-diagnosis--page-root"><span class="section-number">1.13. </span>诊断API<a class="headerlink" href="#api-basic-api-api-basic-diagnosis--page-root" title="此标题的永久链接">¶</a></h1>
+<p>头文件：所在应用工程，如果需要使用诊断 API，文件中需包含diaglib.h头文件
+头文件：所在kernel模块，如果需要使用诊断API，需要包含&lt;linux/hobot_diag_api.h&gt;</p>
+<p>链接库：所在应用工程需链接libdiaglib.so动态库。</p>
+<section id="id1">
+<h2 id="id1"><span class="section-number">1.13.1. </span>API 接口数据描述<a class="headerlink" href="#id1" title="此标题的永久链接">¶</a></h2>
+<section id="id2">
+<h3 id="id2"><span class="section-number">1.13.1.1. </span>诊断事件类型定义<a class="headerlink" href="#id2" title="此标题的永久链接">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">fchm_info</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">fchm_id</span><span class="p">;</span><span class="w">             </span><span class="c1">//l1_fchm错误码</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">fchm_err_code</span><span class="p">;</span><span class="w">       </span><span class="c1">//l2_fchm错误码</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">fchm_fault_sequence</span><span class="p">;</span><span class="w"> </span><span class="c1">//错误码编号</span>
+<span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">diag_cb_info</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">module_id</span><span class="p">;</span><span class="w">           </span><span class="c1">//模块id</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">fchm_info</span><span class="w"> </span><span class="n">fchm_err</span><span class="p">;</span><span class="w">    </span><span class="c1">//错误码信息结构体</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">err_source_id</span><span class="p">;</span><span class="w">       </span><span class="c1">//错误源编号</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">data</span><span class="p">;</span><span class="w">                </span><span class="c1">//预留数据段</span>
+<span class="p">};</span>
+<span class="k">typedef</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">callback_f</span><span class="p">)(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">diag_cb_info</span><span class="o">*</span><span class="w"> </span><span class="n">cb_info</span><span class="p">);</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">diag_fusa_register</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">module_id</span><span class="p">;</span><span class="w">           </span><span class="c1">//模块id</span>
+<span class="w">    </span><span class="n">callback_f</span><span class="w"> </span><span class="n">fusa_handler_cb</span><span class="p">;</span><span class="w">   </span><span class="c1">//错误处理回调函数</span>
+<span class="w">    </span><span class="n">callback_f</span><span class="w"> </span><span class="n">inject_cb</span><span class="p">;</span><span class="w">         </span><span class="c1">//错误注入回调函数</span>
+<span class="w">    </span><span class="n">callback_f</span><span class="w"> </span><span class="n">selfcheck_cb</span><span class="p">;</span><span class="w">      </span><span class="c1">//上电自检回调函数</span>
+<span class="w">    </span><span class="n">callback_f</span><span class="w"> </span><span class="n">clear_cb</span><span class="p">;</span><span class="w">          </span><span class="c1">//清除上电自检状态回调函数</span>
+<span class="w">    </span><span class="n">callback_f</span><span class="w"> </span><span class="n">periodic_check_cb</span><span class="p">;</span><span class="w"> </span><span class="c1">//周期自检回调函数</span>
+<span class="w">    </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">;</span><span class="w">                   </span><span class="c1">//data: 私有数据指针</span>
+<span class="p">};</span>
+
+<span class="cm">/* 诊断事件故障状态 */</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">event_sta_u</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">EventStaSuccess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="c1">// 错误恢复状态</span>
+<span class="w">    </span><span class="n">EventStaFail</span><span class="p">,</span><span class="w">        </span><span class="c1">// 错误产生状态</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">1.13.2. </span>API接口<a class="headerlink" href="#id3" title="此标题的永久链接">¶</a></h2>
+<section id="diag-send-event-kernel-api">
+<h3 id="diag-send-event-kernel-api"><span class="section-number">1.13.2.1. </span>diag_send_event（kernel API）<a class="headerlink" href="#diag-send-event-kernel-api" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>int32_t diag_send_event(uint16_t module_id, uint16_t event_id, uint8_t event_status)</p>
+<p>【功能描述】</p>
+<p>将当前错误事件信息发送给诊断驱动；</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] module_id：    表示模块id</p></li>
+<li><p>[IN] event_id：     表示事件id</p></li>
+<li><p>[IN] event_status： 表示事件状态</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功：= 0</p></li>
+<li><p>失败：</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="mi">-1</span><span class="w"> </span><span class="cm">/* invalid parameter */</span>
+<span class="mi">-2</span><span class="w"> </span><span class="cm">/* resource no ready */</span>
+<span class="mi">-3</span><span class="w"> </span><span class="cm">/* no register */</span>
+<span class="mi">-4</span><span class="w"> </span><span class="cm">/* no memery */</span>
+<span class="mi">-5</span><span class="w"> </span><span class="cm">/* unregister fail */</span>
+<span class="mi">-6</span><span class="w"> </span><span class="cm">/* out of range time */</span>
+<span class="mi">-7</span><span class="w"> </span><span class="cm">/* add to list fail */</span>
+<span class="mi">-8</span><span class="w"> </span><span class="cm">/* repeat register */</span>
+</pre></div>
+</div>
+<p>仅内核模块可用。</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">diag_send_event</span><span class="p">(</span><span class="n">ModuleId_XXX</span><span class="p">,</span><span class="w"> </span><span class="n">EventId_XXX</span><span class="p">,</span><span class="w"> </span><span class="n">EventStaFail</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="diag-send-event-payload-kernel-api">
+<h3 id="diag-send-event-payload-kernel-api"><span class="section-number">1.13.2.2. </span>diag_send_event_payload（kernel API）<a class="headerlink" href="#diag-send-event-payload-kernel-api" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>int32_t diag_send_event_payload(uint16_t module_id, uint16_t event_id, uint8_t event_status, uint8_t payload[MAX_PAYLOAD_SIZE]);</p>
+<p>【功能描述】</p>
+<p>将当前携带payload错误事件信息发送给诊断驱动；</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] module_id：    表示模块id</p></li>
+<li><p>[IN] event_id：     表示事件id</p></li>
+<li><p>[IN] event_status： 表示事件状态</p></li>
+<li><p>[IN] payload：      表示携带payload信息</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功：= 0</p></li>
+<li><p>失败：</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="mi">-1</span><span class="w"> </span><span class="cm">/* invalid parameter */</span>
+<span class="mi">-2</span><span class="w"> </span><span class="cm">/* resource no ready */</span>
+<span class="mi">-3</span><span class="w"> </span><span class="cm">/* no register */</span>
+<span class="mi">-4</span><span class="w"> </span><span class="cm">/* no memery */</span>
+<span class="mi">-5</span><span class="w"> </span><span class="cm">/* unregister fail */</span>
+<span class="mi">-6</span><span class="w"> </span><span class="cm">/* out of range time */</span>
+<span class="mi">-7</span><span class="w"> </span><span class="cm">/* add to list fail */</span>
+<span class="mi">-8</span><span class="w"> </span><span class="cm">/* repeat register */</span>
+</pre></div>
+</div>
+<p>仅内核模块可用。</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">payload</span><span class="p">[</span><span class="n">MAX_PAYLOAD_SIZE</span><span class="p">];</span>
+<span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+
+<span class="n">payload</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xxx</span><span class="p">;</span>
+<span class="n">payload</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xxx</span><span class="p">;</span>
+<span class="n">payload</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xxx</span><span class="p">;</span>
+<span class="n">payload</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xxx</span><span class="p">;</span>
+<span class="p">......</span>
+
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">diag_send_event_payload</span><span class="p">(</span><span class="n">ModuleId_XXX</span><span class="p">,</span><span class="w"> </span><span class="n">EventId_XXX</span><span class="p">,</span><span class="w"> </span><span class="n">EventStaFail</span><span class="p">,</span><span class="w"> </span><span class="n">payload</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="diag-fusa-register-kernel-api">
+<h3 id="diag-fusa-register-kernel-api"><span class="section-number">1.13.2.3. </span>diag_fusa_register（kernel API）<a class="headerlink" href="#diag-fusa-register-kernel-api" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>int32_t diag_fusa_register(const struct diag_fusa_register
+*fusa_register);</p>
+<p>【功能描述】</p>
+<p>为IP STL驱动提供注册接口接入FuSa软件框架，用来将Module ID的处理函数注册给诊断驱动</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] fusa_register：模块注册信息句柄</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功：= 0</p></li>
+<li><p>失败：</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="mi">-1</span><span class="w"> </span><span class="cm">/* invalid parameter */</span>
+<span class="mi">-2</span><span class="w"> </span><span class="cm">/* resource no ready */</span>
+<span class="mi">-3</span><span class="w"> </span><span class="cm">/* no register */</span>
+<span class="mi">-4</span><span class="w"> </span><span class="cm">/* no memery */</span>
+<span class="mi">-5</span><span class="w"> </span><span class="cm">/* unregister fail */</span>
+<span class="mi">-6</span><span class="w"> </span><span class="cm">/* out of range time */</span>
+<span class="mi">-7</span><span class="w"> </span><span class="cm">/* add to list fail */</span>
+<span class="mi">-8</span><span class="w"> </span><span class="cm">/* repeat register */</span>
+</pre></div>
+</div>
+<p>仅内核模块可用。</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">diag_fusa_register</span><span class="w"> </span><span class="o">*</span><span class="n">fusa_register</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+
+<span class="n">fusa_register</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">diag_fusa_register</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">devm_kzalloc</span><span class="p">(</span><span class="o">&amp;</span><span class="n">pdev</span><span class="o">-&gt;</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="p">)</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">diag_fusa_register</span><span class="p">),</span><span class="w"> </span><span class="n">GFP_KERNEL</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">NULL</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">fusa_register</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">fusa_register</span><span class="o">-&gt;</span><span class="n">module_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ModuleId_xxx</span><span class="p">;</span>
+<span class="n">fusa_register</span><span class="o">-&gt;</span><span class="n">fusa_handler_cb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xxx_stl_fusa_handler_cb</span><span class="p">;</span>
+<span class="n">fusa_register</span><span class="o">-&gt;</span><span class="n">inject_cb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xxx_stl_inject_cb</span><span class="p">;</span>
+<span class="n">fusa_register</span><span class="o">-&gt;</span><span class="n">selfcheck_cb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xxx_stl_selfcheck_cb</span><span class="p">;</span>
+<span class="n">fusa_register</span><span class="o">-&gt;</span><span class="n">clear_cb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xxx_stl_clear_cb</span><span class="p">;</span>
+<span class="n">fusa_register</span><span class="o">-&gt;</span><span class="n">periodic_check_cb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xxx_stl_periodic_check_cb</span><span class="p">;</span>
+<span class="n">fusa_register</span><span class="o">-&gt;</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="o">*</span><span class="p">)</span><span class="n">data</span><span class="p">;</span>
+
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">diag_fusa_register</span><span class="p">(</span><span class="n">fusa_register</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">kfree</span><span class="p">(</span><span class="n">fusa_register</span><span class="p">);</span>
+<span class="w">        </span><span class="n">fusa_register</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">kfree</span><span class="p">(</span><span class="n">fusa_register</span><span class="p">);</span>
+<span class="n">fusa_register</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="diag-fusa-unregister-kernel-api">
+<h3 id="diag-fusa-unregister-kernel-api"><span class="section-number">1.13.2.4. </span>diag_fusa_unregister（kernel API）<a class="headerlink" href="#diag-fusa-unregister-kernel-api" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>int32_t diag_fusa_unregister(uint16_t module_id);</p>
+<p>【功能描述】</p>
+<p>函数是用来解除此Module ID注册给诊断驱动的相关处理函数信息；</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] module_id：注册模块 id；Module ID范围：J6客户（0x0AFF-0x0BFF）</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功：= 0</p></li>
+<li><p>失败：</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="mi">-1</span><span class="w"> </span><span class="cm">/* invalid parameter */</span>
+<span class="mi">-2</span><span class="w"> </span><span class="cm">/* resource no ready */</span>
+<span class="mi">-3</span><span class="w"> </span><span class="cm">/* no register */</span>
+<span class="mi">-4</span><span class="w"> </span><span class="cm">/* no memery */</span>
+<span class="mi">-5</span><span class="w"> </span><span class="cm">/* unregister fail */</span>
+<span class="mi">-6</span><span class="w"> </span><span class="cm">/* out of range time */</span>
+<span class="mi">-7</span><span class="w"> </span><span class="cm">/* add to list fail */</span>
+<span class="mi">-8</span><span class="w"> </span><span class="cm">/* repeat register */</span>
+</pre></div>
+</div>
+<p>仅内核模块可用。</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">diag_fusa_unregister</span><span class="p">(</span><span class="n">ModuleId_xxx</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="hb-diag-send-event-api">
+<h3 id="hb-diag-send-event-api"><span class="section-number">1.13.2.5. </span>hb_diag_send_event（应用层 API）<a class="headerlink" href="#hb-diag-send-event-api" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>int32_t hb_diag_send_event(uint16_t module_id, uint16_t event_id, uint8_t event_status)</p>
+<p>【功能描述】</p>
+<p>接口是为了应用提供发送诊断信息的接口；</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] module_id：模块id，每个模块有一个单独的唯一id，在 diag_lib_id.h 中用枚举定义。</p></li>
+<li><p>[IN] event_id： 事件id，每个模块自定义的事件id，一般从1开始，在diag_lib_id.h中用枚举定义。</p></li>
+<li><p>[IN] event_status：诊断事件故障状态，EventStaFail（故障产生）/EventStaSuccess（故障恢复或正常）。</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功：= 0</p></li>
+<li><p>失败：</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="mi">-1</span><span class="w"> </span><span class="cm">/* report fail */</span>
+</pre></div>
+</div>
+<p>仅应用层可用，且用户的Module ID和Event ID信息由diag_lib_id.h进行管理与维护，
+若用户的Module ID和Event ID未录入diag_lib_id.h，则该用户的诊断信息可能将无法
+正常上报。</p>
+<p>注意：在消息发送 API用法上，内核层和应用层保持一致。</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_diag_send_event</span><span class="p">(</span><span class="n">ModuleId_XXX</span><span class="p">,</span><span class="w"> </span><span class="n">EventId_XXX</span><span class="p">,</span><span class="w"> </span><span class="n">EventStaFail</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="hb-diag-send-event-payload-api">
+<h3 id="hb-diag-send-event-payload-api"><span class="section-number">1.13.2.6. </span>hb_diag_send_event_payload（应用层 API）<a class="headerlink" href="#hb-diag-send-event-payload-api" title="此标题的永久链接">¶</a></h3>
+<p>【函数声明】</p>
+<p>int32_t hb_diag_send_event_payload(uint16_t module_id, uint16_t event_id, uint8_t event_status, uint8_t payload[MAX_PAYLOAD_SIZE]);</p>
+<p>【功能描述】</p>
+<p>接口是为了应用提供发送诊断信息和附加重要信息的接口；</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] module_id：模块id，每个模块有一个单独的唯一id，在diag_lib_id.h中用枚举定义。</p></li>
+<li><p>[IN] event_id： 事件id，每个模块自定义的事件id，一般从1开始，在diag_lib_id.h中用枚举定义。</p></li>
+<li><p>[IN] event_status：诊断事件故障状态，EventStaFail（故障产生）/EventStaSuccess（故障恢复或正常）。</p></li>
+<li><p>[IN] payload：诊断事件附加重要信息，由用户自定义填充。</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功：= 0</p></li>
+<li><p>失败：</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="mi">-1</span><span class="w"> </span><span class="cm">/* report fail */</span>
+</pre></div>
+</div>
+<p>仅应用层可用，且用户的Module ID和Event ID信息由diag_lib_id.h进行管理与维护，
+若用户的Module ID和Event ID未录入diag_lib_id.h，则该用户的诊断信息可能将无法
+正常上报。</p>
+<p>注意：在消息发送 API用法上，内核层和应用层保持一致。</p>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">payload</span><span class="p">[</span><span class="n">MAX_PAYLOAD_SIZE</span><span class="p">];</span>
+
+<span class="n">payload</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* payload[0:15], one example */</span>
+<span class="n">payload</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="n">payload</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="n">payload</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="p">......</span>
+
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_diag_send_event_payload</span><span class="p">(</span><span class="n">ModuleId_XXX</span><span class="p">,</span><span class="w"> </span><span class="n">EventId_XXX</span><span class="p">,</span><span class="w"> </span><span class="n">EventStaFail</span><span class="p">,</span><span class="w"> </span><span class="n">payload</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="api_basic_ipcf.html" title="1.12. IPC API 介绍"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.12. </span>IPC API 介绍 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../media_api/index.html" title="2. 媒体接口"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2. </span>媒体接口 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+简介
+=========
+
+本文档旨在提供MCU Firewall驱动相关的信息，包括功能说明、API使用说明等。
+
+MCU Firewall驱动依据AUTOSAR标准实现，适用于地平线J6X芯片。
+
+范围
+--------------
+
+本文档主要阐述下述MCU Firewall实现相关的内容：
+
+- MCU Firewall的作用
+- MCU Firewall驱动的文件结构
+- MCU Firewall驱动的API说明
+- MCU Firewall的配置说明
+
+
+缩略词
+---------------------------------------------------------------------
++----------------+-----------------------------------------------------+
+|   术语/缩写    |                   定义 & 缩写术语                   |
++================+=====================================================+
+| Firewall       | 用于地址空间保护的模块名称                          |
++----------------+-----------------------------------------------------+
+| master         | 发出访问请求的模块                                  |
++----------------+-----------------------------------------------------+
+| master id      | 发出访问请求模块的id号，系统唯一，8bit表示          |
++----------------+-----------------------------------------------------+
+| non-secure     | 发出访问请求非安全模块，                            |
+| master         | 通常main域的模块是非安全，mcu域是安全的             |
++----------------+-----------------------------------------------------+
+| remap          | 将一个8bits的master id映射到一个更少bit，           |
+|                | 比如4bits的id的操作                                 |
++----------------+-----------------------------------------------------+
+| remap id       | master id经过remap操作之后映射到的id                |
+|                |                                                     |
++----------------+-----------------------------------------------------+
+| region         | 一个Firewall可以保护多个地址区域，一个区域称之为一个|
+|                | region，一些Firewall模块有对应的region寄存器可配    |
++----------------+-----------------------------------------------------+
+| AHB            | Advanced High-performance Bus                       |
++----------------+-----------------------------------------------------+
+| APB            | Advanced Peripheral Bus                             |
++----------------+-----------------------------------------------------+
+| AXI            | Advanced eXtensible Interface                       |
++----------------+-----------------------------------------------------+
+
+概览
+---------
+
+MCU域上有多个Firewall模块用于对MCU域地址空间进行权限管控。所有对相应地址空间的访问，都会由对应Firewall模块进行权限对比，只有有权限的访问才能通过Firewall，否则会被Firewall模块拦截。
+
+Firewall模块一共分为三种类型：AXI Firewall/APB Firewall/AHB Firewall。其中APB/AHB Firewall和AXI Firewall的最大区别是， **AXI Firewall可以配置region起止地址，APB/AHB各个region起止地址不可配。**
+
+MCU这边一共有11个Firewall模块实例，其对应关系如下：
+
+.. image:: ./media/firewall_cascade.png
+
+.. note::
+
+    上图中，黄色框表示Firewall本身寄存器所在位置，可以看到有些Firewall保护了自己本身的寄存器，另外一些Firewall本身的寄存器是由其他Firewall保护的，关系通过黄色虚线表示。
+
+    一个地址空间的权限可能会受到多个Firewall影响。蓝色实线体现出了Firewall的级联关系。有REGIONx的是APB/AHB Firewall，除此之外是AXI Firewall。
+
+示例
+~~~~~~
+
+假设我们想让main域能访问AON_SRAM1这个区域，那么：
+
+1. 首先我们从上图找到AON_SRAM1是被AON_FIREWALL的REGION14直接保护的；
+2. 同时AON_FIREWALL所保护的地址空间又由MCU_APB0_APB0_FW的REGION21保护；
+3. 而MCU_APB0_APB0_FW所保护的空间又由MCU_APB2_APB2_FW的REGION7保护；
+4. main域的访问又要通过MCU_APB0_APB4_FW的REGION0；
+
+所以，要想让main域能访问AON_SRAM1区域，上述 **所有提到的Firewall的对应REGION都需要放开对应权限** ，只要有一个的对应权限没有放开，main域的访问就会被阻止。
+
+
+假设我们想让MCU能访问TIMER0的区域，那么：
+
+1. 首先从图上看，TIMER0区域被MCU_APB3_APB3_FW的REGION1直接保护；
+2. 而MCU_APB3_APB3_FW保护的地址空间又由MCU_APB2_APB2_FW的REGION8保护；
+
+所以要想MCU能访问TIMER0区域，上述提到的Firewall对应REGION都需要放开对应权限。
+
+.. attention::
+
+    默认情况下，MCU有权限访问整个MCU地址空间；main域无权限访问MCU地址空间。
+
+    在地平线的软件版本中，一般会将MCU SRAM通过Firewall分成main域只读和main域可读写两部分。main域只读部分通常是链接脚本中仅MCU使用的区域；main可读写区域，通常是根据链接脚本中用于和main域有数据交换的区域。
+
+
+文件结构
+---------
+
+- McalCdd\\Firewall\\inc\\Firewall.h
+- McalCdd\\Firewall\\src\\Firewall.c
+

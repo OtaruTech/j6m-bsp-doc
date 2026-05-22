@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>4.1. J6e/m_Provision-tool</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="J6X GPU模块开发和调试指南" href="../../j6_gpu/index.html" />
+    <link rel="prev" title="4. provision-tool使用说明" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_security/provision/j6_security_provision-tool" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 4.1. J6e/m_Provision-tool </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X信息安全指导手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">4. </span>provision-tool使用说明</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_mcalcdd/index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_storage/index.html" class="md-nav__link">1. 安全存储</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto_algo/index.html" class="md-nav__link">2. 密码学算法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../efuse/index.html" class="md-nav__link">3. J6X Efuse</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">4. provision-tool使用说明</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 4.1. J6e/m_Provision-tool </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">4.1. J6e/m_Provision-tool</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-security-provision-j6-security-provision-tool--page-root" class="md-nav__link">4.1. J6e/m_Provision-tool</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">4.1.1. 引言</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">4.1.1.1. 简言</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">4.1.1.2. 名词解释</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">4.1.2. 方案描述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">4.1.2.1. 整体框架图</a>
+        </li>
+        <li class="md-nav__item"><a href="#provision-tool" class="md-nav__link">4.1.2.2. provision-tool的功能介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">4.1.2.2.1. 功能列表</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">4.1.2.2.2. provision-tool的工作条件</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">4.1.2.2.3. 代码所在路径</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">4.1.2.2.4. 工作流程</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#efuse" class="md-nav__link">4.1.3. efuse烧写介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">4.1.3.1. 客户efuse区域介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">4.1.3.2. 客户efuse区域解析工具介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#efusekey" class="md-nav__link">4.1.3.3. 客户efuse中key在产线上机密性保护</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">4.1.4. 重新加密介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hsmfw-rca" class="md-nav__link">4.1.4.1. hsmfw，RCA</a>
+        </li>
+        <li class="md-nav__item"><a href="#keyimage" class="md-nav__link">4.1.4.2. KeyImage</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">4.1.5. provision-tool的指令介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uart-921600" class="md-nav__link">4.1.5.1. uart：波特率921600</a>
+        </li>
+        <li class="md-nav__item"><a href="#usb" class="md-nav__link">4.1.5.2. Usb</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">4.1.1. 引言</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">4.1.2. 方案描述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#efuse" class="md-nav__link">4.1.3. efuse烧写介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id12" class="md-nav__link">4.1.4. 重新加密介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id13" class="md-nav__link">4.1.5. provision-tool的指令介绍</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-security-provision-j6-security-provision-tool--page-root" class="md-nav__link">4.1. J6e/m_Provision-tool</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">4.1.1. 引言</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">4.1.1.1. 简言</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">4.1.1.2. 名词解释</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">4.1.2. 方案描述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">4.1.2.1. 整体框架图</a>
+        </li>
+        <li class="md-nav__item"><a href="#provision-tool" class="md-nav__link">4.1.2.2. provision-tool的功能介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">4.1.2.2.1. 功能列表</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">4.1.2.2.2. provision-tool的工作条件</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">4.1.2.2.3. 代码所在路径</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">4.1.2.2.4. 工作流程</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#efuse" class="md-nav__link">4.1.3. efuse烧写介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">4.1.3.1. 客户efuse区域介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">4.1.3.2. 客户efuse区域解析工具介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#efusekey" class="md-nav__link">4.1.3.3. 客户efuse中key在产线上机密性保护</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">4.1.4. 重新加密介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hsmfw-rca" class="md-nav__link">4.1.4.1. hsmfw，RCA</a>
+        </li>
+        <li class="md-nav__item"><a href="#keyimage" class="md-nav__link">4.1.4.2. KeyImage</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">4.1.5. provision-tool的指令介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uart-921600" class="md-nav__link">4.1.5.1. uart：波特率921600</a>
+        </li>
+        <li class="md-nav__item"><a href="#usb" class="md-nav__link">4.1.5.2. Usb</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="j6e-m-provision-tool">
+<h1 id="j6-security-provision-j6-security-provision-tool--page-root"><span class="section-number">4.1. </span>J6e/m_Provision-tool<a class="headerlink" href="#j6-security-provision-j6-security-provision-tool--page-root" title="此标题的永久链接">¶</a></h1>
+<section id="id1">
+<h2 id="id1"><span class="section-number">4.1.1. </span>引言<a class="headerlink" href="#id1" title="此标题的永久链接">¶</a></h2>
+<section id="id2">
+<h3 id="id2"><span class="section-number">4.1.1.1. </span>简言<a class="headerlink" href="#id2" title="此标题的永久链接">¶</a></h3>
+<p>本文将对J6e provision-tool介绍。provision-tool是J6新推出的一个概念，它是产线上的一个罐装工具，目的是烧写efuse和将hsmfw，rca，keyimage这三个镜像重新做加密，并且罐装到flash中。在这个过程中也会对lifecycle进行一定的演进。至于为什么要重新加密以及怎么烧写efuse，和演进lifecycle，请看下文的详细描述。</p>
+<p>另外本文不是对上位机的图像操作工具做说明，关于图形操作的说明请移步工具的对外手册。</p>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">4.1.1.2. </span>名词解释<a class="headerlink" href="#id3" title="此标题的永久链接">¶</a></h3>
+<table border="1">
+<thead>
+<tr>
+<th style="text-align: left;">术语/缩写  TeTerm/A/Acronym</th>
+<th style="text-align: left;">定义 &amp; 缩写术语  Definition &amp; Abbreviated Terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">HSMPT</td>
+<td style="text-align: left;">hsm provision tool</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.s</td>
+<td style="text-align: left;">Bootmode 1, serial boot</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.f</td>
+<td style="text-align: left;">Bootmode 1, flash boot</td>
+</tr>
+<tr>
+<td style="text-align: left;">ktk</td>
+<td style="text-align: left;">Keyimage transport key，用于加密keyimage的key</td>
+</tr>
+<tr>
+<td style="text-align: left;">RKG</td>
+<td style="text-align: left;">lifecycle的RKG阶段</td>
+</tr>
+<tr>
+<td style="text-align: left;">HIP</td>
+<td style="text-align: left;">lifecycle的HIP阶段</td>
+</tr>
+<tr>
+<td style="text-align: left;">OHP</td>
+<td style="text-align: left;">lifecycle的OHP阶段</td>
+</tr>
+<tr>
+<td style="text-align: left;">RCA</td>
+<td style="text-align: left;">Root CA</td>
+</tr>
+<tr>
+<td style="text-align: left;">keyiamge</td>
+<td style="text-align: left;">存储客户一系列key的image</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">4.1.2. </span>方案描述<a class="headerlink" href="#id4" title="此标题的永久链接">¶</a></h2>
+<section id="id5">
+<h3 id="id5"><span class="section-number">4.1.2.1. </span>整体框架图<a class="headerlink" href="#id5" title="此标题的永久链接">¶</a></h3>
+<p><img alt="" src="../../_images/2.png"/></p>
+<p>如上图所示，整个provision-tool大体上分两个部分，运行在pc上的provision-tool，以及运行在J6e hsm sram中的hsmpt。provision-tool通过uart或者usb这种串行接口将需要烧写的efuse值，以及将需要重加密的镜像（hsmfw，keyimage，rca）传送给hsmpt，由hsmpt进行efuse的烧写以及对这些镜像重加密后的烧写到flash的对应分区中。</p>
+</section>
+<section id="provision-tool">
+<h3 id="provision-tool"><span class="section-number">4.1.2.2. </span>provision-tool的功能介绍<a class="headerlink" href="#provision-tool" title="此标题的永久链接">¶</a></h3>
+<section id="id6">
+<h4 id="id6"><span class="section-number">4.1.2.2.1. </span>功能列表<a class="headerlink" href="#id6" title="此标题的永久链接">¶</a></h4>
+<ul class="simple">
+<li><p>烧写客户efuse，以及HUK</p></li>
+<li><p>重加密hsmfw，rca，keyimage，并且烧写到flash中</p></li>
+<li><p>lifecycle演进：从RKG演进到OHP，关于lifecycle的介绍请移步lifecyle详细介绍文档</p></li>
+</ul>
+</section>
+<section id="id7">
+<h4 id="id7"><span class="section-number">4.1.2.2.2. </span>provision-tool的工作条件<a class="headerlink" href="#id7" title="此标题的永久链接">¶</a></h4>
+<ul>
+<li><p>provision-tool的是在1.s的环境下工作的，所以要确保板子的启动模式是1.s</p></li>
+<li><p>如何确保板子的启动模式是1.s？以下三点做到一点即可保证1.s的启动模式</p>
+<ul>
+<li><p>通过硬件的pin引脚设置，将启动模式强制设置为1.s启动</p></li>
+<li><p>默认是1.f的启动模式，flash是空片，那么bootrom会自动从1.f切换到1.s</p></li>
+<li><p>默认是1.f的启动模式，flash非空片，那么需要保证hsmfw，rca，keyimage分区为空，那么bootrom会自动从1.f切换到1.s</p></li>
+<li><p>provision-tool需要使用mcu uart或者usb</p></li>
+<li><p>bootmode启动说明，详细的启动说明请移步安全启动文档。</p></li>
+<li><p>python版本为 3.9.13</p></li>
+<li><p>在provision过程中要保证不断电，usb/uart连接稳定</p>
+<p><img alt="img" src="../../_images/3.png"/></p>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id8">
+<h4 id="id8"><span class="section-number">4.1.2.2.3. </span>代码所在路径<a class="headerlink" href="#id8" title="此标题的永久链接">¶</a></h4>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>J6/tools/misc_tools/provision_tool
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h4 id="id9"><span class="section-number">4.1.2.2.4. </span>工作流程<a class="headerlink" href="#id9" title="此标题的永久链接">¶</a></h4>
+<p><img alt="" src="../../_images/4.png"/></p>
+<p>①执行初始化指令。</p>
+<p>②获取lifecycle，如果lifecycle=RKG，跳到③；如果lifecycle&gt;=OHP,则结束；lifecyle=HIP，跳到⑥。</p>
+<p>③执行烧写efuse指令。</p>
+<p>④执行重启指令。</p>
+<p>⑤重新执行初始化指令。</p>
+<p>⑥执行重加密hsmfw，rca，keyimage并且烧写到flash宏指令。</p>
+<p>⑦执行升级lifecycle到OHP指令。</p>
+<p>结束，到此为止efuse已经成功的烧写了，且hsmfw，rca，keyimage也经过重新加密后烧写到了flash中的对应分区内。</p>
+</section>
+</section>
+</section>
+<section id="efuse">
+<h2 id="efuse"><span class="section-number">4.1.3. </span>efuse烧写介绍<a class="headerlink" href="#efuse" title="此标题的永久链接">¶</a></h2>
+<section id="id10">
+<h3 id="id10"><span class="section-number">4.1.3.1. </span>客户efuse区域介绍<a class="headerlink" href="#id10" title="此标题的永久链接">¶</a></h3>
+<ul class="simple">
+<li><p>一个bank有32个bit</p></li>
+<li><p>bank65-bank111属于客户efuse bank区域，如下：</p></li>
+</ul>
+<table border="1">
+<thead>
+<tr>
+<th>Bank number</th>
+<th>Description</th>
+<th>Region</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bank65-bank68</td>
+<td>secure(tee) coresight debug auth passwd/key</td>
+<td>KeyRegion 0</td>
+</tr>
+<tr>
+<td>bank69-bank72</td>
+<td>secure(ree) coresight debug auth passwd/key</td>
+<td>KeyRegion 1</td>
+</tr>
+<tr>
+<td>bank73-bank76</td>
+<td>Customer KTK</td>
+<td>KeyRegion 2</td>
+</tr>
+<tr>
+<td>bank77-bank80</td>
+<td>bank77，bank78，bank80，客户不需要关心，写0即可。<br/>bank79是关于xspi的配置，如何配置请移步xspi使用文档。</td>
+<td>KeyRegion 3</td>
+</tr>
+<tr>
+<td>bank81-bank84</td>
+<td>Reserved for customer</td>
+<td>KeyRegion 4</td>
+</tr>
+<tr>
+<td>bank85-bank88</td>
+<td>Reserved for customer</td>
+<td>KeyRegion 5</td>
+</tr>
+<tr>
+<td>bank89-bank92</td>
+<td>Reserved for customer</td>
+<td>KeyRegion 6</td>
+</tr>
+<tr>
+<td>bank93-bank96</td>
+<td>Reserved for customer</td>
+<td>KeyRegion 7</td>
+</tr>
+<tr>
+<td>bank97-bank100</td>
+<td>Reserved for customer</td>
+<td>KeyRegion 8</td>
+</tr>
+<tr>
+<td>bank101-bank104</td>
+<td>Reserved for customer</td>
+<td>KeyRegion 9</td>
+</tr>
+<tr>
+<td>bank105</td>
+<td>[1:0]:2'b00 enable BootMode1.F; Others diabale BootMode1.F<br/>[3:2]:2'b00 enable BootMode1.S; Others diabale BootMode1.S<br/>[5:4]:2'b00 enable BootMode2.S; Others diabale BootMode2.S<br/>[7:6]:2'b00 enable BootMode3.F; Others diabale BootMode3.F<br/>[9:8]:2'b00 enable BootMode3.S; Others diabale BootMode3.s<br/>[11:10]:2'b00 enable UART interface; Others diabale UART interface<br/>[13:12]:2'b00 enable CAN interface; Others diabale CAN interface<br/>[15:14]:2'b00 enable USB interface; Others diabale USB interface<br/>[16:17]:2'b00:SBL NonSecure Boot; Others:SBL Secure Boot<br/>[21-18]:请移步secure debug文档<br/>[25-22]:reserved<br/>[29-26]:请移步secure debug文档<br/>[31-30]:reserved</td>
+<td>ConfRegion</td>
+</tr>
+<tr>
+<td>bank106</td>
+<td>请移步secure debug文档</td>
+<td>ConfRegion</td>
+</tr>
+<tr>
+<td>bank107</td>
+<td>请移步secure debug文档</td>
+<td>ConfRegion</td>
+</tr>
+<tr>
+<td>bank108</td>
+<td>CRC for bank65-bank107</td>
+<td>ConfRegion</td>
+</tr>
+<tr>
+<td>bank109</td>
+<td>bit[3:0]:<br/>0000: crc value check disableothers: crc value check enable<br/>Other: reserved</td>
+<td>ConfRegion</td>
+</tr>
+<tr>
+<td>bank110</td>
+<td>bit0-bit31：<br/>bank65-bank96 lock控制；<br/>0代表不lock，1代表lock；<br/>bit0对应bank65，bit1对应bank66依次类推</td>
+<td>NA</td>
+</tr>
+<tr>
+<td>bank111</td>
+<td>bit0-bit12：<br/>bank97-bank109 lock控制<br/>0代表不lock，1代表lock；<br/>bit0对应bank97，bit1对应bank98依次类推<br/>other：reserved</td>
+<td>NA</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id11">
+<h3 id="id11"><span class="section-number">4.1.3.2. </span>客户efuse区域解析工具介绍<a class="headerlink" href="#id11" title="此标题的永久链接">¶</a></h3>
+<ol class="arabic">
+<li><p>使用如下efuse_keyregion.json文件来管理客户的efuse value。</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">	</span><span class="nt">"ChipType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fips"</span><span class="p">,</span>
+<span class="w">	</span><span class="nt">"KeyRegion_Comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"For Index type, it will be written directly to the efuse bank as uint32. For Raw type, it will combine 4 bytes as uint32, and then convert it to little endian before writing"</span><span class="p">,</span>
+<span class="w">	</span><span class="nt">"KeyRegion"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nt">"RegionName_Comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"secure_csight_auth_passwd, type must be KeyRaw, keylen 32bytes"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionNum"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionType"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"KeyStr"</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"KeyStr"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">		</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nt">"RegionName_Comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"normal_csight_auth_passwd, type must be KeyRaw, keylen 32bytes"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionNum"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionType"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"KeyStr"</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"KeyStr"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">		</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nt">"RegionName_Comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"KTK, type must be KeyRaw, keylen 32bytes"</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionNum"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionType"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"KeyStr"</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"KeyStr"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"0x20, 0x9b, 0x09, 0xc1, 0xb1, 0xb2, 0x9d, 0x8e, 0xf9, 0x71, 0xc7, 0xae, 0x67, 0xac, 0xc3, 0x8f"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">		</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nt">"RegionName_Comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"BDCD"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionNum"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionType"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Index"</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index0"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index1"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index2"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index3"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">		</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nt">"RegionName_Comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer Key 4"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionNum"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionType"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Index"</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index0"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x209b09c1"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index1"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0xb1b29d8e"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index2"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0xf971c7ae"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index3"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x67acc38f"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">		</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nt">"RegionName_Comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer Key 5"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionNum"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionType"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Index"</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index0"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index1"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index2"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index3"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">		</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nt">"RegionName_Comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer Key 6"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionNum"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionType"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Index"</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index0"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index1"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index2"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index3"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">		</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nt">"RegionName_Comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer Key 7"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionNum"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionType"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Index"</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index0"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index1"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index2"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index3"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">		</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nt">"RegionName_Comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer Key 8"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionNum"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionType"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Index"</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index0"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index1"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index2"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index3"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">		</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nt">"RegionName_Comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer Key 9"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionNum"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"RegionType"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Index"</span><span class="w"> </span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index0"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index1"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index2"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Index3"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span>
+<span class="w">			</span><span class="nt">"Lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">],</span>
+<span class="w">	</span><span class="nt">"ConfRegion"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nt">"CustomerConfBank105"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nt">"CustomerConfBank106"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nt">"CustomerConfBank107"</span><span class="w"> </span><span class="p">:</span><span class="s2">"0x0"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nt">"CustomerCrcFillStatus"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Disable"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nt">"CustomerCrcMaskStatus"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Disable"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lock"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}</span>
+<span class="w">	</span><span class="p">],</span>
+<span class="w"> </span><span class="nt">"HUKRegion"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w"> 	</span><span class="p">{</span>
+<span class="w"> 		</span><span class="nt">"RegionName_Comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Horizon unique key, type must be KeyRaw, keylen 16bytes"</span><span class="p">,</span>
+<span class="w"> 		</span><span class="nt">"RegionType"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"KeyStr"</span><span class="w"> </span><span class="p">,</span>
+<span class="w"> 		</span><span class="nt">"KeyStr"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"0xbe, 0x36, 0x61, 0xc8, 0xf2, 0xe7, 0x32, 0x55, 0xc2, 0x2b, 0x5b, 0x1e, 0x18, 0x9f, 0xdc, 0x07"</span>
+<span class="w"> 	</span><span class="p">}</span>
+<span class="w"> </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>给客户提供解析上面json文件的工具：efusemap_parse_tool, 把上面的json文件解析成efuse_map.bin。</p></li>
+<li><p>使用方法：</p>
+<ul class="simple">
+<li><p>cd到“J6/tools/misc_tools/provision_tool/efusemap_parse_tool”中执行make，生成“efusemap_parse_tool”可执行文件</p></li>
+<li><p>填写efuse_keyregion.json文件</p></li>
+<li><p>执行“./efusemap_parse_tool”, 解析efuse_keyregion.json文件，最终生成efuse_map.bin文件。</p></li>
+</ul>
+</li>
+<li><p>特别注意大小端问题：</p>
+<p>例如上面的efuse_keyregion.json中的“ktk”和“Customer Key 4”我们key是“c1099b208e9db2b1aec771f98fc3ac67”，在上面json文件中填充时我们做了小端的转换。</p>
+</li>
+</ol>
+</section>
+<section id="efusekey">
+<h3 id="efusekey"><span class="section-number">4.1.3.3. </span>客户efuse中key在产线上机密性保护<a class="headerlink" href="#efusekey" title="此标题的永久链接">¶</a></h3>
+<p>客户的efuse中有一些bank是用来存储客户key的，所以我们需要保证客户efuse在产线上的机密性。如下是保证机密性的方法：</p>
+<ol class="arabic simple">
+<li><p>地平线生成rsa公私钥对：pubkey，prikey</p></li>
+<li><p>将pubkey内置到efusemap_parse_tool工具中，这个工具会给到客户。</p></li>
+<li><p>prikey内置到hsmpt中，hsmpt是hck加密的，所以可以保证prikey的机密性。</p></li>
+<li><p>efusemap_parse_tool：</p>
+<ul class="simple">
+<li><p>将json文件解析成bin文件：efuse_plain。</p></li>
+<li><p>计算这个bin文件的sha256得到hash。</p></li>
+<li><p>将efuse_plain和hash作为整体用pubkey加密生成：efuse_map.bin</p></li>
+</ul>
+</li>
+<li><p>hsmpt在接到provision-tool传来的efuse_map.bin后：</p></li>
+<li><p>用prikey将efuse_map.bin解密。</p></li>
+<li><p>计算efuse_plain的sha256，并且计算结果与hash对比，如果相同则将efuse value烧写到对应的bank中。</p></li>
+</ol>
+</section>
+</section>
+<section id="id12">
+<h2 id="id12"><span class="section-number">4.1.4. </span>重新加密介绍<a class="headerlink" href="#id12" title="此标题的永久链接">¶</a></h2>
+<p>重加密是J6新提出的概念，重加密的镜像包括hsmfw，rca，keyimage。之所以叫重加密是因为原本发布的镜像就是一个密文，这里需要先把它解开然后换另一把key重新再加密。这样做可以提升镜像的机密性。</p>
+<section id="hsmfw-rca">
+<h3 id="hsmfw-rca"><span class="section-number">4.1.4.1. </span>hsmfw，RCA<a class="headerlink" href="#hsmfw-rca" title="此标题的永久链接">¶</a></h3>
+<p>hsmfw，RCA是地平线资产，地平线会用HCK加密。</p>
+<p>经过provision-tool后，会用HRK重新加密，然后写到flash中。</p>
+</section>
+<section id="keyimage">
+<h3 id="keyimage"><span class="section-number">4.1.4.2. </span>KeyImage<a class="headerlink" href="#keyimage" title="此标题的永久链接">¶</a></h3>
+<p>KeyImage是客户的资产，需要客户用KTK加密。</p>
+<p>经过provision-tool后，会用HUK重新加密，然后写到flash中。</p>
+</section>
+</section>
+<section id="id13">
+<h2 id="id13"><span class="section-number">4.1.5. </span>provision-tool的指令介绍<a class="headerlink" href="#id13" title="此标题的永久链接">¶</a></h2>
+<section id="uart-921600">
+<h3 id="uart-921600"><span class="section-number">4.1.5.1. </span>uart：波特率921600<a class="headerlink" href="#uart-921600" title="此标题的永久链接">¶</a></h3>
+<ul class="simple">
+<li><p>初始化，将COM36换成你的串口号</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>provision.py<span class="w"> </span>-U<span class="w"> </span>COM36<span class="w"> </span>-i
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>获取lifecycle指令</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>provision.py<span class="w"> </span>-U<span class="w"> </span>COM36<span class="w"> </span>-l
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>烧写efuse指令，最后的参数是efuse_map.bin所在路径</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>provision.py<span class="w"> </span>-U<span class="w"> </span>COM36<span class="w"> </span>-e<span class="w"> </span>./
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>重加密，烧写hsmfw，rca，keyimage, 最后的参数是这三个镜像所在路径</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>provision.py<span class="w"> </span>-U<span class="w"> </span>COM36<span class="w"> </span>-p<span class="w"> </span>./
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>升级lifecycle到OHP</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>provision.py<span class="w"> </span>-U<span class="w"> </span>COM36<span class="w"> </span>-o
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>重启指令</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>provision.py<span class="w"> </span>-U<span class="w"> </span>COM36<span class="w"> </span>-b
+</pre></div>
+</div>
+</section>
+<section id="usb">
+<h3 id="usb"><span class="section-number">4.1.5.2. </span>Usb<a class="headerlink" href="#usb" title="此标题的永久链接">¶</a></h3>
+<p>暂未完成</p>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="4. provision-tool使用说明"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">4. </span>provision-tool使用说明 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../../j6_gpu/index.html" title="J6X GPU模块开发和调试指南"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> J6X GPU模块开发和调试指南 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

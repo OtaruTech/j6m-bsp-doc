@@ -1,0 +1,389 @@
+诊断API
+==========
+
+头文件：所在应用工程，如果需要使用诊断 API，文件中需包含diaglib.h头文件
+头文件：所在kernel模块，如果需要使用诊断API，需要包含<linux/hobot_diag_api.h>
+
+链接库：所在应用工程需链接libdiaglib.so动态库。
+
+API 接口数据描述
+-------------------
+
+诊断事件类型定义
+~~~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+    struct fchm_info {
+        uint16_t fchm_id;             //l1_fchm错误码
+        uint16_t fchm_err_code;       //l2_fchm错误码
+        uint32_t fchm_fault_sequence; //错误码编号
+    };
+
+    struct diag_cb_info {
+        uint16_t module_id;           //模块id
+        struct fchm_info fchm_err;    //错误码信息结构体
+        uint16_t err_source_id;       //错误源编号
+        uint32_t data;                //预留数据段
+    };
+    typedef int32_t (*callback_f)(void *dev, struct diag_cb_info* cb_info);
+
+    struct diag_fusa_register {
+        uint16_t module_id;           //模块id
+        callback_f fusa_handler_cb;   //错误处理回调函数
+        callback_f inject_cb;	      //错误注入回调函数
+        callback_f selfcheck_cb;      //上电自检回调函数
+        callback_f clear_cb;          //清除上电自检状态回调函数
+        callback_f periodic_check_cb; //周期自检回调函数
+        void* data;                   //data: 私有数据指针
+    };
+
+    /* 诊断事件故障状态 */
+    enum event_sta_u {
+        EventStaSuccess = 1, // 错误恢复状态
+        EventStaFail,        // 错误产生状态
+    };
+
+
+API接口
+----------
+
+diag_send_event（kernel API）
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t diag_send_event(uint16_t module_id, uint16_t event_id, uint8_t event_status)
+
+【功能描述】
+
+将当前错误事件信息发送给诊断驱动；
+
+【参数描述】
+
+- [IN] module_id：    表示模块id
+- [IN] event_id：     表示事件id
+- [IN] event_status： 表示事件状态
+
+..
+
+【返回值】
+
+- 成功：= 0
+
+- 失败：
+
+.. code:: c
+
+    -1 /* invalid parameter */
+    -2 /* resource no ready */
+    -3 /* no register */
+    -4 /* no memery */
+    -5 /* unregister fail */
+    -6 /* out of range time */
+    -7 /* add to list fail */
+    -8 /* repeat register */
+
+
+仅内核模块可用。
+
+【示例代码】
+
+.. code:: c
+
+	int32_t ret;
+
+	ret = diag_send_event(ModuleId_XXX, EventId_XXX, EventStaFail);
+	if (ret != 0) {
+		return -1;
+	}
+
+diag_send_event_payload（kernel API）
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t diag_send_event_payload(uint16_t module_id, uint16_t event_id, uint8_t event_status, uint8_t payload[MAX_PAYLOAD_SIZE]);
+
+【功能描述】
+
+将当前携带payload错误事件信息发送给诊断驱动；
+
+【参数描述】
+
+- [IN] module_id：    表示模块id
+- [IN] event_id：     表示事件id
+- [IN] event_status： 表示事件状态
+- [IN] payload：      表示携带payload信息
+
+..
+
+【返回值】
+
+- 成功：= 0
+
+- 失败：
+
+.. code:: c
+
+    -1 /* invalid parameter */
+    -2 /* resource no ready */
+    -3 /* no register */
+    -4 /* no memery */
+    -5 /* unregister fail */
+    -6 /* out of range time */
+    -7 /* add to list fail */
+    -8 /* repeat register */
+
+
+仅内核模块可用。
+
+【示例代码】
+
+.. code:: c
+
+	uint8_t payload[MAX_PAYLOAD_SIZE];
+	int32_t ret;
+
+	payload[0] = xxx;
+	payload[1] = xxx;
+	payload[2] = xxx;
+	payload[3] = xxx;
+	......
+
+	ret = diag_send_event_payload(ModuleId_XXX, EventId_XXX, EventStaFail, payload);
+	if (ret != 0) {
+		return -1;
+	}
+
+
+diag_fusa_register（kernel API）
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t diag_fusa_register(const struct diag_fusa_register
+\*fusa_register);
+
+【功能描述】
+
+为IP STL驱动提供注册接口接入FuSa软件框架，用来将Module ID的处理函数注册给诊断驱动
+
+【参数描述】
+
+- [IN] fusa_register：模块注册信息句柄
+
+..
+
+【返回值】
+
+- 成功：= 0
+
+- 失败：
+
+.. code:: c
+
+    -1 /* invalid parameter */
+    -2 /* resource no ready */
+    -3 /* no register */
+    -4 /* no memery */
+    -5 /* unregister fail */
+    -6 /* out of range time */
+    -7 /* add to list fail */
+    -8 /* repeat register */
+
+
+仅内核模块可用。
+
+【示例代码】
+
+.. code:: c
+
+	struct diag_fusa_register *fusa_register = NULL;
+	int32_t ret;
+
+	fusa_register = (struct diag_fusa_register *)devm_kzalloc(&pdev->dev, (size_t)sizeof(struct diag_fusa_register), GFP_KERNEL);
+	if (NULL == fusa_register) {
+		return -1;
+	}
+	fusa_register->module_id = ModuleId_xxx;
+	fusa_register->fusa_handler_cb = xxx_stl_fusa_handler_cb;
+	fusa_register->inject_cb = xxx_stl_inject_cb;
+	fusa_register->selfcheck_cb = xxx_stl_selfcheck_cb;
+	fusa_register->clear_cb = xxx_stl_clear_cb;
+	fusa_register->periodic_check_cb = xxx_stl_periodic_check_cb;
+	fusa_register->data = (void*)data;
+
+	ret = diag_fusa_register(fusa_register);
+	if (ret != 0) {
+		kfree(fusa_register);
+		fusa_register = NULL;
+		return ret;
+	}
+	kfree(fusa_register);
+	fusa_register = NULL;
+	return 0;
+
+
+diag_fusa_unregister（kernel API）
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t diag_fusa_unregister(uint16_t module_id);
+
+【功能描述】
+
+函数是用来解除此Module ID注册给诊断驱动的相关处理函数信息；
+
+【参数描述】
+
+- [IN] module_id：注册模块 id；Module ID范围：J6客户（0x0AFF-0x0BFF）
+
+..
+
+【返回值】
+
+- 成功：= 0
+
+- 失败：
+
+.. code:: c
+
+    -1 /* invalid parameter */
+    -2 /* resource no ready */
+    -3 /* no register */
+    -4 /* no memery */
+    -5 /* unregister fail */
+    -6 /* out of range time */
+    -7 /* add to list fail */
+    -8 /* repeat register */
+
+
+仅内核模块可用。
+
+【示例代码】
+
+.. code:: c
+
+	int32_t ret;
+
+	ret = diag_fusa_unregister(ModuleId_xxx);
+	if (ret != 0) {
+		return ret;
+	}
+	return 0;
+
+
+hb_diag_send_event（应用层 API）
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_diag_send_event(uint16_t module_id, uint16_t event_id, uint8_t event_status)
+
+【功能描述】
+
+接口是为了应用提供发送诊断信息的接口；
+
+【参数描述】
+
+- [IN] module_id：模块id，每个模块有一个单独的唯一id，在 diag_lib_id.h 中用枚举定义。
+
+- [IN] event_id： 事件id，每个模块自定义的事件id，一般从1开始，在diag_lib_id.h中用枚举定义。
+
+- [IN] event_status：诊断事件故障状态，EventStaFail（故障产生）/EventStaSuccess（故障恢复或正常）。
+
+
+..
+
+【返回值】
+
+- 成功：= 0
+
+- 失败：
+
+.. code:: c
+
+    -1 /* report fail */
+
+
+
+仅应用层可用，且用户的Module ID和Event ID信息由diag_lib_id.h进行管理与维护，
+若用户的Module ID和Event ID未录入diag_lib_id.h，则该用户的诊断信息可能将无法
+正常上报。
+
+注意：在消息发送 API用法上，内核层和应用层保持一致。
+
+【示例代码】
+
+.. code:: c
+
+	int32_t ret;
+
+	ret = hb_diag_send_event(ModuleId_XXX, EventId_XXX, EventStaFail);
+	if (ret < 0) {
+		return ret;
+	}
+	return 0;
+
+
+hb_diag_send_event_payload（应用层 API）
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_diag_send_event_payload(uint16_t module_id, uint16_t event_id, uint8_t event_status, uint8_t payload[MAX_PAYLOAD_SIZE]);
+
+【功能描述】
+
+接口是为了应用提供发送诊断信息和附加重要信息的接口；
+
+【参数描述】
+
+- [IN] module_id：模块id，每个模块有一个单独的唯一id，在diag_lib_id.h中用枚举定义。
+
+- [IN] event_id： 事件id，每个模块自定义的事件id，一般从1开始，在diag_lib_id.h中用枚举定义。
+
+- [IN] event_status：诊断事件故障状态，EventStaFail（故障产生）/EventStaSuccess（故障恢复或正常）。
+
+- [IN] payload：诊断事件附加重要信息，由用户自定义填充。
+
+
+..
+
+【返回值】
+
+- 成功：= 0
+
+- 失败：
+
+.. code:: c
+
+    -1 /* report fail */
+
+
+仅应用层可用，且用户的Module ID和Event ID信息由diag_lib_id.h进行管理与维护，
+若用户的Module ID和Event ID未录入diag_lib_id.h，则该用户的诊断信息可能将无法
+正常上报。
+
+注意：在消息发送 API用法上，内核层和应用层保持一致。
+
+【示例代码】
+
+.. code:: c
+
+	int32_t ret;
+	uint8_t payload[MAX_PAYLOAD_SIZE];
+
+	payload[0] = 0;  /* payload[0:15], one example */
+	payload[1] = 1;
+	payload[2] = 2;
+	payload[3] = 3;
+	......
+
+	ret = hb_diag_send_event_payload(ModuleId_XXX, EventId_XXX, EventStaFail, payload);
+	if (ret < 0) {
+		return ret;
+	}
+	return 0;

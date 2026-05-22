@@ -1,0 +1,434 @@
+PCIe High Level API
+=====================
+
+头文件：hb_pcie_hl.h
+
+链接库：libhbpciehl.so
+
+
+简介
+-------------------------
+
+High Level API 基于 Low Level
+API（libhbpcie.so），抽象出通用的 Topic / Subscribe / Publish
+概念，屏蔽不同系列地平线芯片的硬件差异，让用户能够更加便捷的使用
+PCIe 进行数据通信。
+
+主要支持如下功能：
+
+- 数据的发送（Publish）
+
+- 数据的接收（Subscribe）
+
+- 发送/接收缓冲区的管理
+
+  - 使用内建缓冲区
+  - 使用用户申请的缓冲区（要求物理地址连续）
+
+
+API错误码
+--------------------------
+
+.. code-block:: C
+
+    typedef enum {
+        ERR_NONE = 0,
+        ERR_PARAMETER_INVALID,			/* invalid parameter */
+        ERR_HANDLER_INVALID,			/* invalid handler */
+        ERR_CONFIG_FILE_NOT_EXIST,		/* config file not exist */
+        ERR_CONFIG_FILE_INVALID,		/* config file content has error */
+        ERR_CHIP_ID_INVALID,			/* invalid Chip ID */
+        ERR_CHIP_NOT_FOUND,				/* Chip not found in config */
+        ERR_CHIP_NOT_READY,				/* Chip not ready in PCI bus */
+        ERR_OUT_OF_MEM,					/* No free memory */
+        ERR_BAR_REQUEST_FAIL,			/* request BAR resource fail */
+        ERR_DMA_REQUEST_FAIL,			/* request DMA resource fail */
+        ERR_TOPIC_NOT_AVAILABLE,		/* topic in using */
+        ERR_TOPIC_ID_INVAILD,			/* invalid topic ID */
+        ERR_RECV_HANDLER_INSTALL_FAIL,	/* register receive callback function fail */
+        ERR_INNERBUF_NOT_READY,			/* inner buffer not ready */
+        ERR_IOMMU_MAP_FAIL,				/* IOMMU MAP fail */
+        ERR_MMAP_FAIL,					/* MMAP fail */
+        ERR_OPERATION_INVALID,			/* invalid operation */
+        ERR_FEATURE_NOT_SUPPORT,		/* feature not support */
+        ERR_SUBSCRIBE_NOT_EXIST,		/* subscriber not exist */
+        ERR_RECV_BUF_NOT_READY,			/* receive buffer not alloced or registered */
+        ERR_RECV_BUF_IN_BUSY,			/* receive buffer in using */
+        ERR_MUTEX_INIT_FAIL,			/* mutex init fail */
+        ERR_MUTEX_LOCK_FAIL,			/* mutex lock fail */
+        ERR_MUTEX_UNLOCK_FAIL,			/* mutex unlock fail */
+        ERR_DMA_XFER_FAIL,				/* DMA transfer fail */
+        ERR_INTERRUPT_TRIGGER_FAIL,		/* trigger interrupt fail */
+        ERR_USER_BUFFER_REGISTERED,		/* User buffer already resistered */
+        ERR_INNER_BUFFER_ALLOCED,		/* Inner buffer already alloced */
+        ERR_BUFFER_NOT_AVAILABLE,		/* Inner or User buffer not ready */
+        ERR_SEND_SIZE_INVAILD,			/* invaild send size */
+        ERR_PTHREAD_OPERATION_FAIL,		/* pthread operation fail */
+        ERR_IOMMU_UNMAP_FAIL,			/* IOMMU UNMAP fail */
+        ERR_INNERBUF_CACHE_FAIL,		/* inner buffer cache clean or invaild fail */
+    } pcieErrCode;
+
+
+接口函数详解
+---------------
+
+
+pcieInit
+~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+pcieErrCode pcieInit(pcieHandler \*ph, uint8_t chipID, uint8_t topicID);
+
+【函数说明】
+
+初始化指定TopicID的通讯资源
+
+配置文件的选择逻辑:
+
+1. 优先使用环境变量 HB_PCIE_HL_CONFIG_FILE 指定的配置文件
+
+2. 使用硬件信息自动选择配置文件
+
+【函数参数】
+
+输出 - ph: 通讯句柄
+
+输入 - chipID: 对端芯片ID
+
+输入 - topicID: Topic ID
+
+【返回值说明】
+
+ret =0: 成功
+
+ret >0: 失败
+
+【示例代码】
+
+.. code-block:: c
+
+   pcieHandler ph;
+   if (pcieInit(&ph, remotechip, topic) != ERR_NONE) {
+        printf("pcie init fail\n");
+        return -1;
+   }
+
+
+pcieDeInit
+~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+pcieErrCode pcieDeInit(pcieHandler ph);
+
+【函数说明】
+
+释放所有资源
+
+【函数参数】
+
+输入 - ph: 通讯句柄
+
+【返回值说明】
+
+ret =0: 成功
+
+ret >0: 失败
+
+【示例代码】
+
+.. code-block:: c
+
+   pcieHandler ph;
+   if (pcieDeInit(&ph, remotechip, topic) != ERR_NONE) {
+        printf("pcie deinit fail\n");
+        return -1;
+   }
+   pcieDeInit(ph);
+
+
+pcieGetMaxTopicSize
+~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+pcieErrCode pcieGetMaxTopicSize(pcieHandler ph, uint8_t \*topicSize);
+
+【函数说明】
+
+获取支持的最大通讯 Topic 数量
+
+【函数参数】
+
+输入 - ph: 通讯句柄
+
+输出 - topicSize: 支持的最大数量
+
+【返回值说明】
+
+ret =0: 成功
+
+ret >0: 失败
+
+【示例代码】
+
+.. code-block:: c
+
+   uint8_t topicsize;
+   if (pcieGetMaxTopicSize(ph, &topicsize) != ERR_NONE) {
+        printf("get max topic size fail\n");
+        return -1;
+   }
+   printf("max topic size: %d\n", topicsize);
+
+
+pciePublish
+~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+pcieErrCode pciePublish(pcieHandler ph, uint8_t weight);
+
+【函数说明】
+
+发布通讯句柄关联的 topic
+
+【函数参数】
+
+输入 - ph: 通讯句柄
+
+输入 - weight: Topic 优先级，范围 1-31，数值越大优先级越高
+
+【返回值说明】
+
+ret =0: 成功
+
+ret >0: 失败
+
+【示例代码】
+
+.. code-block:: c
+
+   if (pciePublish(ph, 1) != ERR_NONE) {
+         printf("pcie publish fail\n");
+         return -1;
+   }
+
+
+pcieSubscribe
+~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+pcieErrCode pcieSubscribe(pcieHandler ph);
+
+【函数说明】
+
+订阅句柄关联的 topic
+
+【函数参数】
+
+输入 - ph: 通讯句柄
+
+【返回值说明】
+
+ret =0: 成功
+
+ret >0: 失败
+
+【示例代码】
+
+.. code-block:: c
+
+   if (pcieSubscribe(ph) != ERR_NONE) {
+        printf("pcie pcieSubscribe fail\n");
+        return -1;
+   }
+
+
+pcieGetMaxInnerBufSize
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+pcieErrCode pcieGetMaxInnerBufSize(pcieHandler ph, uint32_t \*size);
+
+【函数说明】
+
+获取内建缓冲区的大小
+
+【函数参数】
+
+输入 - ph: 通讯句柄
+
+输出 - size: 最大值，单位为字节
+
+【返回值说明】
+
+ret =0: 成功
+
+ret >0: 失败
+
+【示例代码】
+
+.. code-block:: c
+
+   uint32_t innerbufsize;
+   if (pcieGetMaxInnerBufSize(ph, &innerbufsize) != ERR_NONE) {
+        printf("get max innerbuf size fail\n");
+        return -1;
+   }
+   printf("maxinnerbuf size: 0x%x\n", innerbufsize);
+
+
+pcieAllocInnerBuf
+~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+pcieErrCode pcieAllocInnerBuf(pcieHandler ph, uint32_t size, void \**virtualAddr, uint64_t \*physAddr);
+
+【函数说明】
+
+分配指定大小的内建缓冲区（不可大于从pcieGetMaxInnerBufSize获得的大小），用于发送或者接收数据
+
+【函数参数】
+
+输入 - ph: 通讯句柄
+
+输入 - size: buffer size
+
+输出 - virtualAddr: 分配的缓冲区虚拟地址，用户态可以直接访问
+
+输出 - physAddr: 分配的缓冲区物理地址
+
+【返回值说明】
+
+ret =0: 成功
+
+ret >0: 失败
+
+【示例代码】
+
+.. code-block:: c
+
+   uint32_t bufsize = 1024;
+   void *buf = NULL;
+   uint64_t phys;
+   if (pcieAllocInnerBuf(ph, bufsize, &buf, &phys) != ERR_NONE) {
+        printf("alloc inner buf fail\n");
+        return -1;
+   }
+   printf("get %u bytes in phys:%lx, mapped to virtual addr:%p\n", bufsize, phys, buf);
+
+
+pcieRegisterUserBuf
+~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+pcieErrCode pcieRegisterUserBuf(pcieHandler ph, uint64_t physAddr, uint32_t size);
+
+【函数说明】
+
+注册用户自定义的缓冲区，用于发送或者接收数据
+
+【函数参数】
+
+输入 - ph: 通讯句柄
+
+输入 - physAddr: 缓冲区的物理地址
+
+输入 - size: 缓冲区的大小，单位为字节
+
+【返回值说明】
+
+ret =0: 成功
+
+ret >0: 失败
+
+【示例代码】
+
+.. code-block:: c
+
+   uint32_t bufSize = 1024;
+   hbmem_addr_t hbmem = hbmem_alloc(bufSize, MEM_CACHEABLE, "pcie_dmatest");
+   uint64_t phys = hbmem_phyaddr(hbmem);
+   if (pcieRegisterUserBuf(ph, phys, bufsize) != ERR_NONE) {
+        printf("pcieRegisterUserBuf fail\n");
+        returnn -1;
+   }
+
+
+pcieStartRecv
+~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+pcieErrCode pcieStartRecv(pcieHandler ph, recvDataCallBack fun, void \*funData);
+
+【函数说明】
+
+注册用于接收对端数据的回调函数，传入的函数 ``fun`` 会在收到数据后被调用
+
+【函数参数】
+
+输入 - ph: 通讯句柄
+
+输入 - fun: 用于接收数据的回调函数
+
+输入 - funData: 传递给回调函数的参数
+
+【返回值说明】
+
+ret =0: 成功
+
+ret >0: 失败
+
+【示例代码】
+
+.. code-block:: c
+
+   void receverFun(pcieHandler ph, uint32_t readsize, void *data)
+   {
+        //deal with the data
+   }
+   if (pcieStartRecv(ph, receverFun, &userobj) != ERR_NONE) {
+        printf("pcieStartRecv fail\n");
+        returnn -1;
+   }
+
+
+pcieSendData
+~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+pcieErrCode pcieSendData(pcieHandler ph, uint32_t size);
+
+【函数说明】
+
+发送数据到对端
+
+【函数参数】
+
+输入 - ph: 通讯句柄
+
+输入 - size: 将要发送数据的大小，单位为字节
+
+【返回值说明】
+
+ret =0: 成功
+
+ret >0: 失败
+
+【示例代码】
+
+.. code-block:: c
+
+   if (pcieSendData(ph, bufsize) != ERR_NONE) {
+        printf("send data fail\n");
+        return -1;
+   }
+

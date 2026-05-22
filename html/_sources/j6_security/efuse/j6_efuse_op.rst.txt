@@ -1,0 +1,142 @@
+J6X Efuse 使用方法
+===================
+
+J6X Efuse Layout
+----------------
+
+.. table::
+
+    +--------------+---------------+------------+-----------------+------------+
+    | **Bank No.** | **Size(bit)** | **Name**   | **Description** | **Default**|
+    +--------------+---------------+------------+-----------------+------------+
+    |          0   | 32            | Unique Id  |UniqueId[31:0]   |    0       |
+    +--------------+---------------+------------+-----------------+------------+
+    |          1   | 32            |  Unique Id |UniqueId[31:0]   |     0      |
+    +--------------+---------------+------------+-----------------+------------+
+    |          2   | 32            |  Unique Id |UniqueId[31:0]   | 0          |
+    +--------------+---------------+------------+-----------------+------------+
+    |          3   | 32            |  Unique Id | UniqueId[31:0]  |  0         |                   
+    +--------------+---------------+------------+-----------------+------------+
+    |              |               |            |ChipId0[3:0]     |       0    |
+    +              +               +            +-----------------+------------+
+    |              |               |            |ChipId1[7:4]     |      0     |
+    +              +               +            +-----------------+------------+
+    |              |               |            |ChipId2[11:8]    |      0     |
+    +              +               +            +-----------------+------------+
+    |     4        |   32          |  Chip Id   |ChipId3[15:12]   |4=M;5=E     |
+    +              +               +            +-----------------+------------+
+    |              |               |            |ChipId4[19:16]   |      0     |
+    +              +               +            +-----------------+------------+
+    |              |               |            |ChipId5[23:20]   |      0     |
+    +              +               +            +-----------------+------------+
+    |              |               |            |ChipId6[27:24]   |      0     |
+    +              +               +            +-----------------+------------+
+    |              |               |            |ChipId7[31:28]   |      0     |    
+    +--------------+---------------+------------+-----------------+------------+
+
+J6X Efuse Bank
+----------------
+
+Efuse中1个bank对应32bit(4bytes)，小端字节序存储，如下示例：
+
+.. code:: c
+
+    uint8_t debug_key[] = {0x94,0xeb,0x83,0x47,0xb8,0x9f,0x4c,0x15,0xed,0x0a,0x92,0x19,0xb7,0x4e,0x97,0xca};
+
+    uint32_t debug_key32[] ={0x4783eb94, 0x154c9fb8,0x19920aed,0xca974eb7};
+
+J6X Efuse相关库
+----------------
+
+J6X Autosense库
+~~~~~~~~~~~~~~~~~
+
+头文件：hb_autosense.h
+
+链接库：libautosense.so.1
+
+链接库说明：libautosense.so.1提供autosense读接口，可以读取chipid/uniqueid所在的autosense bank。
+
+J6X Autosense API
+~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+uint32_t hb_autosense_read(const uint32_t bank, uint32_t \*value);
+
+【参数描述】
+
+- [IN] bank：待读取的bank号
+
+- [OUT] value：对应bank的值的保存地址
+
+..
+
+【返回值】
+
+- 0：成功
+
+- Other：读取失败
+
+
+【功能描述】
+
+读取Autosense对应Bank的值
+
+J6X Efuse使用示例
+-------------------
+
+因为Efuse读写寿命的限制，系统启动时硬件会自动同步Efuse上的值到Autosense，所以软件可以直接读取Autosense的值。
+
+J6X Chip Id获取
+~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+    #include <hb_autosense.h>
+    uint32_t hb_get_chip_id(uint32_t *chip_id)
+    {
+        uint32_t bank_num = 4;
+        uint32_t bank_value;
+        TEEC_Result res;
+        res = hb_autosense_read(bank_num, &bank_value);
+        if(res != 0)
+        {
+            printf("autosense rd bank(%d) fail,res=0x%x\n",bank_num,res);
+            return res;
+        }
+        *chip_id = bank_value;
+        return 0;
+    }
+
+J6X Unique Id获取
+~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+    #include <hb_autosense.h>
+    uint32_t hb_get_unique_id(void)
+    {
+        uint32_t bank_num;
+        uint8_t  rd_buf[16];
+        TEEC_Result res;
+    
+        for(bank_num=0; bank_num < 4; bank_num++)
+        {
+            res = hb_autosense_read(bank_num, &((uint32_t *)rd_buf)[bank_num]);
+            if(res != 0)
+            {
+            printf("autosense wr bank(%d) fail,res=0x%x\n",bank_num,res);
+            return res;
+        }
+        printf("autosense rd bank(%d) val=0x%x success\n",bank_num,((uint32_t *)rd_buf)[bank_num]);
+        }
+    
+        printf("uniqueid:\n");
+        for(int32_t i = 0; i < 16; i++)
+        {
+            printf("0x%x ",rd_buf[i]);
+        }
+        printf("\n");
+        return 0;
+    }

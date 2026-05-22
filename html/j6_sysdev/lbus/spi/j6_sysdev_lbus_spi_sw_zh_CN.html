@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>8.2.3. SPI 软件说明</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="8.2.4. SPI 验证及调试" href="j6_sysdev_lbus_spi_debug_zh_CN.html" />
+    <link rel="prev" title="8.2.2. SPI 硬件说明" href="j6_sysdev_lbus_spi_hw_zh_CN.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/lbus/spi/j6_sysdev_lbus_spi_sw_zh_CN" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 8.2.3. SPI 软件说明 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">8. </span>低速总线</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">8.2. </span>SPI</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev_overview.html" class="md-nav__link">1. 概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev_development_environment.html" class="md-nav__link">2. 开发环境准备</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../build/index.html" class="md-nav__link">3. Build与生成镜像</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../download/index.html" class="md-nav__link">4. 刷写方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">8. 低速总线</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../i2c/index.html" class="md-nav__link">8.1. I2C</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">8.2. SPI</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_lbus_spi_introduce_zh_CN.html" class="md-nav__link">8.2.1. 介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_lbus_spi_hw_zh_CN.html" class="md-nav__link">8.2.2. SPI 硬件说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.2.3. SPI 软件说明 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">8.2.3. SPI 软件说明</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-lbus-spi-j6-sysdev-lbus-spi-sw-zh-cn--page-root" class="md-nav__link">8.2.3. SPI 软件说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">8.2.3.1. 软件构架图</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.2.3.2. SPI 相关代码位置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hobot-spi" class="md-nav__link">8.2.3.2.1. Hobot SPI 协议代码</a>
+        </li>
+        <li class="md-nav__item"><a href="#linux-spi" class="md-nav__link">8.2.3.2.2. Linux SPI 框架代码</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">8.2.3.2.3. SPI 设备树代码</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">8.2.3.3. SPI 设备树配置说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">8.2.3.3.1. SPI 设备树配置项说明</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_lbus_spi_debug_zh_CN.html" class="md-nav__link">8.2.4. SPI 验证及调试</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../uart/index.html" class="md-nav__link">8.3. UART</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../eth/index.html" class="md-nav__link">9. ETH量产指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pcie/index.html" class="md-nav__link">10. PCIe使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../hbmem/index.html" class="md-nav__link">11. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../ipc/index.html" class="md-nav__link">12. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../timesync/index.html" class="md-nav__link">13. 时间同步方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../exposure_sync/index.html" class="md-nav__link">14. 曝光同步</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../bpu/index.html" class="md-nav__link">15. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../storage/index.html" class="md-nav__link">16. 存储</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../log/index.html" class="md-nav__link">17. Log系统介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../usb/index.html" class="md-nav__link">18. USB使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu/index.html" class="md-nav__link">19. MCU系统开发指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../mcu_mcalcdd/index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-lbus-spi-j6-sysdev-lbus-spi-sw-zh-cn--page-root" class="md-nav__link">8.2.3. SPI 软件说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">8.2.3.1. 软件构架图</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.2.3.2. SPI 相关代码位置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hobot-spi" class="md-nav__link">8.2.3.2.1. Hobot SPI 协议代码</a>
+        </li>
+        <li class="md-nav__item"><a href="#linux-spi" class="md-nav__link">8.2.3.2.2. Linux SPI 框架代码</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">8.2.3.2.3. SPI 设备树代码</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">8.2.3.3. SPI 设备树配置说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">8.2.3.3.1. SPI 设备树配置项说明</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="spi">
+<h1 id="j6-sysdev-lbus-spi-j6-sysdev-lbus-spi-sw-zh-cn--page-root"><span class="section-number">8.2.3. </span>SPI 软件说明<a class="headerlink" href="#j6-sysdev-lbus-spi-j6-sysdev-lbus-spi-sw-zh-cn--page-root" title="此标题的永久链接">¶</a></h1>
+<section id="id1">
+<h2 id="id1"><span class="section-number">8.2.3.1. </span>软件构架图<a class="headerlink" href="#id1" title="此标题的永久链接">¶</a></h2>
+<img alt="../../../_images/image03_01_zh_CN.png" class="align-center" src="../../../_images/image03_01_zh_CN.png"/>
+<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body><center>
+<p>图3-1 SPI软件架构图</p>
+</center></body></html><p>如上图3-1为SPI软件架构图，从下到上依次可以分为硬件IP层，内核层和用户空间层，下面依次对各层进行介绍。</p>
+<ul class="simple">
+<li><p>硬件IP层：该层为SPI硬件层。</p></li>
+<li><p>内核层：又可以细分为3层。</p>
+<ul>
+<li><p>spi driver层：主要实现对SPI硬件IP的操作，另外还实现了spi
+framework定义的接口。</p></li>
+<li><p>spi framework层：可以理解为spi
+driver的适配层，对下层定义了一组driver层需要实现的接口，对上提供了通用接口屏蔽了硬件细节。</p></li>
+<li><p>spi char
+device层：为用户空间提供节点，方便用户空间与内核空间进行数据交换。</p>
+<ul>
+<li><p>spidev驱动：kernel自带的spidev字符设备，用于操作Acore控制的spi硬件。（默认配置项已关闭）</p></li>
+<li><p>hobot_spidev驱动：针对hobotspi协议做了很多定制，改写了read和writer接口，ioctl功能保持与内核一致。用于操作Acore控制的spi硬件。（默认配置项已打开）</p></li>
+<li><p>spi-prot驱动：该驱动包含两部分功能，一部分功能是做虚拟通道的管理；另一部分功能实现了我司自定义的spi协议；只有7线SPI传输才会用到这部分代码。</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>app层：为各种应用程序，这些应用程序通过调用字符设备驱动达到与内核空间数据交换的目的。</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">8.2.3.2. </span>SPI 相关代码位置<a class="headerlink" href="#id2" title="此标题的永久链接">¶</a></h2>
+<section id="hobot-spi">
+<h3 id="hobot-spi"><span class="section-number">8.2.3.2.1. </span>Hobot SPI 协议代码<a class="headerlink" href="#hobot-spi" title="此标题的永久链接">¶</a></h3>
+<p>hobot spi驱动相关代码都放在<strong>$project/hobot-drivers/spi</strong>目录下</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>oops@tiger$<span class="w"> </span>tree<span class="w"> </span>.<span class="w"> </span>-L<span class="w"> </span><span class="m">1</span>
+
+├──<span class="w"> </span>Kconfig<span class="w">                       </span><span class="c1"># Kconfig相关</span>
+
+├──<span class="w"> </span>README.md
+
+├──<span class="w"> </span>spi_drv<span class="w">                       </span><span class="c1"># spi driver相关</span>
+
+└──<span class="w"> </span>spi_protocol<span class="w">                  </span><span class="c1"># spi protocol相关</span>
+</pre></div>
+</div>
+<p><strong>$project/hobot-drivers/spi/spi_drv</strong>目录说明</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>oops@tiger$<span class="w"> </span>tree<span class="w"> </span>.<span class="w"> </span>-L<span class="w"> </span><span class="m">1</span>
+
+├──<span class="w"> </span>hobot_spidev.c<span class="w">                 </span><span class="c1"># hobot_spidev驱动</span>
+
+├──<span class="w"> </span>Makefile
+
+├──<span class="w"> </span>spi-dw.c<span class="w">                       </span><span class="c1"># spi驱动核心代码</span>
+
+├──<span class="w"> </span>spi-dw.h
+
+├──<span class="w"> </span>spi-dw-mmio.c<span class="w">                  </span><span class="c1"># spi驱动mmio代码</span>
+
+└──<span class="w"> </span>spi-dw-mmio-dma.c<span class="w">              </span><span class="c1"># spi驱动dma代码</span>
+</pre></div>
+</div>
+<p><strong>$project/hobot-drivers/spi/spi_protocol</strong>目录说明</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>oops@tiger$<span class="w"> </span>tree<span class="w"> </span>.<span class="w"> </span>-L<span class="w"> </span><span class="m">1</span>
+
+<span class="w"> </span>├──<span class="w"> </span>Makefile
+
+<span class="w"> </span>├──<span class="w"> </span>spi-dw-stl.c
+
+<span class="w"> </span>├──<span class="w"> </span>spi-hobot-protocol.c<span class="w">            </span><span class="c1"># 1. hobot spi协议实现代</span>
+
+<span class="w"> </span>├──<span class="w"> </span>spi-manage.c<span class="w">                    </span><span class="c1"># 2. 虚拟通道管理代码</span>
+
+<span class="w"> </span>├──<span class="w"> </span>spi-manage.h
+
+<span class="w"> </span>├──<span class="w"> </span>spi-prot-module.c<span class="w">               </span><span class="c1"># 3. spi-prot驱动入口</span>
+
+<span class="w"> </span>├──<span class="w"> </span>spi-protocol.c<span class="w">                  </span><span class="c1"># 4. hobot spi协议抽象层</span>
+
+<span class="w"> </span>└──<span class="w"> </span>spi-protocol.h
+</pre></div>
+</div>
+<p>spi 配置config可以参考一下图片</p>
+<img alt="../../../_images/image03_N0_zh_CN.png" class="align-center" src="../../../_images/image03_N0_zh_CN.png"/>
+</section>
+<section id="linux-spi">
+<h3 id="linux-spi"><span class="section-number">8.2.3.2.2. </span>Linux SPI 框架代码<a class="headerlink" href="#linux-spi" title="此标题的永久链接">¶</a></h3>
+<p>Linux spi协议相关代码都放在<strong>$project/kernel/drivers/spi</strong>目录下</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>oops@tiger$<span class="w"> </span>tree<span class="w"> </span>kernel/drivers/spi/
+drivers/spi/
+├──<span class="w"> </span>spi.c<span class="w">                             </span><span class="c1"># spi框架代码</span>
+
+oops@tiger$
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">8.2.3.2.3. </span>SPI 设备树代码<a class="headerlink" href="#id3" title="此标题的永久链接">¶</a></h3>
+<p>如下dts是J6X相关的dts文件：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>oops@tiger$<span class="w"> </span>tree<span class="w"> </span>hobot-drivers/kernel-dts
+hobot-drivers/kernel-dts<span class="w"> </span><span class="o">(</span>spi-test<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>tree
+
+├──<span class="w"> </span>hobot-j6e-camsys.dtsi
+├──<span class="w"> </span>hobot-j6e-cvb.dts
+├──<span class="w"> </span>hobot-j6e-evm-camsys.dtsi
+├──<span class="w"> </span>hobot-j6e-evm.dts
+├──<span class="w"> </span>hobot-j6e-fchm.dtsi
+├──<span class="w"> </span>hobot-j6e-ipc.dtsi
+├──<span class="w"> </span>hobot-j6e-irq-r0p5.dtsi
+├──<span class="w"> </span>hobot-j6e-irq-r0p9e2.dtsi
+├──<span class="w"> </span>hobot-j6e-matrix-camsys.dtsi
+├──<span class="w"> </span>hobot-j6e-matrix.dts<span class="w">             </span><span class="c1"># matrix设备树</span>
+├──<span class="w"> </span>hobot-j6e-matrix-sip.dts
+├──<span class="w"> </span>hobot-j6e-pdma.dtsi
+├──<span class="w"> </span>hobot-j6e-pm.dtsi
+├──<span class="w"> </span>hobot-j6e-regmap.dtsi
+├──<span class="w"> </span>hobot-j6e-scmi.dtsi
+├──<span class="w"> </span>hobot-j6e-soc.dtsi
+├──<span class="w"> </span>hobot-j6e-uio.dtsi
+├──<span class="w"> </span>hobot-j6e-videosys.dtsi
+├──<span class="w"> </span>hobot-pinctrl-j6e.dtsi
+├──<span class="w"> </span>hobot-pinctrl-j6p.dtsi
+├──<span class="w"> </span>include
+│<span class="w">   </span>├──<span class="w"> </span>hb_pwr_recovery.h
+│<span class="w">   </span>├──<span class="w"> </span>hb_reboot_mode.h
+│<span class="w">   </span>├──<span class="w"> </span>hb_reboot_reason.h
+│<span class="w">   </span>├──<span class="w"> </span>hb_regmap.h
+│<span class="w">   </span>├──<span class="w"> </span>hb_suspend_mode.h
+│<span class="w">   </span>├──<span class="w"> </span>hobot_j6e_clk.h
+│<span class="w">   </span>├──<span class="w"> </span>hobot_j6e_pd.h
+│<span class="w">   </span>├──<span class="w"> </span>hobot_j6e_perf.h
+│<span class="w">   </span>├──<span class="w"> </span>hobot_j6e_rst.h
+│<span class="w">   </span>├──<span class="w"> </span>hobot_j6e_sensor.h
+│<span class="w">   </span>└──<span class="w"> </span>hobot_j6e_volt.h
+├──<span class="w"> </span>Makefile
+└──<span class="w"> </span>README.md
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">8.2.3.3. </span>SPI 设备树配置说明<a class="headerlink" href="#id4" title="此标题的永久链接">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># hobot-drivers/kernel-dts/hobot-j6e-matrix.dts</span>
+spi0:<span class="w"> </span>spi@39800000<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,hb-dw-spi"</span><span class="p">;</span>
+<span class="w">        </span>reg-io-width<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">4</span>&gt;<span class="p">;</span>
+<span class="w">        </span><span class="c1">#address-cells = &lt;1&gt;;</span>
+<span class="w">        </span><span class="c1">#size-cells = &lt;0&gt;;</span>
+<span class="w">        </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0<span class="w"> </span>0x39800000<span class="w"> </span>0x0<span class="w"> </span>0x1000&gt;<span class="p">;</span>
+<span class="w">        </span><span class="nv">interrupts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;GIC_SPI<span class="w"> </span>PERISYS_SPI0_SSI_INTR<span class="w"> </span>PERISYS_SPI0_SSI_INTR_TRIG_TYPE&gt;<span class="p">;</span>
+<span class="w">        </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
+<span class="w">        </span>num-cs<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">2</span>&gt;<span class="p">;</span>
+<span class="w">        </span><span class="nv">clocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>clk_62p5m&gt;<span class="p">;</span>
+<span class="w">        </span>clock-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"apb_pclk"</span><span class="p">;</span>
+<span class="w">        </span>freq-pclk<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">200000000</span>&gt;<span class="p">;</span>
+<span class="w">        </span>sample-delay<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span>&gt;<span class="p">;</span>
+<span class="w">        </span>pinctrl-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"default"</span><span class="p">;</span>
+<span class="w">        </span>pinctrl-0<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>peri_spi0&gt;<span class="p">;</span>
+<span class="w">        </span><span class="nv">dmas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>pdma0<span class="w"> </span><span class="m">8</span><span class="w">                     </span>/*<span class="w"> </span><span class="nb">read</span><span class="w"> </span>channel<span class="w"> </span>*/
+<span class="w">        </span><span class="p">&amp;</span>pdma0<span class="w"> </span><span class="m">9</span><span class="w">     </span>&gt;<span class="p">;</span><span class="w">              </span>/*<span class="w"> </span>write<span class="w"> </span>channel<span class="w"> </span>*/
+<span class="w">        </span>dma-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rx"</span>,<span class="w"> </span><span class="s2">"tx"</span><span class="p">;</span>
+<span class="w">        </span>spidev@0<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rohm,dh2228fv"</span><span class="p">;</span>
+<span class="w">        </span>spi-max-frequency<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">50000000</span>&gt;<span class="p">;</span>
+<span class="w">        </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span>&gt;<span class="p">;</span>
+<span class="w">        </span><span class="o">}</span><span class="p">;</span>
+<span class="o">}</span><span class="p">;</span>
+
+spi1:<span class="w"> </span>spi@39810000<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,hb-dw-spi"</span><span class="p">;</span>
+<span class="w">        </span>reg-io-width<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">4</span>&gt;<span class="p">;</span>
+<span class="w">        </span><span class="c1">#address-cells = &lt;1&gt;;</span>
+<span class="w">        </span><span class="c1">#size-cells = &lt;0&gt;;</span>
+<span class="w">        </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0<span class="w"> </span>0x39810000<span class="w"> </span>0x0<span class="w"> </span>0x1000&gt;<span class="p">;</span>
+<span class="w">        </span><span class="nv">interrupts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;GIC_SPI<span class="w"> </span>PERISYS_SPI1_SSI_INTR<span class="w"> </span>PERISYS_SPI1_SSI_INTR_TRIG_TYPE&gt;<span class="p">;</span>
+<span class="w">        </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
+<span class="w">        </span>num-cs<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">2</span>&gt;<span class="p">;</span>
+<span class="w">        </span><span class="nv">clocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>clk_62p5m&gt;<span class="p">;</span>
+<span class="w">        </span>clock-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"apb_pclk"</span><span class="p">;</span>
+<span class="w">        </span>freq-pclk<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">13000000</span>&gt;<span class="p">;</span>
+<span class="w">        </span>sample-delay<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span>&gt;<span class="p">;</span>
+<span class="w">        </span>pinctrl-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"default"</span><span class="p">;</span>
+<span class="w">        </span>pinctrl-0<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>peri_spi1&gt;<span class="p">;</span>
+<span class="w">        </span><span class="nv">dmas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>pdma0<span class="w"> </span><span class="m">10</span><span class="w">                    </span>/*<span class="w"> </span><span class="nb">read</span><span class="w"> </span>channel<span class="w"> </span>*/
+<span class="w">        </span><span class="p">&amp;</span>pdma0<span class="w"> </span><span class="m">11</span><span class="w">    </span>&gt;<span class="p">;</span><span class="w">              </span>/*<span class="w"> </span>write<span class="w"> </span>channel<span class="w"> </span>*/
+<span class="w">        </span>dma-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rx"</span>,<span class="w"> </span><span class="s2">"tx"</span><span class="p">;</span>
+<span class="w">        </span>spidev@0<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rohm,dh2228fv"</span><span class="p">;</span>
+<span class="w">        </span>spi-max-frequency<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">13000000</span>&gt;<span class="p">;</span>
+<span class="w">        </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span>&gt;<span class="p">;</span>
+<span class="w">        </span><span class="o">}</span><span class="p">;</span>
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+<section id="id5">
+<h3 id="id5"><span class="section-number">8.2.3.3.1. </span>SPI 设备树配置项说明<a class="headerlink" href="#id5" title="此标题的永久链接">¶</a></h3>
+<p>这里着重说明J6X SPI新增的配置项</p>
+<ul class="simple">
+<li><p>sample-delay：spi控制器作master时，对接收数据的采样延迟值，如果出现数据bit位错位的情况，可以调整该值。</p></li>
+<li><p>num-cs：spi控制器作master时，支持cs个数，J6X SPI作master时，最多支持两个片选。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_lbus_spi_hw_zh_CN.html" title="8.2.2. SPI 硬件说明"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.2.2. </span>SPI 硬件说明 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_sysdev_lbus_spi_debug_zh_CN.html" title="8.2.4. SPI 验证及调试"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">8.2.4. </span>SPI 验证及调试 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

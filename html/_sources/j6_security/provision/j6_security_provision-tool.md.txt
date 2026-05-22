@@ -1,0 +1,313 @@
+﻿# J6e\/m\_Provision-tool
+
+## 引言
+
+### 简言
+
+本文将对J6e provision-tool介绍。provision-tool是J6新推出的一个概念，它是产线上的一个罐装工具，目的是烧写efuse和将hsmfw，rca，keyimage这三个镜像重新做加密，并且罐装到flash中。在这个过程中也会对lifecycle进行一定的演进。至于为什么要重新加密以及怎么烧写efuse，和演进lifecycle，请看下文的详细描述。
+
+另外本文不是对上位机的图像操作工具做说明，关于图形操作的说明请移步工具的对外手册。
+
+### 名词解释
+
+| 术语/缩写  TeTerm/A/Acronym | 定义 & 缩写术语  Definition & Abbreviated Terms |
+| :--------------------------- | :----------------------------------------------- |
+| HSMPT                        | hsm provision tool                               |
+| 1\.s                         | Bootmode 1, serial boot                          |
+| 1\.f                         | Bootmode 1, flash boot                           |
+| ktk                          | Keyimage transport key，用于加密keyimage的key    |
+| RKG                          | lifecycle的RKG阶段                               |
+| HIP                          | lifecycle的HIP阶段                               |
+| OHP                          | lifecycle的OHP阶段                               |
+| RCA                          | Root CA                                          |
+| keyiamge                     | 存储客户一系列key的image                         |
+
+## 方案描述
+
+### 整体框架图
+
+![](./media/2.png)
+
+如上图所示，整个provision-tool大体上分两个部分，运行在pc上的provision-tool，以及运行在J6e hsm sram中的hsmpt。provision-tool通过uart或者usb这种串行接口将需要烧写的efuse值，以及将需要重加密的镜像（hsmfw，keyimage，rca）传送给hsmpt，由hsmpt进行efuse的烧写以及对这些镜像重加密后的烧写到flash的对应分区中。
+
+### provision-tool的功能介绍
+
+#### 功能列表
+
+- 烧写客户efuse，以及HUK
+- 重加密hsmfw，rca，keyimage，并且烧写到flash中
+- lifecycle演进：从RKG演进到OHP，关于lifecycle的介绍请移步lifecyle详细介绍文档
+
+#### provision-tool的工作条件
+
+- provision-tool的是在1.s的环境下工作的，所以要确保板子的启动模式是1.s
+- 如何确保板子的启动模式是1.s？以下三点做到一点即可保证1.s的启动模式
+
+  - 通过硬件的pin引脚设置，将启动模式强制设置为1.s启动
+  - 默认是1.f的启动模式，flash是空片，那么bootrom会自动从1.f切换到1.s
+  - 默认是1.f的启动模式，flash非空片，那么需要保证hsmfw，rca，keyimage分区为空，那么bootrom会自动从1.f切换到1.s
+  - provision-tool需要使用mcu uart或者usb
+  - bootmode启动说明，详细的启动说明请移步安全启动文档。
+  - python版本为 3.9.13
+  - 在provision过程中要保证不断电，usb/uart连接稳定
+
+    ![img](./media/3.png)
+
+#### 代码所在路径
+
+```shell
+J6/tools/misc_tools/provision_tool
+```
+
+#### 工作流程
+
+  ![](./media/4.png)
+
+①执行初始化指令。
+
+②获取lifecycle，如果lifecycle=RKG，跳到③；如果lifecycle>=OHP,则结束；lifecyle=HIP，跳到⑥。
+
+③执行烧写efuse指令。
+
+④执行重启指令。
+
+⑤重新执行初始化指令。
+
+⑥执行重加密hsmfw，rca，keyimage并且烧写到flash宏指令。
+
+⑦执行升级lifecycle到OHP指令。
+
+结束，到此为止efuse已经成功的烧写了，且hsmfw，rca，keyimage也经过重新加密后烧写到了flash中的对应分区内。
+
+## efuse烧写介绍
+
+### 客户efuse区域介绍
+
+* 一个bank有32个bit
+* bank65-bank111属于客户efuse bank区域，如下：
+
+
+
+| Bank number     | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Region      |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| bank65-bank68   | secure(tee) coresight debug auth passwd/key                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | KeyRegion 0 |
+| bank69-bank72   | secure(ree) coresight debug auth passwd/key                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | KeyRegion 1 |
+| bank73-bank76   | Customer KTK                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | KeyRegion 2 |
+| bank77-bank80   | bank77，bank78，bank80，客户不需要关心，写0即可。<br />bank79是关于xspi的配置，如何配置请移步xspi使用文档。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | KeyRegion 3 |
+| bank81-bank84   | Reserved for customer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | KeyRegion 4 |
+| bank85-bank88   | Reserved for customer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | KeyRegion 5 |
+| bank89-bank92   | Reserved for customer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | KeyRegion 6 |
+| bank93-bank96   | Reserved for customer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | KeyRegion 7 |
+| bank97-bank100  | Reserved for customer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | KeyRegion 8 |
+| bank101-bank104 | Reserved for customer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | KeyRegion 9 |
+| bank105         | [1:0]:2'b00 enable BootMode1.F; Others diabale BootMode1.F<br />[3:2]:2'b00 enable BootMode1.S; Others diabale BootMode1.S<br />[5:4]:2'b00 enable BootMode2.S; Others diabale BootMode2.S<br />[7:6]:2'b00 enable BootMode3.F; Others diabale BootMode3.F<br />[9:8]:2'b00 enable BootMode3.S; Others diabale BootMode3.s<br />[11:10]:2'b00 enable UART interface; Others diabale UART interface<br />[13:12]:2'b00 enable CAN interface; Others diabale CAN interface<br />[15:14]:2'b00 enable USB interface; Others diabale USB interface<br />[16:17]:2'b00:SBL NonSecure Boot; Others:SBL Secure Boot<br />[21-18]:请移步secure debug文档<br />[25-22]:reserved<br />[29-26]:请移步secure debug文档<br />[31-30]:reserved | ConfRegion  |
+| bank106         | 请移步secure debug文档                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | ConfRegion  |
+| bank107         | 请移步secure debug文档                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | ConfRegion  |
+| bank108         | CRC for bank65-bank107                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | ConfRegion  |
+| bank109         | bit[3:0]:<br />0000: crc value check disableothers: crc value check enable<br />Other: reserved                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | ConfRegion  |
+| bank110         | bit0-bit31：<br />bank65-bank96 lock控制；<br />0代表不lock，1代表lock；<br />bit0对应bank65，bit1对应bank66依次类推                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | NA          |
+| bank111         | bit0-bit12：<br />bank97-bank109 lock控制<br />0代表不lock，1代表lock；<br />bit0对应bank97，bit1对应bank98依次类推<br />other：reserved                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | NA          |
+
+### 客户efuse区域解析工具介绍
+
+1. 使用如下efuse\_keyregion.json文件来管理客户的efuse value。
+
+   ```json
+
+   {
+   	"ChipType": "Fips",
+   	"KeyRegion_Comment" : "For Index type, it will be written directly to the efuse bank as uint32. For Raw type, it will combine 4 bytes as uint32, and then convert it to little endian before writing",
+   	"KeyRegion": [
+   		{
+   			"RegionName_Comment" : "secure_csight_auth_passwd, type must be KeyRaw, keylen 32bytes",
+   			"RegionNum" : 0 ,
+   			"RegionType" : "KeyStr" ,
+   			"KeyStr" : "0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00",
+   			"Lock" : false
+   		},
+   		{
+   			"RegionName_Comment" : "normal_csight_auth_passwd, type must be KeyRaw, keylen 32bytes",
+   			"RegionNum" : 1 ,
+   			"RegionType" : "KeyStr" ,
+   			"KeyStr" : "0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00",
+   			"Lock" : false
+   		},
+   		{
+   			"RegionName_Comment" : "KTK, type must be KeyRaw, keylen 32bytes" ,
+   			"RegionNum" : 2,
+   			"RegionType" : "KeyStr" ,
+   			"KeyStr" : "0x20, 0x9b, 0x09, 0xc1, 0xb1, 0xb2, 0x9d, 0x8e, 0xf9, 0x71, 0xc7, 0xae, 0x67, 0xac, 0xc3, 0x8f",
+   			"Lock" : false
+   		},
+   		{
+   			"RegionName_Comment" : "BDCD",
+   			"RegionNum" : 3 ,
+   			"RegionType" : "Index" ,
+   			"Index0" :"0x0",
+   			"Index1" :"0x0",
+   			"Index2" :"0x0",
+   			"Index3" :"0x0",
+   			"Lock" : false
+   		},
+   		{
+   			"RegionName_Comment" : "Customer Key 4",
+   			"RegionNum" : 4 ,
+   			"RegionType" : "Index" ,
+   			"Index0" :"0x209b09c1",
+   			"Index1" :"0xb1b29d8e",
+   			"Index2" :"0xf971c7ae",
+   			"Index3" :"0x67acc38f",
+   			"Lock" : false
+   		},
+   		{
+   			"RegionName_Comment" : "Customer Key 5",
+   			"RegionNum" : 5 ,
+   			"RegionType" : "Index" ,
+   			"Index0" :"0x0",
+   			"Index1" :"0x0",
+   			"Index2" :"0x0",
+   			"Index3" :"0x0",
+   			"Lock" : false
+   		},
+   		{
+   			"RegionName_Comment" : "Customer Key 6",
+   			"RegionNum" : 6 ,
+   			"RegionType" : "Index" ,
+   			"Index0" :"0x0",
+   			"Index1" :"0x0",
+   			"Index2" :"0x0",
+   			"Index3" :"0x0",
+   			"Lock" : false
+   		},
+   		{
+   			"RegionName_Comment" : "Customer Key 7",
+   			"RegionNum" : 7 ,
+   			"RegionType" : "Index" ,
+   			"Index0" :"0x0",
+   			"Index1" :"0x0",
+   			"Index2" :"0x0",
+   			"Index3" :"0x0",
+   			"Lock" : false
+   		},
+   		{
+   			"RegionName_Comment" : "Customer Key 8",
+   			"RegionNum" : 8 ,
+   			"RegionType" : "Index" ,
+   			"Index0" :"0x0",
+   			"Index1" :"0x0",
+   			"Index2" :"0x0",
+   			"Index3" :"0x0",
+   			"Lock" : false
+   		},
+   		{
+   			"RegionName_Comment" : "Customer Key 9",
+   			"RegionNum" : 9 ,
+   			"RegionType" : "Index" ,
+   			"Index0" :"0x0",
+   			"Index1" :"0x0",
+   			"Index2" :"0x0",
+   			"Index3" :"0x0",
+   			"Lock" : false
+   		}
+   	],
+   	"ConfRegion": [
+   		{ "CustomerConfBank105" :"0x0", "lock" : false},
+   		{ "CustomerConfBank106" :"0x0", "lock" : false},
+   		{ "CustomerConfBank107" :"0x0", "lock" : false},
+   		{ "CustomerCrcFillStatus" : "Disable", "lock" : false},
+   		{ "CustomerCrcMaskStatus" : "Disable", "lock" : false}
+   	],
+	"HUKRegion": [
+		{
+			"RegionName_Comment" : "Horizon unique key, type must be KeyRaw, keylen 16bytes",
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0xbe, 0x36, 0x61, 0xc8, 0xf2, 0xe7, 0x32, 0x55, 0xc2, 0x2b, 0x5b, 0x1e, 0x18, 0x9f, 0xdc, 0x07"
+		}
+	]
+   }
+
+
+   ```
+2. 给客户提供解析上面json文件的工具：efusemap\_parse\_tool, 把上面的json文件解析成efuse\_map.bin。
+3. 使用方法：
+   - cd到“J6/tools/misc\_tools/provision\_tool/efusemap\_parse\_tool”中执行make，生成“efusemap\_parse\_tool”可执行文件
+   - 填写efuse\_keyregion.json文件
+   - 执行“./efusemap\_parse\_tool”, 解析efuse\_keyregion.json文件，最终生成efuse\_map.bin文件。
+7. 特别注意大小端问题：
+
+   例如上面的efuse\_keyregion.json中的“ktk”和“Customer Key 4”我们key是“c1099b208e9db2b1aec771f98fc3ac67”，在上面json文件中填充时我们做了小端的转换。
+
+### 客户efuse中key在产线上机密性保护
+
+客户的efuse中有一些bank是用来存储客户key的，所以我们需要保证客户efuse在产线上的机密性。如下是保证机密性的方法：
+
+1. 地平线生成rsa公私钥对：pubkey，prikey
+2. 将pubkey内置到efusemap\_parse\_tool工具中，这个工具会给到客户。
+3. prikey内置到hsmpt中，hsmpt是hck加密的，所以可以保证prikey的机密性。
+4. efusemap\_parse\_tool：
+   - 将json文件解析成bin文件：efuse\_plain。
+   - 计算这个bin文件的sha256得到hash。
+   - 将efuse\_plain和hash作为整体用pubkey加密生成：efuse\_map.bin
+5. hsmpt在接到provision-tool传来的efuse\_map.bin后：
+6. 用prikey将efuse\_map.bin解密。
+7. 计算efuse\_plain的sha256，并且计算结果与hash对比，如果相同则将efuse value烧写到对应的bank中。
+
+## 重新加密介绍
+
+重加密是J6新提出的概念，重加密的镜像包括hsmfw，rca，keyimage。之所以叫重加密是因为原本发布的镜像就是一个密文，这里需要先把它解开然后换另一把key重新再加密。这样做可以提升镜像的机密性。
+
+### hsmfw，RCA
+
+hsmfw，RCA是地平线资产，地平线会用HCK加密。
+
+经过provision-tool后，会用HRK重新加密，然后写到flash中。
+
+### KeyImage
+
+KeyImage是客户的资产，需要客户用KTK加密。
+
+经过provision-tool后，会用HUK重新加密，然后写到flash中。
+
+## provision-tool的指令介绍
+
+### uart：波特率921600
+
+- 初始化，将COM36换成你的串口号
+
+```shell
+python3 provision.py -U COM36 -i
+```
+
+- 获取lifecycle指令
+
+```shell
+python3 provision.py -U COM36 -l
+```
+
+- 烧写efuse指令，最后的参数是efuse\_map.bin所在路径
+
+```shell
+python3 provision.py -U COM36 -e ./
+```
+
+- 重加密，烧写hsmfw，rca，keyimage, 最后的参数是这三个镜像所在路径
+
+```shell
+python3 provision.py -U COM36 -p ./
+```
+
+- 升级lifecycle到OHP
+
+```shell
+python3 provision.py -U COM36 -o
+```
+
+- 重启指令
+
+```shell
+python3 provision.py -U COM36 -b
+```
+
+### Usb
+
+暂未完成

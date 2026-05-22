@@ -1,0 +1,9 @@
+.. generated toc file
+
+J6X 监控工具使用指南
+=====================
+
+.. toctree::
+   :caption: Contents:
+
+   ./pc_tools_monitor_tool.rst

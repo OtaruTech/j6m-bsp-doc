@@ -1,0 +1,30 @@
+模块概述
+=======================
+
+J6X GPU的硬件型号为Mali-G78AE，它提供基于开放标准的图形加速平台，支持2D图形、3D图形和GPGPU （General Purpose computing on GPU）。
+该GPU从处理器上运行的应用程序获取图形指令，处理完成后将结果放回系统内存。这些结果最终会被发送到frame buffer并通过显示设备显示出来。
+系统框图如下所示：
+
+.. image:: ./media/gpu_arc_overview.png
+   :align: center
+   :alt: 
+
+
+硬件特性
+-------------
+
+Mali-G78AE GPU的硬件特性如下:
+
+• 支持虚拟化。
+• 可编程架构。
+• 支持shader-based和fixed-function两种图形API。
+• 支持抗锯齿功能。
+• 拥有服务于通用计算场景，GPU （GPGPU）应用程序的能效核心。
+• 3D图形渲染场景下能够做到高内存带宽和低功耗。
+• 多达8个用于外部内存访问的128位Arm AMBA 5 ACE‑Lite内存接口。
+• 高延迟容忍度。
+• 支持压缩纹理格式。
+• 支持可配置的电源管理，为每个应用程序实现最佳的电源和性能组合。
+• 支持系统内存和资源共享的一致性感知操作。
+• 支持8位，10位和16位YUV输入和输出格式。
+• 支持Tile-based rendering。

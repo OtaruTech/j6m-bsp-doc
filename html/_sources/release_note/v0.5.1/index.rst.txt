@@ -1,0 +1,9 @@
+.. generated toc file
+
+v0.5.1
+=======
+
+.. toctree::
+   :caption: Contents:
+
+   ./release_note_v0.5.1.rst

@@ -1,0 +1,136 @@
+high temperature sample
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+功能概述
+--------------
+本文的demo sample实现高温预警功能。
+
+
+软件架构说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本文的demo sample通过自研的mcu侧api，周期轮询J6X芯片上的温度传感器，实现高温下电的功能。
+
+PVT架构图如下：
+MCU将启动周期的服务监测CMN Sys的2个温度传感器；MCU Sys的2个温度传感器；BPU Sys的一个温度传感器。
+
+.. image:: media/high_temperature_sample/image.png
+
+
+代码位置及目录结构
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample的代码位于工程目录：``{mcu_dir}/Target_Alpha/Target-Alpha/target/``；
+
+目录结构如下：
+
+.. code-block:: bash
+
+    target/
+    ├── Pvt_Test.c
+    ├── HorizonTask.c
+
+
+编译依赖说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+demo sample编译需要的pvt相关的头文件：
+
+.. code:: c
+
+    #include "Pvt.h"
+
+demo sample编译依赖的库：
+
+无
+
+API流程说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+API流程图如下：
+
+.. image:: media/high_temperature_sample/image1.png
+
+代码主逻辑如下：
+
+.. code:: c
+
+    #define TS_NUM      5U
+
+    Pvt_Lld_SensorType Ts_IdArray[TS_NUM] =
+    {
+        PVT_CMN_PVTC1_T1_SENSOR,
+        PVT_CMN_PVTC1_T2_SENSOR,
+        PVT_MCU_PVTC1_T1_SENSOR,
+        PVT_MCU_PVTC1_T2_SENSOR,
+        PVT_BPU_PVTC1_T1_SENSOR
+    };
+
+    void Pvt_CheckTs(void)
+    {
+        uint32 Index;
+        Pvt_SensorValueType Data;
+        Std_ReturnType ReturnValue = (Std_ReturnType)E_NOT_OK;
+
+        for (Index = 0U; Index < TS_NUM; Index++)
+        {
+            ReturnValue = Pvt_ReadSensor(Ts_IdArray[Index], &Data);
+
+            if (ReturnValue == E_NOT_OK)
+            {
+                continue;
+            }
+            if (Data >= 120000)
+            {
+                LogSync("High tmp:%d\r\n", Data);
+                SysPower_Shutdown();
+                break;
+            }
+        }
+    }
+
+    // 100ms check
+    void Os_Entry_Core0_Task_100ms  (void)
+    {
+        TaskPeriodic_Counter_au32[0][8]++;
+        Pvt_CheckTs();
+        TerminateTask();
+    }
+
+下电流程说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+在高温下电场景中，为了满足尽快降低功耗的要求，在系统进入关机流程时，需要确保系统的各个模块都处于下电状态，包括mcu、acore、外设等。同时为了满足硬件设计要求，下电流程需要满足一定的时序要求，以确保硬件状态稳定。
+
+在下电过程中，主要通过操作各级pmic的使能信号来达到下电状态。
+
+大致下电流程如下：
+
+1. 关闭所有外设，包括mcu外设、acore外设，如camera/USS/GPS等。
+2. 关闭acore供电，包括DDR/CPU/BPU/TOP等。
+3. 关闭mcu供电。
+
+编译
+-----------
+本sample的编译在mcu进行，编译默认的product版本即可：
+
+.. code:: c
+
+    python build_autosar.py product_evm
+
+运行
+-----------
+
+支持平台
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Matrix 6E/M
+
+板端部署及配置
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+刷写系统软件镜像后，mcu侧默认执行周期轮询功能
+
+运行指南
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+如果需要修改轮询周期，将Pvt_CheckTs放置到其他周期的Task中即可。如果需要修改监测温度，修改Pvt_CheckTs中的监测温度值即可（单位：温度*1000）

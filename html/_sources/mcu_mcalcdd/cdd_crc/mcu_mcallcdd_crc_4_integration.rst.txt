@@ -1,0 +1,46 @@
+
+使用流程
+---------------------------------------------------------------------
+CRC API的使用流程参考:
+
+.. figure:: ./media/crc_1.png
+   :alt:
+
+crc api为其他模块提供校验支持，目前有两种方式提供支持：
+
+1.直接调用Crc_Calculate*类API接口，可以直接用于计算预定义常用CRC计算
+
+2.通过配置通道要计算的crc内容，开始crc计算，和获取crc计算结果
+
+使用示例
+---------------------------------------------------------------------
+
+示例1：
+
+.. code:: c
+
+    uint64 Result = 0;
+    const uint8 TestData[547] = {
+    0x94U, 0x21U, 0xFFU, 0xE0U, 0x7CU, 0x08U, 0x02U, 0xA6U, 0xBFU, 0xC1U, 0x00U, 0x18U, 0x90U,
+        ...
+    };
+
+    Crc_Init_Hw();
+    Result = Crc_CalculateCRC8_Hw(&TestData[0], TEST_DATA_LEN, TRUE);
+    LogSync("Crc_CalculateCRC8_Hw Result: 0x%x \r\n", (uint8)Result);
+
+示例2：
+
+.. code:: c
+
+    uint32 RetVal = 0;
+    uint8 TempChannel = 0;
+    const uint8 TestData[547] = {
+    0x94U, 0x21U, 0xFFU, 0xE0U, 0x7CU, 0x08U, 0x02U, 0xA6U, 0xBFU, 0xC1U, 0x00U, 0x18U, 0x90U,
+        ...
+    };
+
+    Crc_ParamType CrcTestConfig = { CRC_HARDWARE_CAL, CRC_POLY_32BIT_E2E_P4, 0, 0, 0, 0, 0 };
+    Crc_SetChannelConfig_Hw(TempChannel, CrcTestConfig);
+    RetVal = Crc_SetChannelCalculate_Hw(TempChannel, &TestData[0], TEST_DATA_LEN, TRUE);
+    LogSync("Crc calculate Value: 0x%x\r\n", RetVal);

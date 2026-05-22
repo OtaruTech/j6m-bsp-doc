@@ -1,0 +1,364 @@
+imu sample
+^^^^^^^^^^^^^
+
+功能概述
+--------
+
+本文档为J6X(Journey 6)系列SOC芯片平台的spi0.0总线外接的imu(Inertial Measurement Unit是以由加速度传感器和陀螺仪构成的组件为主体，用以检测物体加速度和角速度的装置)设备的连接验证，排查imu的硬件链路和spi控制器对设备的接入识别，用于最小系统启动和debug分析，验证platform层的连通性。
+
+软件架构说明
+>>>>>>>>>>>>
+
+Sample code的软件架构图如下:
+
+.. figure:: ./media/imu-2.png
+   :alt:
+
+
+
+Test sample: Sample code，其中包含了imu_sample的实现和获取device id的spi总线驱动的调用。
+
+imu_sample: Sample code源码实现，imu_sample调用ioctl(fd,
+SPI\_IOC\_MESSAGE(1), &tr)实现spi总线的读写，进行芯片的reset和device id的读取。
+
+硬件数据流说明
+>>>>>>>>>>>>>>
+
+.. figure:: ./media/imu-4.png
+   :alt:
+
+本文档提及的sample code是指两个基于不同的imu设备型号，参考设备驱动编写的读取device id的程序文件。运行示例程序时，程序会调用imu在spi0.0总线注册的设备节点，使用指定的模式、速率、数据位数等参数进行通信(这些参数也可以自定义)，开启spi设备通信，reset设备，读取设备的device id，并将结果打印到控制台。
+
+asm330的device id为0x6b，iam20685的device id为0xaa55。
+
+若读到的数据都是0，可能就是链路出现问题，此时需要检查MCU的软件版本，用万用表检查imu的供电和reset引脚(若有)电平是否正常。
+
+
+代码位置与目录结构
+>>>>>>>>>>>>>>>>>>
+
+imu sample相关代码都放在\ **$project/test/samples/platform_samples/source/S83_Sample/S83E01_SensorAccess/imu_sample**\ 目录下
+
+.. code:: bash
+
+   {sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E01_SensorAccess/imu_sample (dev-j6) $ tree
+
+   ├── Kconfig
+   ├── Makefile
+   ├── Makefile.in
+   └── src
+      ├── common.h
+      ├── imu_sample.c                          # imu_sample测试程序入口
+      ├── Makefile
+      └── sensors
+         ├── asm330.c                           # asm330 imu传感器测试代码
+         ├── iam20685.c                         # iam20685 imu传感器测试代码
+         ├── sensor.h
+         ├── spi_utils.c                        # 通用代码
+         └── spi_utils.h
+
+API流程说明
+>>>>>>>>>>>
+
+imu_sample函数调用关系：
+
+.. figure:: ./media/imu-3.png
+   :alt:
+
+编译
+----
+
+编译环境
+>>>>>>>>
+
+本sample的编译环境使用SDK中的build工具，请参考: :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build>`。
+
+编译说明
+>>>>>>>>
+
+编译全部工程的时候可以编译出imu的sample工具，二进制可执行文件成果物在SOC的/app/sample/S83_Sample/S83E01_SensorAccess/imu_sample/bin/目录下，
+
+根据板子使用的具体imu型号，调用相应的工具。
+
+编译命令如下:
+
+.. code:: shell
+
+   # 进入SDK所有目录{sdk_dir}，并source构建环境（参见上）。
+   # 编译本sample:
+   bdm imu-sample
+   # 输出文件:
+   {sdk_dir}/out/debug-gcc_{gcc_version}/build/test/samples/platform_samples/source/S83_Sample/S83E01_SensorAccess/imu_sample/
+
+运行
+----
+
+支持平台
+>>>>>>>>
+
+-  J6X SOC平台运行
+
+-  Linux OS
+
+-  SOC与IMU芯片的通信，IMU接入SOC的SPI0.0总线，使用标准SPI通信协议
+
+硬件环境搭建
+>>>>>>>>>>>>
+
+-  SOC平台串口连接PC，并且PC能够通过串口访问SOC平台。
+
+-  SOC平台网口连接PC，并且PC能够通过SSH访问SOC平台。
+
+运行指南
+>>>>>>>>
+
+运行方法
+
+-  Step1: 确认SOC平台和其他芯片平台(如,MCU)软件版本，并更新软件版本至当前发版的最新版本。
+
+-  Step2: 升级SOC的全量包。确保/app分区被升级。
+
+-  Step3: 通过网络或者串口访问SOC平台，并在SOC平台打开shell终端。
+
+-  Step4: 进入/app/sample/S83_Sample/S83E01_SensorAccess/imu_sample/bin/目录下执行二进制文件:
+
+.. code:: shell
+
+   root@hobot:~#:/app/sample/S83_Sample/S83E01_SensorAccess/imu_sample/bin/imu_sample
+   usage: imu_sample /your/spibus.cs sensorname
+     e.g.
+         imu_sample /dev/spidev0.0 asm330
+         imu_sample /dev/spidev0.0 iam20685
+
+运行结果说明
+>>>>>>>>>>>>
+
+在 Matrix 上外接的imu传感器为 asm330，测试命令及结果如下所示：
+
+.. code:: shell
+
+   root@hobot:/userdata# /app/sample/S83_Sample/S83E01_SensorAccess/imu_sample/bin/imu_sample /dev/spidev0.0 asm330
+   [DBG] imu: func match_sensor enter at line 34
+   [DBG] imu: enter sensor_init at line 194
+   [INFO] imu: spi mode: 0x0
+   [INFO] imu: spi bits per word: 8
+   [INFO] imu: spi max speed: 1000000 Hz (1000 kHz)
+   [INFO] imu: spi setup success
+   [INFO] imu: device init success
+   [DBG] imu: enter sensor_probe at line 223
+   [DBG] imu: enter sensor_read_burst at line 46
+   [INFO] imu: check id should 0x6b, read 0x6b, success
+   [DBG] imu: enter sensor_change_bits at line 121
+   [DBG] imu: enter sensor_read_burst at line 46
+   [DBG] imu: enter sensor_write_burst at line 85
+   [INFO] imu: software reset success
+   [DBG] imu: enter sensor_change_bits at line 121
+   [DBG] imu: enter sensor_read_burst at line 46
+   [DBG] imu: enter sensor_write_burst at line 85
+   [INFO] imu: update mode config success
+   [DBG] imu: enter sensor_change_bits at line 121
+   [DBG] imu: enter sensor_read_burst at line 46
+   [DBG] imu: enter sensor_write_burst at line 85
+   [INFO] imu: accelerometer control init success
+   [DBG] imu: enter sensor_change_bits at line 121
+   [DBG] imu: enter sensor_read_burst at line 46
+   [DBG] imu: enter sensor_write_burst at line 85
+   [INFO] imu: gyroscope control init success
+   [INFO] imu: probe sensor <asm330> success
+   [DBG] imu: enter sensor_update_gryo_accel at line 149
+   [DBG] imu: enter sensor_read_burst at line 46
+   [INFO] imu: raw: gyro 66, -111, -45   accel 308, -125, -16032
+   [INFO] imu: cov: gyro 0.58 dps, -0.97 dps, -0.39 dps   accel 0.02 g, -0.01 g, -0.98 g
+   [INFO] imu: timestamp: 0 us
+   [DBG] imu: enter sensor_update_gryo_accel at line 149
+   [DBG] imu: enter sensor_read_burst at line 46
+   [INFO] imu: raw: gyro 77, -98, -38   accel 320, -134, -16044
+   [INFO] imu: cov: gyro 0.67 dps, -0.86 dps, -0.33 dps   accel 0.02 g, -0.01 g, -0.98 g
+   [INFO] imu: timestamp: 0 us
+   [DBG] imu: enter sensor_update_gryo_accel at line 149
+   [DBG] imu: enter sensor_read_burst at line 46
+   [INFO] imu: raw: gyro 81, -98, -39   accel 289, -120, -16040
+   [INFO] imu: cov: gyro 0.71 dps, -0.86 dps, -0.34 dps   accel 0.02 g, -0.01 g, -0.98 g
+   [INFO] imu: timestamp: 0 us
+   [DBG] imu: enter sensor_release at line 283
+
+如果外接的imu传感器为 iam20685，测试命令及结果如下所示：
+
+.. code:: shell
+
+   root@hobot:~#/app/sample/S83_Sample/S83E01_SensorAccess/imu_sample/bin/imu_sample /dev/spidev0.0 iam20685
+   [DBG] imu: func match_sensor enter at line 34
+   [DBG] imu: enter sensor_init at line 445
+   [INFO] imu: spi mode: 0x0
+   [INFO] imu: spi bits per word: 8
+   [INFO] imu: spi max speed: 2000000 Hz (2000 kHz)
+   [INFO] imu: spi setup success
+   [INFO] imu: device init success
+   [DBG] imu: enter sensor_probe at line 543
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_reset at line 370
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [INFO] imu: device reset success
+   [DBG] imu: enter iam20685_unlock_chip at line 398
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [INFO] imu: device unlock success
+   [DBG] imu: enter sensor_read_one_reg at line 299
+   [DBG] imu: read 0x000b
+   [DBG] imu: enter iam20685_bank_sel at line 223
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: bank switched to 0
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: read 0x000b:0xaa55 success
+   [INFO] imu: check fixvalue should 0xaa55, read 0xaa55, success
+   [DBG] imu: enter sensor_read_one_reg at line 299
+   [DBG] imu: read 0x010e
+   [DBG] imu: enter iam20685_bank_sel at line 223
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: bank switched to 1
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: read 0x010e:0x00f2 success
+   [INFO] imu: check id should 0xf2, read 0xf2, success
+   [DBG] imu: enter sensor_write_one_reg at line 259
+   [DBG] imu: write 0x0017:1234
+   [DBG] imu: enter iam20685_bank_sel at line 223
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: bank switched to 0
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: write 0x0017:0x1234 success
+   [DBG] imu: enter sensor_read_one_reg at line 299
+   [DBG] imu: read 0x0017
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: read 0x0017:0x1234 success
+   [INFO] imu: test reg check w:0x1234,r:0x1234, success
+   [DBG] imu: enter iam20685_capmode_enable at line 426
+   [DBG] imu: enter sensor_change_bits at line 340
+   [DBG] imu: enter sensor_read_one_reg at line 299
+   [DBG] imu: read 0x0019
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: read 0x0019:0x0387 success
+   [DBG] imu: enter sensor_write_one_reg at line 259
+   [DBG] imu: write 0x0019:0387
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: write 0x0019:0x0387 success
+   [INFO] imu: probe sensor <iam20685> success
+   [DBG] imu: enter sensor_update_gryo_accel at line 480
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [INFO] imu: update_gryo_accel success
+   [INFO] imu: raw: gyro 10, 6, 1   accel -2, -4, -1967
+   [INFO] imu: cov: gyro 0.20 dps, 0.12 dps, 0.02 dps   accel -0.00 g, -0.00 g, -0.98 g
+   [INFO] imu: timestamp: 0 us
+   [DBG] imu: enter sensor_update_gryo_accel at line 480
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [INFO] imu: update_gryo_accel success
+   [INFO] imu: raw: gyro 8, 9, 4   accel 6, -15, -1983
+   [INFO] imu: cov: gyro 0.16 dps, 0.18 dps, 0.08 dps   accel 0.00 g, -0.01 g, -0.99 g
+   [INFO] imu: timestamp: 0 us
+   [DBG] imu: enter sensor_update_gryo_accel at line 480
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_send_frames at line 163
+   [DBG] imu: enter iam20685_check_response at line 192
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [DBG] imu: enter iam20685_spi_crc at line 112
+   [INFO] imu: update_gryo_accel success
+   [INFO] imu: raw: gyro 11, 13, 1   accel 11, -7, -2001
+   [INFO] imu: cov: gyro 0.22 dps, 0.26 dps, 0.02 dps   accel 0.01 g, -0.00 g, -1.00 g
+   [INFO] imu: timestamp: 0 us
+   [DBG] imu: enter sensor_release at line 605
+
+
+程序输出结果的说明
+>>>>>>>>>>>>>>>>>>
+
+Sample可执行程序输出结果有:
+
+（1）执行imu_sample命令时，程序将输出当前可支持的命令行及其功能描述。
+
+（2）执行二进制文件时，程序将成功输出对应imu芯片的device id，将device id与芯片数据手册对比，查看是否一致，如asm330的device id为0x6b，iam20685的device id为0xaa55。
+
+若输出结果为00，表示imu设备回传的数据为0，此时一般是设备或者链路故障，需要检查imu外设的供电和reset(若有)引脚电平是否正常。
+
+若输出device id与芯片数据手册不符，可能是传输过程出现CS异常或者链路异常的情况，需要连接示波器测量SPI四根信号线的波形，再做分析。

@@ -1,0 +1,167 @@
+Acore 如何操作虚拟xspi-norflash
+===============================
+
+该小节主要介绍uboot、kernel下如何操作Flash。
+
+uboot
+-----
+
+-  进入uboot命令行后，输入mtd list，virt-xspi驱动才会加载，同时会打印出获取到分区信息。
+
+   .. code:: bash
+
+      Hobot$ mtd list
+      ipc: ipc_shm_init_instance()[837] warn: instance 0 using default dts infor:
+                              data_local_addr[0xb4b00000]
+                              data_remote_addr[0xb4d08000]
+                              data_size[0x208000]
+                              ctrl_local_addr[0xb4f10000]
+                              ctrl_remote_addr[0xb4f10a00]
+                              ctrl_size[0xa00]
+      (NULL udevice *): send: cmd: 0, ipcaddr: 00000000b4b00000, ipcbuflen: 32
+      (NULL udevice *): done: ret: 0, datalen: 896, ipcaddr: 00000000b4d08000, ipcbuflen: 928
+      List of MTD devices:
+      * hb_vspiflash
+        - type: NOR flash
+        - block size: 0x800 bytes
+        - min I/O: 0x4 bytes
+        - 0x000000000000-0x000003e00000 : "hb_vspiflash"
+                - 0x000000000000-0x000000040800 : "fpt"
+                - 0x000000040000-0x000000080800 : "misc"
+                - 0x000000080000-0x0000000c0800 : "HB_APDP"
+                - 0x0000000c0000-0x000000100800 : "ddr_quickboot"
+                - 0x000000100000-0x000000180800 : "HSM_FW"
+                - 0x000000180000-0x000000200800 : "HSM_FW_bak"
+                - 0x000000200000-0x000000240800 : "HSM_RCA_a"
+                - 0x000000240000-0x000000280800 : "HSM_RCA_b"
+                - 0x000000280000-0x0000002c0800 : "keyimage_a"
+                - 0x0000002c0000-0x000000300800 : "keyimage_b"
+                - 0x000000300000-0x000000380800 : "SBL_a"
+                - 0x000000380000-0x000000400800 : "SBL_b"
+                - 0x000000400000-0x000000480800 : "scp_a"
+                - 0x000000480000-0x000000500800 : "scp_b"
+                - 0x000000500000-0x000000600800 : "ddrc_a"
+                - 0x000000600000-0x000000700800 : "ddrc_b"
+                - 0x000000700000-0x000000800800 : "ddrp_a"
+                - 0x000000800000-0x000000900800 : "ddrp_b"
+                - 0x000000900000-0x000000940800 : "spl_a"
+                - 0x000000940000-0x000000980800 : "spl_b"
+                - 0x000000980000-0x0000009c0800 : "mcu_cfg_a"
+                - 0x0000009c0000-0x000000a00800 : "mcu_cfg_b"
+                - 0x000000a00000-0x000000d00800 : "MCU_Cluster0_a"
+                - 0x000000d00000-0x000001000800 : "MCU_Cluster0_b"
+                - 0x000001000000-0x000001300800 : "MCU_Cluster1_a"
+                - 0x000001300000-0x000001600800 : "MCU_Cluster1_b"
+                - 0x000001600000-0x000001680800 : "MCU_Cluster2_a"
+                - 0x000001680000-0x000001700800 : "MCU_Cluster2_b"
+                - 0x000001700000-0x000001780800 : "r52stl_a"
+                - 0x000001780000-0x000001800800 : "r52stl_b"
+                - 0x000001800000-0x000003c00800 : "recovery"
+                - 0x000003c00000-0x000003e00000 : "flashcmd"
+
+-  这里列出了flash里所有的分区信息，第一列是分区的起始地址，第二列是分区的结束地址，第三列是分区名称。
+   这里分区末尾2k地址范围不对应flash的实际偏移，这部分区域是为了签名数据空出来的长度，实际签名的数据也不会写入flash。
+
+-  通过mtd层对flash进行读写操作。
+
+   .. code:: bash
+
+      # 参考命令如下
+      # 从MCU_Cluster0_b分区0偏移处读出0x1000长度的数据放到ddr 0x90000000的位置。
+      Hobot$ mtd read MCU_Cluster0_b 0x90000000 0x0 0x1000
+      Reading 4096 byte(s) at offset 0x00000000
+      (NULL udevice *): read: offset: 13631488, len: 4096
+      (NULL udevice *): send: cmd: 3, ipcaddr: 00000000b4b00000, ipcbuflen: 32
+      (NULL udevice *): done: ret: 0, datalen: 4096, ipcaddr: 00000000b4d08000, ipcbuflen: 4128
+
+      # 将ddr 0x90000000的位置数据写入到MCU_Cluster0_b分区0偏移处，长度为0x100000。
+      Hobot$ mtd write MCU_Cluster0_b 0x90000000 0x0 0x100000
+      Writing 1048576 byte(s) at offset 0x00000000
+      (NULL udevice *): write: offset: 13631488, len: 1048576
+      (NULL udevice *): send: cmd: 2, ipcaddr: 00000000b4b00000, ipcbuflen: 1048608
+      (NULL udevice *): done: ret: 0, datalen: 0, ipcaddr: 00000000b4d08000, ipcbuflen: 32
+
+注意：
+
+-  只支持read、write命令，不支持erase命令。
+-  uboot下写命令不需要鉴权，可以直接写入。
+-  因为ipc共享内存大小限制，单笔写入数据不能超过2M。
+-  flashcmd分区，是特殊分区，不对应具体flash memory空间。uboot下不支持操作。
+
+kernel
+------
+
+-  进入内核后，虚拟xspi驱动会自动加载，可以通过lsmod命令查看。
+
+   .. code:: bash
+
+      root@hobot:~# lsmod |grep vspi
+      hobot_vspi_debug      327680  0
+      mtd                   327680  39 hobot_vspi_debug,ofpart
+
+-  这里mtd和hobot_vspi_debug驱动都自动加载了。
+
+-  通过cat /proc/mtd可以看到详细的分区信息。
+
+   .. code:: bash
+
+      root@hobot:~# cat /proc/mtd
+      dev:    size   erasesize  name
+      mtd0: 03e00000 00000800 "hb_vspiflash"
+      mtd1: 00040800 00000800 "fpt"
+      mtd2: 00040800 00000800 "misc"
+      mtd3: 00040800 00000800 "HB_APDP"
+      mtd4: 00040800 00000800 "ddr_quickboot"
+      mtd5: 00080800 00000800 "HSM_FW"
+      mtd6: 00080800 00000800 "HSM_FW_bak"
+      mtd7: 00040800 00000800 "HSM_RCA_a"
+      mtd8: 00040800 00000800 "HSM_RCA_b"
+      mtd9: 00040800 00000800 "keyimage_a"
+      mtd10: 00040800 00000800 "keyimage_b"
+      mtd11: 00080800 00000800 "SBL_a"
+      mtd12: 00080800 00000800 "SBL_b"
+      mtd13: 00080800 00000800 "scp_a"
+      mtd14: 00080800 00000800 "scp_b"
+      mtd15: 00100800 00000800 "ddrc_a"
+      mtd16: 00100800 00000800 "ddrc_b"
+      mtd17: 00100800 00000800 "ddrp_a"
+      mtd18: 00100800 00000800 "ddrp_b"
+      mtd19: 00040800 00000800 "spl_a"
+      mtd20: 00040800 00000800 "spl_b"
+      mtd21: 00040800 00000800 "mcu_cfg_a"
+      mtd22: 00040800 00000800 "mcu_cfg_b"
+      mtd23: 00300800 00000800 "MCU_Cluster0_a"
+      mtd24: 00300800 00000800 "MCU_Cluster0_b"
+      mtd25: 00300800 00000800 "MCU_Cluster1_a"
+      mtd26: 00300800 00000800 "MCU_Cluster1_b"
+      mtd27: 00080800 00000800 "MCU_Cluster2_a"
+      mtd28: 00080800 00000800 "MCU_Cluster2_b"
+      mtd29: 00080800 00000800 "r52stl_a"
+      mtd30: 00080800 00000800 "r52stl_b"
+      mtd31: 02400800 00000800 "recovery"
+      mtd32: 00200000 00000800 "flashcmd"
+
+-  这里列出了flash里所有的分区信息，第一列是设备节点名称，第二列是设备节点长度，第三列没有意义，不用关注，第四列是分区名称。
+   这里每个分区会多2k长度，这部分区域是为了签名数据空出来的长度，实际签名的数据也不会写入flash。
+
+-  通过dd命令操作设备节点，对flash进行读写操作。
+
+   .. code:: bash
+
+      # 从MCU_Cluster0_b（mtd24）分区读数据。
+      root@hobot:~# dd if=/dev/mtd24 of=/dev/null bs=64k count=1
+      1+0 records in
+      1+0 records out
+      65536 bytes (66 kB, 64 KiB) copied, 0.245099 s, 267 kB/s
+
+      # 往MCU_Cluster0_b（mtd24）分区写数据。
+      root@hobot:~# dd if=/dev/zero of=/dev/mtd24 bs=64k count=1
+      1+0 records in
+      1+0 records out
+      65536 bytes (66 kB, 64 KiB) copied, 0.459819 s, 143 kB/s
+
+注意：
+
+-  kernel下写设备节点不需要鉴权，可以直接写入。
+-  因为ipc共享内存大小限制，单笔写入数据不能超过2M，如果超过2M需要分笔写入，比如写入4M，可以设置bs=2M，count=2。
+-  flashcmd（mtd36）是特殊设备节点，用于ota服务向MCU发送一些操作指令，不对应具体flash memory空间。

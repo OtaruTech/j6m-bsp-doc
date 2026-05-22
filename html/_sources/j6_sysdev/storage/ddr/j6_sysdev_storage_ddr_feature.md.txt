@@ -1,0 +1,124 @@
+# DDR特性概览
+根据芯片规格的不同，芯片支持单个或多个DDR通道。
+每个DDR通道位宽32bit，单通道最高支持16GB的DDR颗粒大小。
+
+芯片支持LPDDR4、LPDDR4X、LPDDR5这几种DDR颗粒类型。
+- 对于LPDDR5，其最高支持速率为6400Mbps。
+- 对于LPDDR4/4X，其最高速率为4267Mbps（LPDDR4X、LPDDR4的驱动正在开发中）。
+
+DDR支持quickboot启动，在第一次训练时保存相关数据到norflash中，之后根据保存的数据快速启动。
+
+# DDR识别
+
+DDR驱动通过MCU上的ADC来判断当前硬件上的DDR信息，硬件设计可以通过改变ADC的采样值，使DDR镜像采用不同的初始化逻辑。
+
+以某参考原理图为例，DDR_Type一端连接MCU上的ADC，一端连接到一个简单的分压电路，硬件设计可以通过调整分压电阻，来改变ADC的采样值。
+
+![image-20240423111957331](media/image-adc-sche.png)
+
+DDR驱动关心如下三个信息：
+
+- DDR Type： DDR颗粒类型，指LPDDR4、LPDDR4X、LPDDR5。
+- Rank： DDR颗粒的rank类型，分为Single Rank和Dual Rank。
+- Swap： 主控芯片与DDR颗粒的管脚连接关系。DDR颗粒的多根线可以与DDR主控灵活连接，但为了统一DDR驱动，地平线会给出连接的参考设计。参考设计最多有2种（目前只有一种），这里的Swap指示采用哪种参考设计。
+
+DDR Type有3种，rank有2种，Swap有2种，所以目前最多有12种组合。地平线将1.8V分出16个电压范围，不同的电压范围分别指示硬件上DDR的信息，其中4种Reserve。
+
+ADC值与DDR类型的对应关系如下表所示：
+
+| Voltage(mV) | Code | DDR Type |    Rank     |   Swap   |
+| :---------: | :--: | :------: | :---------: | :------: |
+|    0~40     | 0x0  |  LPDDR4  | Single Rank |  Swap0   |
+|    41~80    | 0x1  |  LPDDR4  |  Dual Rank  |  Swap0   |
+|   81~140    | 0x2  |  LPDDR4  | Single Rank |  Swap1   |
+|   141~220   | 0x3  |  LPDDR4  |  Dual Rank  |  Swap1   |
+|   221~320   | 0x4  | LPDDR4X  | Single Rank |  Swap0   |
+|   321~420   | 0x5  | LPDDR4X  |  Dual Rank  |  Swap0   |
+|   421~540   | 0x6  | LPDDR4X  | Single Rank |  Swap1   |
+|   541~680   | 0x7  | LPDDR4X  |  Dual Rank  |  Swap1   |
+|   681~820   | 0x8  |  LPDDR5  | Single Rank |  Swap0   |
+|   821~960   | 0x9  |  LPDDR5  |  Dual Rank  |  Swap0   |
+|  961~1100   | 0xA  |  LPDDR5  | Single Rank |  Swap1   |
+|  1101~1240  | 0xB  |  LPDDR5  |  Dual Rank  |  Swap1   |
+|  1241~1380  | 0xC  | Reserved |  Reserved   | Reserved |
+|  1381~1520  | 0xD  | Reserved |  Reserved   | Reserved |
+|  1521~1660  | 0xE  | Reserved |  Reserved   | Reserved |
+|  1661~1800  | 0xF  | Reserved |  Reserved   | Reserved |
+
+# DDR镜像
+
+DDR镜像（DDR驱动）为SDK中`hbbin/ddrc/ddrc_init_r52.bin`文件，存放在norflash中。目前该部分代码闭源，后续会将DDR参数与DDR逻辑分为DDRP和DDRC两个镜像，DDR参数镜像DDRP会开源，客户可以根据需要定制化DDR参数。
+
+启动时SBL从norflash读取DDR镜像并加载到MCU SRAM的指定位置。SBL读取DDR镜像所需的ADC值，并将信息传递给DDR镜像，使DDR镜像开始对DDR进行初始化。
+
+DDR镜像在初始化过程中会打印必要的信息，如下所示：
+
+```
+DDRC: INFO: ddrc_sw_v:0.0.0 May 13 2024 - 13:59:01 64c117e clean
+DDRP: INFO: ddrp_sw_v:0.0.0 May 13 2024 - 11:03:40 5f9439a clean
+[06.936117 0]begin init ddr, freq:6400 mode:7
+DDRC: INFO: DDR CS Num : 2
+DDRC: INFO: DDR BOOT DATARATE : 6400MT/s
+DDRC: INFO: DDR Type : LPDDR5
+DDRC: INFO: DDR Swap Type : 0
+DDRC: INFO: DDR ADC : 897
+DDRC: INFO: DDR Quickboot Buffer Addr : 0xcc4f800
+DDRC: INFO: DDR Quickboot Buffer Size : 0xf800
+DDRC: INFO: DDR IO Retention Buffer Addr : 0xcdd5b97
+DDRC: INFO: DDR IO Retention Buffer Size : 0x30
+DDRC: INFO: Sys number bit:7
+DDRC: INFO: DDRSys0 Initializing...
+DDRC: INFO: Freq = 6400
+DDRC: INFO: DDRSys0 Initializing done
+DDRC: INFO: DDRSys1 Initializing...
+DDRC: INFO: Freq = 6400
+DDRC: INFO: DDRSys1 Initializing done
+DDRC: INFO: DDRSys2 Initializing...
+DDRC: INFO: Freq = 6400
+DDRC: INFO: DDRSys2 Initializing done
+DDRC: INFO: Manufacturer: 255(Micron)
+DDRC: INFO: Sys infomation:
+DDRC: INFO: DDRSys inited, Boot Freq: 6400Mbps
+DDRC: INFO:  Density:0x0000000200000000(8GB)
+DDRC: INFO:  Useable Size:0x0000000200000000(8192MB)
+DDRC: INFO: ddr init spend time 0x000000000000c9b7
+```
+
+以DDRC开头的信息为DDRC的输出，以DDRP开头的信息为DDRP的输出，可以关注的信息如下：
+
+- ddrc_sw_v： 这一行表示DDRC镜像信息。
+  - `0.0.0`为软件版本号。
+  - `May 13 2024 - 13:59:01`为编译时间。
+  - `64c117e`为编译时的git sha1 ID。
+  - `clean`表示当前git仓库无修改，`dirty`表示git仓库有本地修改未上传。
+- ddrp_sw_v：表示DDRP镜像信息，含义同`ddrc_sw_v`。
+- CS Num：DDR颗粒的rank类型。
+- BOOT DATARATE： DDR初始化频率。
+- DDR Type： DDR的类型，有LPDDR5、LPDDR4X、LPDDR4，目前只支持LPDDR5。
+- Swap Type： DDR颗粒与主控的连接类型，目前只有swap0。
+- ADC： SBL传递给DDR驱动的具体电压值。
+- Manufacturer： DDR驱动从DDR颗粒读取到的厂商信息。
+- Density： 单个通道的DDR颗粒大小，J6E/J6M有3个通道，总容量需要x3。
+- Useable Size： 单个DDR颗粒可用容量大小，可用容量在开启inline-ecc后会变化。
+
+其中厂商信息遵循JEDEC JEP166E标准，如下表所示：
+
+| CODE |            Manufacturer            |
+| :--: | :--------------------------------: |
+| 0x01 |              Samsung               |
+| 0x05 |               Nanya                |
+| 0x06 |              Sk Hynix              |
+| 0x08 |              Winbond               |
+| 0x09 |                ESMT                |
+| 0x13 |                CXMT                |
+| 0x1A | Xi'an UniIC Semiconductors Co.,Ltd |
+| 0x1C |                JSC                 |
+| 0xF8 |              Fidelix               |
+| 0xF9 |            Ultra Memory            |
+| 0xFD |             Ap Memory              |
+| 0xFF |               Micron               |
+
+# 颗粒support
+
+地平线机器人会推荐官方认证过的颗粒类型。鼓励客户使用推荐颗粒，并且建议客户遵循地平线提供的DDR硬件参考设计。如果满足这两个条件，客户可以直接使用Horizon
+Robotics提供的默认参数，使得硬件板可以快速点亮。

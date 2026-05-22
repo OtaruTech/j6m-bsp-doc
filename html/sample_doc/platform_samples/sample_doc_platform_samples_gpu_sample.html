@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.5. gpu sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="1.6. pym sample" href="sample_doc_platform_samples_pym_sample.html" />
+    <link rel="prev" title="1.4. gdc sample" href="sample_doc_platform_samples_gdc_sample.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_gpu_sample" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.5. gpu sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample用户手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>平台Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_mcalcdd/index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. 平台Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample.html" class="md-nav__link">1.2. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_server_sample.html" class="md-nav__link">1.3. display server sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_sample.html" class="md-nav__link">1.4. gdc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.5. gpu sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.5. gpu sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-gpu-sample--page-root" class="md-nav__link">1.5. gpu sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.5.1. 功能概述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.5.1.1. 软件架构说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.5.1.2. 代码位置与目录结构</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.5.1.3. API流程说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.5.2. 编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.5.2.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.5.2.2. 编译说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.5.3. 运行</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.5.3.1. 支持平台</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.5.3.2. 硬件环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.5.3.3. 运行指南</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.5.3.4. 运行参数说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.5.3.5. 运行结果说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#opengl-es-sample" class="md-nav__link">1.5.3.5.1. OpenGL ES sample</a>
+        </li>
+        <li class="md-nav__item"><a href="#vulkan-sample" class="md-nav__link">1.5.3.5.2. Vulkan sample</a>
+        </li>
+        <li class="md-nav__item"><a href="#opencl-sample" class="md-nav__link">1.5.3.5.3. OpenCL sample</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">1.5.1. 功能概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">1.5.2. 编译</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id7" class="md-nav__link">1.5.3. 运行</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample.html" class="md-nav__link">1.6. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample.html" class="md-nav__link">1.7. isp sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample.html" class="md-nav__link">1.8. codec decoder sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample.html" class="md-nav__link">1.9. codec encoder sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample.html" class="md-nav__link">1.10. hbmem sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_imu_sample.html" class="md-nav__link">1.11. imu sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gps_sample.html" class="md-nav__link">1.12. gps sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pcie_sample.html" class="md-nav__link">1.13. PCIe sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample.html" class="md-nav__link">1.14. can接入sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_network_sample.html" class="md-nav__link">1.15. network sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_timesync_sample.html" class="md-nav__link">1.16. timesync sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_videostitch.html" class="md-nav__link">1.17. videostitch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_stitch_sample.html" class="md-nav__link">1.18. gdc stitch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample.html" class="md-nav__link">1.19. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample.html" class="md-nav__link">1.20. mcu safetylib sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_full_link_sample.html" class="md-nav__link">1.21. vio full link sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_typical_sample.html" class="md-nav__link">1.22. vio typical sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cgroup_sample.html" class="md-nav__link">1.23. cgroup sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_ipc_sample.html" class="md-nav__link">1.24. ipc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample.html" class="md-nav__link">1.25. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample.html" class="md-nav__link">1.26. diagnose sample(acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample.html" class="md-nav__link">1.27. chip log sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-gpu-sample--page-root" class="md-nav__link">1.5. gpu sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.5.1. 功能概述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.5.1.1. 软件架构说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.5.1.2. 代码位置与目录结构</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.5.1.3. API流程说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.5.2. 编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.5.2.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.5.2.2. 编译说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.5.3. 运行</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.5.3.1. 支持平台</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.5.3.2. 硬件环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.5.3.3. 运行指南</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.5.3.4. 运行参数说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.5.3.5. 运行结果说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#opengl-es-sample" class="md-nav__link">1.5.3.5.1. OpenGL ES sample</a>
+        </li>
+        <li class="md-nav__item"><a href="#vulkan-sample" class="md-nav__link">1.5.3.5.2. Vulkan sample</a>
+        </li>
+        <li class="md-nav__item"><a href="#opencl-sample" class="md-nav__link">1.5.3.5.3. OpenCL sample</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="gpu-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-gpu-sample--page-root"><span class="section-number">1.5. </span>gpu sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-gpu-sample--page-root" title="此标题的永久链接">¶</a></h1>
+<section id="id1">
+<h2 id="id1"><span class="section-number">1.5.1. </span>功能概述<a class="headerlink" href="#id1" title="此标题的永久链接">¶</a></h2>
+<div class="line-block">
+<div class="line">本文的gpu sample简单展示了：</div>
+<div class="line">1. OpenGL ES的渲染功能，几何shader，细分shader，计算shader</div>
+<div class="line">2. EGL，GBM，DRM之间的通路</div>
+<div class="line">3. Vulkan的简单demo</div>
+<div class="line">4. OpenCL的计算和图片处理功能</div>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">提示</p>
+<div class="line-block">
+<div class="line">本文sample的主要目的是展示J6X gpu能够正常运行。</div>
+<div class="line">本文sample的代码参考了“learnopengl（尽管OpenGL ES相比于OpenGL具有一些限制和特定之处，但它们共享许多基本的概念和流程）”和“ARM vulkan-sdk”，如果您对入门GPU有兴趣，强烈推荐“learnopengl”，以下是链接：</div>
+<div class="line">1. <a class="reference external" href="https://learnopengl.com">learnopengl</a></div>
+<div class="line">2. <a class="reference external" href="https://github.com/ARM-software/vulkan-sdk">ARM vulkan-sdk</a></div>
+</div>
+</div>
+<section id="id2">
+<h3 id="id2"><span class="section-number">1.5.1.1. </span>软件架构说明<a class="headerlink" href="#id2" title="此标题的永久链接">¶</a></h3>
+<p>本文的sample基于gpu的libgbm api，libEGL api，liblibGLESv2 api（支持GLES2，GLES3.2），libvulkan api（支持Vulkan1.3），libOpenCL api（支持OpenCL3.0）实现。</p>
+<img alt="" class="align-center" src="../../_images/gpu_sample_software_arc.png"/>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">1.5.1.2. </span>代码位置与目录结构<a class="headerlink" href="#id3" title="此标题的永久链接">¶</a></h3>
+<p>代码路径</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1. 代码位置：{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gpu_sample
+2. 目录结构：
+    .
+    ├── build.sh
+    ├── CMakeLists.txt
+    ├── Kconfig
+    ├── pkgconfig
+    └── src
+        ├── common
+        ├── gles
+        │   ├── camera_calibration_4v_with_stitch
+        │   ├── camera_calibration_single_picture
+        │   ├── common
+        │   ├── compute_shader_sample
+        │   ├── geometry_shader_sample
+        │   ├── multi_thread_stitch
+        │   ├── multi_thread_stitch_4v_3m_instanced_draw
+        │   ├── multi_thread_stitch_4v_3m_single_sampler
+        │   └── tessellation_shader_sample
+        ├── opencl
+        │   ├── fma_calculation
+        │   └── image_grayscale_process
+        ├── vulkan
+        │   ├── common
+        │   ├── Sample.cmake
+        │   └── vk_multi_thread_stitch
+        └── wayland_protocols_out
+Kconfig用于控制该demo是否加入整体编译；
+build.sh会控制sample的编译流程，指定cmake的编译参数，输出编译产物；
+CMakeLists.txt定义项目的构建规则和配置信息;
+src目录中包含所有的sample代码;
+wayland_protocols_out中包含解析wayland protocol得到的输出文件。
+</pre></div>
+</div>
+</section>
+<section id="api">
+<h3 id="api"><span class="section-number">1.5.1.3. </span>API流程说明<a class="headerlink" href="#api" title="此标题的永久链接">¶</a></h3>
+<p>OpenGL ES sample的EGL api调用相对固定，GLES api的调用流程相对灵活。下面的流程图中省略了GLES的api调用流程，相对详细地展示了EGL api的调用流程：</p>
+<img alt="" class="align-center" src="../../_images/gpu_sample_gles_api.png"/>
+<p>Vulkan sample中的api调用数量很多，但其中有一些相对固定的调用。下面的流程图中抽取了部分相对固定的api调用，简要展示了Vulkan api的调用流程：</p>
+<img alt="" class="align-center" src="../../_images/gpu_sample_vulkan_api.png"/>
+<p>OpenCL sample中的api调用相对简单。下面的流程图中抽取了相对固定的api调用，简要展示了OpenCL api的调用流程：</p>
+<img alt="" class="align-center" src="../../_images/gpu_sample_opencl_api.png"/>
+</section>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">1.5.2. </span>编译<a class="headerlink" href="#id4" title="此标题的永久链接">¶</a></h2>
+<section id="id5">
+<h3 id="id5"><span class="section-number">1.5.2.1. </span>编译环境<a class="headerlink" href="#id5" title="此标题的永久链接">¶</a></h3>
+<p>本文的sample编译环境使用SDK中的build工具，请参考: <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build.html"><span class="doc">Build环境建立</span></a>。</p>
+</section>
+<section id="id6">
+<h3 id="id6"><span class="section-number">1.5.2.2. </span>编译说明<a class="headerlink" href="#id6" title="此标题的永久链接">¶</a></h3>
+<p>编译命令</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#编译命令</span>
+make<span class="w"> </span>lunch
+<span class="m">1</span>
+<span class="nb">source</span><span class="w"> </span>envsetup.sh
+bdm<span class="w"> </span>gpu-sample
+<span class="c1"># 输出文件:</span>
+<span class="o">{</span>sdk_dir<span class="o">}</span>/out/debug-gcc_<span class="o">{</span>gcc_version<span class="o">}</span>/target/deploy/app/sample/S83_Sample/S83E04_Module/gpu_sample
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id7">
+<h2 id="id7"><span class="section-number">1.5.3. </span>运行<a class="headerlink" href="#id7" title="此标题的永久链接">¶</a></h2>
+<section id="id8">
+<h3 id="id8"><span class="section-number">1.5.3.1. </span>支持平台<a class="headerlink" href="#id8" title="此标题的永久链接">¶</a></h3>
+<p>Matrix 6E/M</p>
+</section>
+<section id="id9">
+<h3 id="id9"><span class="section-number">1.5.3.2. </span>硬件环境搭建<a class="headerlink" href="#id9" title="此标题的永久链接">¶</a></h3>
+<p>NA</p>
+</section>
+<section id="id10">
+<h3 id="id10"><span class="section-number">1.5.3.3. </span>运行指南<a class="headerlink" href="#id10" title="此标题的永久链接">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. gles multi_thread_stitch sample</span>
+/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/multi_thread_stitch/multi_thread_stitch<span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+<span class="c1"># 2. gles tessellation_shader_sample sample</span>
+/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/tessellation_shader_sample/tessellation_shader_sample<span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+<span class="c1"># 3. gles geometry_shader_sample sample</span>
+/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/geometry_shader_sample/geometry_shader_sample<span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+<span class="c1"># 4. gles compute_shader_sample sample</span>
+/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/compute_shader_sample/compute_shader_sample<span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+<span class="c1"># 5. gles camera_calibration_single_picture sample</span>
+/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/camera_calibration_single_picture/camera_calibration_single_picture<span class="w"> </span>--win_width<span class="o">=</span><span class="m">576</span><span class="w"> </span>--win_height<span class="o">=</span><span class="m">252</span><span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+<span class="c1"># 6. gles camera_calibration_4v_with_stitch sample</span>
+/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/camera_calibration_4v_with_stitch/camera_calibration_4v_with_stitch<span class="w"> </span>--win_width<span class="o">=</span><span class="m">896</span><span class="w"> </span>--win_height<span class="o">=</span><span class="m">896</span><span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+<span class="c1"># 7. vulkan multi_thread_stitch sample</span>
+/app/sample/S83_Sample/S83E04_Module/gpu_sample/vulkan/vk_multi_thread_stitch/vk_multi_thread_stitch<span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+<span class="c1"># 8. opencl image_grayscale sample</span>
+/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/image_grayscale_process/image_grayscale_process<span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+<span class="c1"># 9. opencl fma_calculation sample</span>
+/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/fma_calculation/fma_calculation
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3 id="id11"><span class="section-number">1.5.3.4. </span>运行参数说明<a class="headerlink" href="#id11" title="此标题的永久链接">¶</a></h3>
+<p>下面列出了3个本文sample常用的入参，更多的参数信息可以通过--help得到。需要注意的是，并不是每个sample都支持--help打印得到的运行参数，具体参数的使用请结合本章的运行指南和运行结果说明。</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>参数名</p></th>
+<th class="head"><p>用法</p></th>
+<th class="head"><p>是否必需</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>--dump_image</p></td>
+<td><p>--dump_image=&lt;0,1&gt;，输入0时，sample处理得到的结果不会被导出为文件，为1时图片会被导出</p></td>
+<td><p>否</p></td>
+</tr>
+<tr class="row-odd"><td><p>--benchmark</p></td>
+<td><p>--benchmark=n，其中n&gt;0，指定sample的运行时间，单位是秒</p></td>
+<td><p>否</p></td>
+</tr>
+<tr class="row-even"><td><p>--help</p></td>
+<td><p>--help，帮助选项，会打印帮助信息</p></td>
+<td><p>否</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id12">
+<h3 id="id12"><span class="section-number">1.5.3.5. </span>运行结果说明<a class="headerlink" href="#id12" title="此标题的永久链接">¶</a></h3>
+<section id="opengl-es-sample">
+<h4 id="opengl-es-sample"><span class="section-number">1.5.3.5.1. </span>OpenGL ES sample<a class="headerlink" href="#opengl-es-sample" title="此标题的永久链接">¶</a></h4>
+<ol class="arabic simple">
+<li><p>以下是OpenGL ES的多线程拼接sample</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/multi_thread_stitch/multi_thread_stitch<span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+Dumpfile<span class="o">(</span>dump_out_raw_image_nv12_1920x1080.yuv<span class="o">)</span><span class="w"> </span>successed
+</pre></div>
+</div>
+<p>运行结束之后会看到当前文件夹中有一张yuv图片，格式为nv12 1080p，可以通过看图软件查看，该图片实际上是由四张图片拼接而成。下图仅为示例，实际情况请结合输入图片进行确认：</p>
+<img alt="../../_images/gles_multi_thread_stitch_sample.png" src="../../_images/gles_multi_thread_stitch_sample.png"/>
+<img alt="../../_images/car.png" src="../../_images/car.png"/>
+<img alt="../../_images/environment_picture.png" src="../../_images/environment_picture.png"/>
+<ol class="arabic simple" start="2">
+<li><p>以下是OpenGL ES的细分shader sample</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/tessellation_shader_sample/tessellation_shader_sample<span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+Dumpfile<span class="o">(</span>dump_out_raw_image_nv12_1920x1080.yuv<span class="o">)</span><span class="w"> </span>successed
+</pre></div>
+</div>
+<p>运行结束之后会看到当前文件夹中有一张yuv图片，格式为nv12 1080p，可以通过看图软件查看，该图片是由gpu计算并绘制得到的一条贝塞尔曲线。下图仅为示例，实际情况请结合输入图片进行确认：</p>
+<img alt="../../_images/gles_tessellation_sample.png" src="../../_images/gles_tessellation_sample.png"/>
+<ol class="arabic simple" start="3">
+<li><p>以下是OpenGL ES的几何shader sample</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/geometry_shader_sample/geometry_shader_sample<span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+Dumpfile<span class="o">(</span>dump_out_raw_image_nv12_1920x1080.yuv<span class="o">)</span><span class="w"> </span>successed
+</pre></div>
+</div>
+<p>运行结束之后会看到当前文件夹中有一张yuv图片，格式为nv12 1080p，可以通过看图软件查看，该图片是由gpu计算并绘制得到的4个多边形。下图仅为示例，实际情况请结合输入图片进行确认：</p>
+<img alt="../../_images/gles_geometry_sample.png" src="../../_images/gles_geometry_sample.png"/>
+<ol class="arabic simple" start="4">
+<li><p>以下是OpenGL ES计算管线的sample</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/compute_shader_sample/compute_shader_sample<span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+Dumpfile<span class="o">(</span>dump_out_raw_image_nv12_1920x1080.yuv<span class="o">)</span><span class="w"> </span>successed
+</pre></div>
+</div>
+<p>运行结束之后会看到当前文件夹中有一张yuv图片，格式为nv12 1080p，可以通过看图软件查看，该图片中间的彩色纹理由gpu的计算管线计算得到。下图仅为示例，实际情况请结合输入图片进行确认：</p>
+<img alt="../../_images/gles_compute_sample.png" src="../../_images/gles_compute_sample.png"/>
+<ol class="arabic simple" start="5">
+<li><p>以下是OpenGL ES畸变矫正Sample</p></li>
+</ol>
+<p>本文提供两个畸变矫正sample，分别是“单张图片的畸变矫正”以及“4张图片畸变矫正之后进行拼接”。首先展示单张图片的畸变矫正：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/camera_calibration_single_picture/camera_calibration_single_picture<span class="w"> </span>--win_width<span class="o">=</span><span class="m">576</span><span class="w"> </span>--win_height<span class="o">=</span><span class="m">252</span><span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+Dumpfile<span class="o">(</span>dump_out_raw_image_nv12_576x252.yuv<span class="o">)</span><span class="w"> </span>successed
+</pre></div>
+</div>
+<p>运行结束之后会看到当前文件夹中有一张yuv图片，格式为nv12 576x252，可以通过看图软件查看。下图仅为示例，实际情况请结合输入图片进行确认：</p>
+<img alt="../../_images/camera_calibration_single_picture.png" src="../../_images/camera_calibration_single_picture.png"/>
+<p>4张图片畸变矫正之后进行拼接：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gpu_sample/gles/camera_calibration_4v_with_stitch/camera_calibration_4v_with_stitch<span class="w"> </span>--win_width<span class="o">=</span><span class="m">896</span><span class="w"> </span>--win_height<span class="o">=</span><span class="m">896</span><span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+Dumpfile<span class="o">(</span>dump_out_raw_image_nv12_896x896.yuv<span class="o">)</span><span class="w"> </span>successed
+</pre></div>
+</div>
+<p>运行结束之后会看到当前文件夹中有一张yuv图片，格式为nv12 896x896，可以通过看图软件查看。下图仅为示例，实际情况请结合输入图片进行确认：</p>
+<img alt="../../_images/camera_calibration_4v_with_stitch.png" src="../../_images/camera_calibration_4v_with_stitch.png"/>
+</section>
+<section id="vulkan-sample">
+<h4 id="vulkan-sample"><span class="section-number">1.5.3.5.2. </span>Vulkan sample<a class="headerlink" href="#vulkan-sample" title="此标题的永久链接">¶</a></h4>
+<ol class="arabic simple">
+<li><p>以下是Vulkan的多线程拼接sample</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gpu_sample/vulkan/vk_multi_thread_stitch/vk_multi_thread_stitch<span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+INFO:<span class="w"> </span>MALI_PNG_PATH<span class="w"> </span>environment<span class="w"> </span>variable<span class="w"> </span>not<span class="w"> </span>defined,<span class="w"> </span>falling<span class="w"> </span>back<span class="w"> </span>to<span class="w"> </span>default.
+INFO:<span class="w"> </span>Dumping<span class="w"> </span>PNG<span class="w"> </span>files<span class="w"> </span>to:<span class="w"> </span>Mali-SDK-Frames.xxxxxxxx.png.
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_KHR_device_group_creation
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_KHR_external_fence_capabilities
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_KHR_external_memory_capabilities
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_KHR_external_semaphore_capabilities
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_KHR_get_physical_device_properties2
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_EXT_debug_report
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_EXT_debug_utils
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_KHR_display
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_KHR_surface
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_EXT_headless_surface
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_KHR_get_surface_capabilities2
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_KHR_portability_enumeration
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_LUNARG_direct_driver_loading
+INFO:<span class="w"> </span>Instance<span class="w"> </span>extension:<span class="w"> </span>VK_KHR_wayland_surface
+INFO:<span class="w"> </span>Enabling<span class="w"> </span>Vulkan<span class="w"> </span>debug<span class="w"> </span>reporting.
+INFO:<span class="w"> </span>Found<span class="w"> </span>ARM<span class="w"> </span>Mali<span class="w"> </span>physical<span class="w"> </span>device:<span class="w"> </span>Mali-G78AE.
+INFO:<span class="w"> </span>Found<span class="w"> </span>application<span class="w"> </span>base<span class="w"> </span>directory:<span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/gpu_sample/vulkan/vk_multi_thread_stitch"</span>.
+INFO:<span class="w"> </span>Writing<span class="w"> </span>rgb<span class="w"> </span>file<span class="w"> </span>to:<span class="w"> </span><span class="s2">"Mali-SDK-Frames.00000000rgba8888.rgba"</span>.
+Dumpfile<span class="o">(</span>Mali-SDK-Frames.00000000rgba8888.rgba<span class="o">)</span><span class="w"> </span>successed
+INFO:<span class="w"> </span>Wrote<span class="w"> </span>RGB<span class="w"> </span>file:<span class="w"> </span><span class="s2">"Mali-SDK-Frames.00000000rgba8888.rgba"</span>.
+</pre></div>
+</div>
+<p>运行结束之后会看到当前文件夹中有一张格式为raw rgba8888 1080p的图片，可以通过看图软件查看，该sample的效果和OpenGL ES的多线程拼接sample一样，此处不再展示。</p>
+</section>
+<section id="opencl-sample">
+<h4 id="opencl-sample"><span class="section-number">1.5.3.5.3. </span>OpenCL sample<a class="headerlink" href="#opencl-sample" title="此标题的永久链接">¶</a></h4>
+<ol class="arabic simple">
+<li><p>以下是OpenCL的图片灰度处理sample</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/image_grayscale_process/image_grayscale_process<span class="w"> </span>--dump_image<span class="o">=</span><span class="m">1</span>
+Dumpfile<span class="o">(</span>/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/image_grayscale_process/dump_out_res_image_rgba8888_3840x2160.rgba<span class="o">)</span><span class="w"> </span>successed
+Dumpfile<span class="o">(</span>/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/image_grayscale_process/dump_out_ref_image_rgba8888_3840x2160.rgba<span class="o">)</span><span class="w"> </span>successed
+Thread<span class="o">(</span>pid<span class="o">)</span><span class="w"> </span><span class="m">1321634</span><span class="w"> </span>info<span class="w"> </span>:
+CPU<span class="o">(</span>%<span class="o">)</span><span class="w">                        </span>:<span class="w">                     </span><span class="m">31</span>.200001
+</pre></div>
+</div>
+<p>运行结束之后会看到当前文件夹中有两张格式为raw rgba8888 4k的图片，一张是由cpu生成的参考图片，另一张是由gpu生成的图片。处理前和处理后的图片如下所示：</p>
+<img alt="../../_images/environment_picture.png" src="../../_images/environment_picture.png"/>
+<img alt="../../_images/opencl_image_grayscale_sample.png" src="../../_images/opencl_image_grayscale_sample.png"/>
+<p>该sample会逐像素地对cpu和gpu的计算结果做校验，在sample运行结束之后会打印sample的cpu占用率。由log可以看到cpu占用率约为31%，这是由于图片加载以及逐像素校验导致的。
+通过额外的运行参数可得到opencl任务下发线程的cpu占用率：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/image_grayscale_process/image_grayscale_process<span class="w"> </span>--benchmark<span class="o">=</span><span class="m">10</span>
+Thread<span class="o">(</span>pid<span class="o">)</span><span class="w"> </span><span class="m">1325816</span><span class="w"> </span>info<span class="w"> </span>:
+CPU<span class="o">(</span>%<span class="o">)</span><span class="w">                        </span>:<span class="w">                      </span><span class="m">5</span>.340000
+
+Process<span class="w"> </span>info:/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/image_grayscale_process/image_grayscale_process
+CPU<span class="o">(</span>%<span class="o">)</span><span class="w">                        </span>:<span class="w">                     </span><span class="m">29</span>.457143
+FPS<span class="w">                           </span>:<span class="w">                     </span><span class="m">98</span>.600000
+Total<span class="w"> </span>frames<span class="w">                  </span>:<span class="w">                    </span><span class="m">986</span>.000000
+</pre></div>
+</div>
+<p>可以看到，任务下发线程的cpu占用率约为5%，输出的图片帧率约为98fps，总共输出了986帧数据。</p>
+<ol class="arabic simple" start="2">
+<li><p>以下是OpenCL的fma计算sample</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gpu_sample/opencl/fma_calculation/fma_calculation
+Execution<span class="w"> </span><span class="nb">times</span><span class="w">               </span>:<span class="w">                      </span><span class="m">1</span>.000000
+Average<span class="w"> </span>FLOPS<span class="w"> </span><span class="o">(</span>GFLOPS<span class="o">)</span><span class="w">        </span>:<span class="w">                     </span><span class="m">95</span>.654274
+Number<span class="w"> </span>of<span class="w"> </span>Compute<span class="w"> </span>Units<span class="w">       </span>:<span class="w">                      </span><span class="m">2</span>.000000
+GPU<span class="w"> </span>Time<span class="w"> </span>elapsed<span class="w"> </span><span class="o">(</span>ms<span class="o">)</span><span class="w">         </span>:<span class="w">                    </span><span class="m">856</span>.417561
+APP<span class="w"> </span>Time<span class="w"> </span>elapsed<span class="w"> </span><span class="o">(</span>ms<span class="o">)</span><span class="w">         </span>:<span class="w">                    </span><span class="m">856</span>.678666
+GPU<span class="w"> </span>Time<span class="w"> </span>/<span class="w"> </span>APP<span class="w"> </span>Time<span class="w"> </span><span class="o">(</span>%<span class="o">)</span><span class="w">       </span>:<span class="w">                     </span><span class="m">99</span>.969521
+</pre></div>
+</div>
+<p>可以看到，fma运算的任务总共在gpu端运行了1次，由此得到的gpu算力为95gflops，gpu的计算单元有两个，该任务在gpu端执行了约856.417561ms，整个sample的运行时间约为856.678666ms，gpu运算时间占sample运行时间的99.969521%。</p>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_gdc_sample.html" title="1.4. gdc sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.4. </span>gdc sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_pym_sample.html" title="1.6. pym sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.6. </span>pym sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

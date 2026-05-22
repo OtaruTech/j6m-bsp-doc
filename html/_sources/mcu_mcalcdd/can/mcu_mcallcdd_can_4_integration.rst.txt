@@ -1,0 +1,340 @@
+集成指导
+=====================================================================
+
+配置
+---------------------------------------------------------------------
+
+示例：CanGeneral
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+通过勾选CanGeneral中相应功能与否，决定对应的功能是否在CAN驱动中开启。
+
+.. image:: media/image2.png
+    :align: center
+
+示例：CanController
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+通过设置Name参数，设置CanController在配置文件中的符号名，配置controller相关的通用配置、波特率参数、RamBlock及FIFO配置。
+
+ControllerGeneral configuration：
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: media/image3.png
+    :align: center
+.. image:: media/image4.png
+    :align: center
+
+选择当前配置的对应于硬件哪路CAN；配置处理模式Polling/interrupt；勾选各feature特性是否使能；配置Can模块的参考时钟。
+
+波特率配置：
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+每个controller可以配置多个可选的波特率组合：
+
+.. image:: media/image5.png
+    :align: center
+
+静态初始化的默认参数通过如下位置的配置项来选定：
+
+.. image:: media/image6.png
+    :align: center
+
+
+波特率参数配置
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+CAN配置（500K，采样点80%）举例：
+
+.. image:: media/image7.png
+    :align: center
+
+Disable FD部分的参数，根据时钟及波特率配置合适的分频及参数即可。
+CANFD（500k+2M，采样点80%）配置举例：
+
+.. image:: media/image8.png
+    :align: center
+
+激活FD部分的参数，根据时钟及波特率配置合适的分频及参数即可。若不配置CanFd部分的分频，则会默认使用与仲裁场相同的分频系数。
+
+5M及以上波特率配置:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+当配置5M及以上波特率时，需配置补偿参数，例如：
+
+.. image:: media/image9.png
+    :align: center
+
+
+补偿参数计算公式如下：
+TDC offset = (Seg1+Prop+1)*Fd Prescaler
+
+激活 FIFO 及 FIFO Filter类型配置（Optional）
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Controller 若使用 fifo，须使用 enhenced fifo。
+例如：
+
+.. image:: media/image10.png
+    :align: center
+
+需选择一种filter类型，比如RANGE_FILTER_SCHEME，即fifo按照范围进行过滤。该配置项会影响各个 CanHardwareObject的filter配置情况，比如：
+
+.. image:: media/image11.png
+    :align: center
+
+
+当选择RANGE_FILTER_SCHEME时需要至少配置2对filter，每对中一个为id范围的low，一个为id范围的high。
+驱动实际工作中，会逐个检索每对配置，如果接收ID不在范围内，则会检索第二对filter对应的id范围，直至检索完毕所有的filter对。
+上述图中的举例，第一对id filter范围为：0x0~0x7ff（不区分can或canfd），已经包含了标准帧所有的正常通信id范围，因此不会向0x600~0x7ff检索。
+
+激活 RamBlock（Optional）
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+CANFD必须配置CanRamBlock；FIFO模式下该配置项不影响其深度。
+普通CAN可以不配置CanRamBlock，其layout会默认按照8byte划分。
+RamBlock有两种划分layout的方式，一种是统一的layout，也就是各个Block的划分一样；一种是自定义选择layout（8/16/32/64byte），也就是每个Block的划分可以不同：
+
+.. image:: media/image12.png
+    :align: center
+
+
+.. image:: media/image13.png
+    :align: center
+
+
+不同的Block layout定义会影响Block0~3的Hoh容量，例如：
+1）当layout配置为8byte时，Block0~3的Hoh容量为32个；
+2）当layout配置为64byte时，Block0~3的Hoh容量为7个；
+Block4~7的 Hoh layout及容量固定：64byte*7个。
+Can0~Can3的hardware object只可以关联Block0~3；Can4~Can9的hardware object可以关联Block0~7。
+
+示例：CanHardwareObject
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+发送(hth)/接收(hrh)单元：
+
+.. image:: media/image14.png
+    :align: center
+
+
+注意ObjectID，tx要在rx后面。
+同一路CAN上可以配置一个或多个hrh或者hth。
+Hrh或hth的配置都需要reference相应的controller。
+CanController配置的Default Baudrate决定了该路是CANorCANFD。
+
+Hrh 使用 FIFO：
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+示例：
+
+.. image:: media/image15.png
+    :align: center
+
+
+Can0~Can3 fifo 深度为 64byte*8；
+Can4~Can9 fifo 深度为 64byte*32。
+
+Hth 使用多个 MB:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. image:: media/image16.png
+    :align: center
+
+
+本质上还是MB，Can Hw Object Count受到所选择的Block的限制。
+
+Hoh 使用某个普通 MB/enhenced MB
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+当tx和rx全部使用MB方式时，需将fifo disable掉：
+
+.. image:: media/image17.png
+    :align: center
+
+
+hrh若使用MB，则类型配置为 FULL，Count数量配置为 1：
+
+.. image:: media/image18.png
+    :align: center
+
+配置选择RAM_BLOCK_0~3相当于配置了普通MB（layout默认8byte，激活RamBlock后可配置）；选择RAM_BLOCK_4~7相当于配置了enhenced MB（layout固定的64byte），例如：
+
+.. image:: media/image19.png
+    :align: center
+
+对于MB/enhanced MB，需对Hrh配置filter，否则任意id的报文将抢占使用该MB。例如：
+
+.. image:: media/image20.png
+    :align: center
+
+
+MCU特定的CAN通道和HardwareOject符号名称在Can_Cfg.h生成文件中定义。
+下面的代码片段显示了CAN通道和HardwareObjects的MCU特定的符号名称举例：
+
+.. code:: c
+        
+        /*=================================================================================================
+        *                                      DEFINES AND MACROS
+        =================================================================================================*/
+        /**
+        *   @brief      Symbolic Name generated for Can Controller
+        */
+        #define CanController_0    ((uint8)0U)
+        #define CanController_1    ((uint8)1U)
+        #define CanController_2    ((uint8)2U)
+        #define CanController_3    ((uint8)3U)
+        #define CanController_4    ((uint8)4U)
+        #define CanController_5    ((uint8)5U)
+        #define CanController_6    ((uint8)6U)
+        #define CanController_7    ((uint8)7U)
+        #define CanController_8    ((uint8)8U)
+        #define CanController_9    ((uint8)9U)
+    
+        /**
+        *   @brief      Symbolic Name generated for Can HardwareObject
+        */
+        #define Can0_Rx    ((Can_HwHandleType)0U)
+        #define Can1_Rx    ((Can_HwHandleType)1U)
+        #define Can2_Rx    ((Can_HwHandleType)2U)
+        #define Can3_Rx    ((Can_HwHandleType)3U)
+        #define Can4_Rx    ((Can_HwHandleType)4U)
+        #define Can5_Rx    ((Can_HwHandleType)5U)
+        #define Can6_Rx    ((Can_HwHandleType)6U)
+        #define Can7_Rx    ((Can_HwHandleType)7U)
+        #define Can8_Rx    ((Can_HwHandleType)8U)
+        #define Can9_Rx    ((Can_HwHandleType)9U)
+        #define Can0_Tx_BL0    ((Can_HwHandleType)10U)
+        #define Can1_Tx_BL0    ((Can_HwHandleType)11U)
+        #define Can2_Tx_BL0    ((Can_HwHandleType)12U)
+        ......
+
+
+CAN模块相关的所有配置集合，在Can_PBcfg.c生成文件中定义，外部可extern声明后使用。
+下面的代码片段显示了CAN模块所有配置集合的MCU特定的符号名称：
+
+.. code:: c
+
+        /*==================================================================================================
+        *                                      GLOBAL CONSTANTS
+        ==================================================================================================*/
+        /**
+        *   @brief  Top level structure contain all Can driver Config
+        */
+
+        const Can_ConfigType Can_Config =
+        {
+            /* Configuration Core ID */
+            (uint32)0U,
+            /* The HTH first Index after HRH consecutive */
+            (Can_HwHandleType)10U,
+            /* Mapping Controller ID to Controller Hw Offset */
+            Can_aCtrlOffsetToCtrlIDMap,
+            /* Mapping Controller ID to Hardware Object ID */
+            Can_aHwObjIDToCtrlIDMap,
+            /* Pointer point to Can Hw Object Config */
+            Can_aHwObjectConfig,
+            /* Array of Pointer to Controller infomation have aligned by Controller ID */
+            Can_apController
+        };
+
+初始化和调度
+---------------------------------------------------------------------
+通用I/O引脚的初始化不在CAN驱动程序的范围内，应由端口驱动程序完成。CAN驱动应该在Port驱动初始化后使用。
+CAN驱动初始化函数为Can_Init(...);
+当使用轮询模式时，需使用调度函数：
+Can_MainFunction_Write();和Can_MainFunction_Read();
+
+时序图
+---------------------------------------------------------------------
+下图显示了调用Can_Write()、中断模式下的CanIf_TxConfirmation()和CanIf_RxIndication()，以及轮询模式下的CanIf_TxConfirmation()和CanIf_RxIndication()服务时的顺序。它们显示上层模块与CAN驱动之间的交互关系。
+如下序列图来自于 AUTOSAR_SWS_CANInterface.pdf。
+
+Transmission request
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image21.png
+    :align: center
+
+Transmit confirmation (interrupt mode)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image22.png
+    :align: center
+
+Receive indication (interrupt mode)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image23.png
+    :align: center
+
+
+Transmit confirmation (polling mode)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image24.png
+    :align: center
+
+
+Receive indication (polling mode)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image25.png
+    :align: center
+
+Memmap
+---------------------------------------------------------------------
++---------------------------------------+---------------+-------------------------+
+| **Section name**                      | **Type of     | **Description**         |
+|                                       | section**     |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | Start of Memory Section |
+| CAN_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data.        |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | End of Memory Section   |
+| CAN_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data.        |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+| CAN_START_SEC_CODE                    | Code          | Start of memory Section |
+|                                       |               | for Code.               |
++---------------------------------------+---------------+-------------------------+
+| CAN_STOP_SEC_CODE                     | Code          | End of memory Section   |
+|                                       |               | for Code.               |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| CAN_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with zero   |
+|                                       |               | after every reset.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| CAN_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | Start of Memory Section |
+| CAN_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | End of Memory Section   |
+| CAN_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| CAN_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with        |
+|                                       |               | certain values after    |
+|                                       |               | every reset.            |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| CAN_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
++---------------------------------------+---------------+-------------------------+
+
+多核支持
+---------------------------------------------------------------------
+Can根据类型II实现“Autosar4.4 MCAL多核分配”，其中可映射元素设置为HW单元。有关更多详细信息，请参阅AUTOSAR_EXP_BSWDistributionGuide。
+
+1. Can和可映射元素可以通过“CanEcucPartionRef”分配给零个、一个或多个ECUC分区。如果Can映射到零个ECUC分区，则Can行为将恢复为单核实现。如果Can映射到一个或多个ECUC分区，则Can强制执行以下多核假设：假设EcucCoreID以紧凑/连续的顺序定义，从零开始。其原理EcucPartitions的数量用于确定Can内部数组的大小，而EcucCoreID用于索引这些变量。
+
+2. 假设每个核心分配一个EcucPartition。在Can驱动内，模块将使用GetCoreID API返回的核心ID来引用配置。
+
+3. Can假设在每个核心上执行初始化，Can_Init()使用不同的配置结构为每个核心单独调用。（类型II）Can初始化期望上层将正确的初始化指针传递给要使用驱动程序的分区。例如：EcucPartition_1被分配给CoreID1；Can_Init函数将与核心1上的Can_Confing_EcucPartition_1配置结构一起调用。
+
+4. 如果启用了DET错误报告，Can将在每次API调用时检查请求的资源是否配置在当前core上可用。
+
+5. Can要求对NonCacheable MemMap部分中的相关变量进行相应的分配，以避免多核上下文中的数据损坏。
+
+6. Can假设RTE模块实现的EXCLUSIVE AREAS仅是核心感知的。其原理是，模块实现通过分离不同核心的可映射元素来确保数据完整性，从而在多核心作用域上以阻塞方式（例如：旋转锁定）实现排他性区域，可能会影响两个核心上的驱动程序的性能，尽管它们可能会访问单独的硬件元素。
+
+其他
+---------------------------------------------------------------------
+无

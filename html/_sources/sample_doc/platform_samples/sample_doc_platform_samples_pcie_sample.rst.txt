@@ -1,0 +1,307 @@
+PCIe sample
+^^^^^^^^^^^^^
+
+功能概述
+---------
+
+本文的demo sample主要实现了两个设备之间的数据传输的演示，此处主要介绍该sample的实现及使用方法。
+
+软件架构说明
+>>>>>>>>>>>>
+本sample基于PCIe的High Level API (libhbpciehl.so) 来实现，High Level API 基于 Low Level API（libhbpcie.so)，抽象出通用的 topic / subscribe / publish
+概念，屏蔽不同系列地平线芯片的硬件差异，让用户能够更加便捷的使用PCIe进行数据通信。
+
+.. image:: media/pcie_sample/sample_topology.png
+   :align: center
+   :alt: 
+
+代码位置及目录结构
+>>>>>>>>>>>>>>>>>>
+
+.. code:: text
+
+    1. 代码位置：{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/pcie_sample
+    2. 目录结构：
+        ./
+        ├── Kconfig
+        ├── Makefile
+        ├── Makefile.in
+        └── src
+            ├── hbpciehl_test.c
+            ├── hbpciehl_test.h
+            ├── Makefile
+            ├── publisher.c
+            ├── subscriber.c
+            ├── userbuf.c
+            └── utils.c
+        根目录包含Kconfig和外部接口的makefile；
+        Kconfig用于控制该demo是否加入整体编译；
+        src目录下的makefile用于src目录下的编译；
+        src目录下的hbpciehl_test.c是main入口的所在文件。
+
+板上部署: /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/
+
+流程说明
+>>>>>>>>>>>
+发送方和接收方的流程如下图：
+
+.. image:: media/pcie_sample/sample_process.png
+   :align: center
+
+
+编译
+----
+
+编译环境
+>>>>>>>>
+
+本sample的编译环境使用SDK中的build工具，请参考: :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build>`。
+
+编译说明
+>>>>>>>>
+
+本sample主要依赖libhbpciehl提供的头文件：
+
+.. code:: c
+
+        #include <hb_pcie_hl.h>
+
+
+编译依赖的库有如下：
+
+.. code:: makefile
+
+        LIBS += -lalog -lhbmem -lhbpcie -lhbpciehl -lpthread -lcjson
+
+编译命令:
+
+.. code:: bash
+
+        # 进入SDK所有目录{sdk_dir}，并source构建环境（参见上）。
+        # 编译本sample:
+        bdm libhbpciehl-sample
+        # 输出文件:
+        {sdk_dir}/out/debug-gcc_{gcc_version}/build/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/pcie_sample
+
+
+运行
+----
+
+支持平台
+>>>>>>>>
+
+支持 Matrix 6E/M。
+
+硬件环境搭建
+>>>>>>>>>>>>
+将两台Matrix（一台作为EP，一台作为RC）通过SlimSAS线连接，分别加载EP和RC的驱动后即可进行sample的测试。
+
+运行指南
+>>>>>>>>
+
+两个设备之间单向数据传输
+**************************
+
+.. code:: bash
+
+        # RC 侧运行以下命令:
+        export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_0.json
+        /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 1 -s 1 -l 2 -v
+        # EP 侧运行以下命令:
+        export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_1.json
+        /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 0 -p 1 -l 2 -v
+
+两个设备之间双向数据传输
+*************************
+
+.. code:: bash
+
+        # RC 侧运行以下命令：
+        export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_0.json
+        /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 1 -s 1 -p 2 -l 2 -v
+        # EP 侧运行以下命令：
+        export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_1.json
+        /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 0 -s 2 -p 1 -l 2 -v
+
+两个设备之间数据带宽测试
+****************************
+
+EP发送，RC接收场景：
+
+.. code:: bash
+
+        # RC 侧运行以下命令：
+        export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_0.json
+        /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 1 -s 1,2,3 -l -1 -t
+        # EP 侧运行以下命令：
+        export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_1.json
+        /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 0 -p 1,2,3 -l -1 -t
+
+
+RC发送，EP接收场景：
+
+.. code:: bash
+
+        # EP 侧运行以下命令：
+        export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_1.json
+        /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 0 -s 1,2,3 -l -1 -t
+        # RC 侧运行以下命令：
+        export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_0.json
+        /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 1 -p 1,2,3 -l -1 -t
+
+运行参数说明
+>>>>>>>>>>>>
+
+-  -c 对端的chip ID
+-  -p 通过指定topic ID向对端发布数据
+-  -s 通过指定topic ID向对端订阅数据
+-  -u 使用用户申请的buffer来进行数据发送
+-  -l 订阅以及发送数据的数量
+-  -v 对收发数据进行校验
+-  -t 显示传输速度
+-  -h 获取帮助信息
+
+
+可通过-h参数查看帮助：
+
+.. code-block:: console
+
+	root@hobot:~# libhbpciehl_sample -h
+	libhbpciehl_sample v1.0 - Hobot PCIe High Level API tester
+	USAGE:
+	libhbpciehl_sample [options]
+	options:
+        -c <chipID>: remote chip ID
+        -p <topicID>: Publish with topicID
+        -s <topicID>: Subscribe with topicID
+        -u <size>: use user buffer instead of the inner buffer for send/receive
+        -l <count>: Send/Reveive count
+        -v verify data
+        -t show transfer speed
+        -h show help
+
+运行结果说明
+>>>>>>>>>>>>
+
+两个设备之间单向数据传输
+*************************
+
+RC侧测试log:
+
+.. code:: text
+
+        root@hobot:~# export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_0.json
+        root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 1 -s 1 -l 2 -v
+        chipID: 1
+        Send/Recv Count: 2
+        Verify: 1
+        userBuffSize: 0
+        pubList:
+        subList: 1
+        [INFO][subscriber.c:121] [S1] inner buf va:0xffff822d0000, pa:475400000, size:200000
+
+EP侧测试log:
+
+.. code:: text
+
+        root@hobot:~# export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_1.json
+        root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 0 -p 1 -l 2 -v
+        chipID: 0
+        Send/Recv Count: 2
+        Verify: 1
+        userBuffSize: 0
+        pubList: 1
+        subList:
+        [INFO][publisher.c:88] [P1] inner buf va:0xffff90370000, pa:43cc00000, size:200000
+
+测试中EP向RC传输了2包数据，执行结果无异常log输出且返回值为0则表示数据传输成功。
+
+两个设备之间双向数据传输
+************************
+
+RC侧测试log:
+
+.. code:: text
+
+        root@hobot:~# export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_0.json
+        root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 1 -s 1 -p 2 -l 2 -v
+        chipID: 1
+        Send/Recv Count: 2
+        Verify: 1
+        userBuffSize: 0
+        pubList: 2
+        subList: 1
+        [INFO][subscriber.c:121] [S1] inner buf va:0xffff822d0000, pa:475400000, size:200000
+        [INFO][publisher.c:88] [P2] inner buf va:0xffff820d0000, pa:475e00000, size:200000
+
+EP侧测试log:
+
+.. code:: text
+
+        root@hobot:~# export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_1.json
+        root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 0 -s 2 -p 1 -l 2 -v
+        chipID: 0
+        Send/Recv Count: 2
+        Verify: 1
+        userBuffSize: 0
+        pubList: 1
+        subList: 2
+        [INFO][subscriber.c:121] [S2] inner buf va:0xffff90570000, pa:43b000000, size:200000
+        [INFO][publisher.c:88] [P1] inner buf va:0xffff90370000, pa:43cc00000, size:200000
+
+测试中EP和RC各自向对端传输了2包数据，执行结果无异常log输出且返回值为0则表示数据传输成功。
+
+两个设备之间数据带宽测试
+**************************
+
+EP发送，RC接收场景
+
+RC侧测试log：
+
+.. code:: text
+
+        root@hobot:~# export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_0.json
+        root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 1 -s 1,2,3 -l -1 -t
+        chipID: 1
+        Send/Recv Count: -1
+        Verify: 0
+        userBuffSize: 0
+        pubList: 
+        subList: 1,2,3
+        [INFO][subscriber.c:121] [S1] inner buf va:0xffff98240000, pa:475e00000, size:200000
+        [INFO][subscriber.c:121] [S2] inner buf va:0xffff98020000, pa:477c00000, size:200000
+        [INFO][subscriber.c:121] [S3] inner buf va:0xffff925d0000, pa:475400000, size:200000
+        [Chip1] Send count:0, speed:0 MB/s
+        [Chip1] Recv count:0, speed:0 MB/s
+        [Chip1] Send count:0, speed:0 MB/s
+        [Chip1] Recv count:1453, speed:1454 MB/s
+        [Chip1] Send count:0, speed:0 MB/s
+        [Chip1] Recv count:4585, speed:3132 MB/s
+        [Chip1] Send count:0, speed:0 MB/s
+        [Chip1] Recv count:7718, speed:3133 MB/s
+        [Chip1] Send count:0, speed:0 MB/s
+        [Chip1] Recv count:10854, speed:3136 MB/s
+
+EP侧测试log：
+
+.. code:: text
+
+        root@hobot:~# export HB_PCIE_HL_CONFIG_FILE=/usr/hobot/etc/J6_pcie/chip_1.json
+        root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/pcie_sample/bin/libhbpciehl_sample -c 0 -p 1,2,3 -l -1 -t
+        chipID: 0
+        Send/Recv Count: -1
+        Verify: 0
+        userBuffSize: 0
+        pubList: 1 2 3
+        subList:
+        [INFO][publisher.c:88] [P2] inner buf va:0xffff8c0f0000, pa:43b000000, size:200000
+        [INFO][publisher.c:88] [P3] inner buf va:0xffff875f0000, pa:43cc00000, size:200000
+        [INFO][publisher.c:88] [P1] inner buf va:0xffff873f0000, pa:43da00000, size:200000
+        [Chip0] Send count:3133, speed:3133 MB/s
+        [Chip0] Recv count:0, speed:0 MB/s
+        [Chip0] Send count:6264, speed:3131 MB/s
+        [Chip0] Recv count:0, speed:0 MB/s
+        [Chip0] Send count:9398, speed:3134 MB/s
+        [Chip0] Recv count:0, speed:0 MB/s
+        [Chip0] Send count:12528, speed:3130 MB/s
+        [Chip0] Recv count:0, speed:0 MB/s

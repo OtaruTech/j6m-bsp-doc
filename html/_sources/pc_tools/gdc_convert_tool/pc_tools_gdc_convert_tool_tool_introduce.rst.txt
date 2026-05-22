@@ -1,0 +1,74 @@
+convert_tool工具介绍
+=======================
+
+工具使用命令行传参的方式来执行。目前实现了针对7个不同的场景来生成相应的GDC、STITCH配置文件。
+
+-  APA场景
+
+-  旋转场景（Rotate）
+
+-  去畸变场景（Undistort）
+
+-  俯视矫正变换场景（Transform）
+
+-  裁剪场景（Crop）
+
+-  模糊场景（Blur）
+
+-  圆柱变换场景（Cylinder）
+
+工具参数说明
+---------------
+
+-  -m
+
+..
+
+   用(0~6)来代表不同的场景
+
+-  -i
+
+..
+
+   用于指定场景配置文件目录
+
+-  -o
+
+..
+
+   用于指定输出文件目录(默认为output目录)
+
+工具包构成
+-----------------------
+工具包含PC部分和板端两个部分。
+
+- PC端工具：
+
+|image1|
+
+- 板端工具：
+
+|image2|
+
+其中configs目录包含7个场景的子目录，如下图所示：
+
+|image3|
+
+工具执行流程
+---------------
+
+| 根据场景的不同使用PC端工具生成相关场景的GDC配置文件或者STITCH配置文件，将相关配置文件通过scp复制到板端工具的configs目录相关场景的目录下，通过执行板端程序example来测试相关配置文件的执行效果。
+| 例：
+
+.. code:: none
+
+    1. PC端执行：
+    convert_tool.exe -m 0 -i configs\apa
+    2. 复制输出到output目录的内容到板端工具的configs/apa目录下
+    scp -r output\* root@xx.xx.xx.xx:/userdata/example/configs/apa/
+    3. ssh到板端执行板端工具
+    ./example -m 0 -i configs/apa
+
+.. |image1| image:: ./media/image1.png
+.. |image2| image:: ./media/image2.png
+.. |image3| image:: ./media/image3.png

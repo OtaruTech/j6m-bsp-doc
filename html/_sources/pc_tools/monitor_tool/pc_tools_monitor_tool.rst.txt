@@ -1,0 +1,59 @@
+监控基本介绍
+===================
+
+工具获取
+-----------
+
+请联系地平线销服人员获取工具包。监控工具在windows_ui目录下。
+
+应用场景
+-----------
+
+监控工具可以展示一段时间内的CPU、BPU、MEM占用率的曲线，方便用户观察趋势。
+
+基本操作介绍
+---------------
+
+监控工具支持windows10 64位及以上版本。
+
+用户以压缩包的形式下载到工程文件，需要在对应平台内解压。
+
+解压J6工具集对应文件后，打开文件：
+
+windows平台：双击navigation.exe文件打开，导航栏左侧选择监控工具。
+
+使用介绍
+===================
+
+板端
+---------------
+
+板端需要开启server
+
+.. code:: shell
+
+	root@hobot:~# hb_monitor -c /usr/hobot/etc/hobot-monitor/monitor.json
+
+PC端
+---------------
+
+1. 配置板端IP
+
+.. image:: ./media/monitor_1.png
+
+2. 配置刷新时间以及抓取时间
+
+.. image:: ./media/monitor_2.png
+
+3. 设置日志的存储文件目录
+
+.. image:: ./media/monitor_3.png
+
+4. 设置CPU、BPU、MEM是否抓取
+
+.. image:: ./media/monitor_4.png
+
+5. 结果展示
+
+.. image:: ./media/monitor_5.png
+

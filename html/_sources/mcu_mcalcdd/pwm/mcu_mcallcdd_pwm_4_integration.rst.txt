@@ -1,0 +1,398 @@
+集成指导
+=====================================================================
+
+配置
+---------------------------------------------------------------------
+
+**概要**
+
+EB可以给J6E最多配置12个独立通道pwm，每个通道可以设置周期，占空比，极性，波形对齐方式，中断边沿，中断通知，dma输出，dma完成中断通知，以及同步输出的功能。
+
+
+**容器**
+
+主要有以下几个大容器
+
+   CommonPublishedInformation
+
+   PwmGeneral
+
+   PwmConfigurationOfOptApiServices
+
+   PwmChannelConfigSet
+
+|image1|
+
+**容器 CommonPublishedInformation**
+
+主要显示一些Pwm模块公共的信息:
+
+- ArReleaseMajorVersion
+- ArReleaseMinorVersion
+- ArReleaseRevisionVersion
+- ModuleId
+- SwMajorVersion
+- SwMinorVersion
+- SwPatchVersion
+- VendorId
+
+|image2|
+
+|image3|
+
+**容器 PwmGeneral**
+
+Pwm一些特性的支持
+
+|image4|
+
+|image5|
+
+**容器 PwmConfigurationOfOptApiServices**
+
+Pwm模块API的一些开关
+
+   PwmSetDutyCycle
+
+   PwmGetOutputState
+
+   PwmGetChannelStateApi
+
+   PwmSetOutputToIdle
+
+   PwmSetPeriodAndDuty
+
+   PwmVersionInfoApi
+
+   PwmDeInitApi
+
+|image6|
+
+|image7|
+
+**容器 PwmChannelConfigSet**
+
+包含Pwm 所有驱动通道配置
+
+包含2个子容器
+
+PwmChannel
+
+   Pwm逻辑通道的配置
+
+PwmModule
+
+   Pwm硬件层相关的配置
+
+|image8|
+
+**容器 PwmChannel**
+
+独立配置每个Pwm通道的列表
+
+包含多个参数:
+
+   Channel ID (0 -> 11)
+
+Pwm的逻辑通道(0 -> 11)
+
+PwmHwChannels
+
+   Pwm逻辑通道对应的底层硬件通道配置，这是个引用节点
+
+|image9|
+
+|image10|
+
+**容器 PwmModule**
+
+配置Pwm 硬件Ip的列表
+
+   包含2个子容器
+
+Pwm Module Id
+
+   Pwm硬件ip的id
+
+Pwm Hardware instance init mode
+
+   Pwm硬件ip的的模式：
+
+      正常模式PWM_LLD_MODE_NORMAL
+
+      同步模式PWM_LLD_MODE_SYNC
+
+PwmHwChannels
+
+   硬件pwm通道列表
+
+PwmSyncModeCfg
+
+   硬件pwm的同步模式配置
+
+|image11|
+
+|image12|
+
+**容器 PwmHwChannels**
+
+主要包含下列参数配置
+
+Pwm Hardware Channel Id
+
+   硬件pwm通道索引
+
+Channel Clock Div Ratio (0 -> 15)
+
+   通道时钟分频系数
+
+Channel Polarity
+
+   Pwm极性
+
+Channel Period (0 -> 4294967295)
+
+   Pwm 周期
+
+Channel Edge Mode
+
+   中断或者dma触发边沿类型
+
+Channel Duty Cycle (0 -> 4294967295)
+
+   pwm占空比
+
+Channel Align Mode
+
+   波形的对齐方式，边沿对齐和中间对齐
+
+Clear Mode
+
+   清除模式
+
+Channel Triger Width (0 -> 15)
+
+   adc触发脉冲的宽度
+
+Channel Interrupt Notification Enable
+
+   中断通知函数使能
+
+Interrupt Notifction Callback function
+
+   中断通知函数的名称
+
+Channel Dma complete Notification Enable
+
+   dma传输完成通知使能
+
+Dma Cmplt Callback function
+
+   dma传输完成通知函数名称
+
+|image13|
+
+|image14|
+
+**容器 PwmSyncModeCfg**
+
+主要包含下列参数配置
+
+Pwm sync mode
+
+同步模式选择：
+
+   PWM_LLD_SYNCMODE_DISABLE 禁用同步模式
+
+   PWM_LLD_SYNCMODE_LOCAL0 0-5同步
+
+   PWM_LLD_SYNCMODE_LOCAL1 6-11同步
+
+   PWM_LLD_SYNCMODE_GLOBAL 12通道模式
+
+Channel Align Mode
+
+   对齐方式
+
+Polarity
+
+   极性设置
+
+Channel Clock Div Ratio (0 -> 15)
+
+   时钟分频系数
+
+Config Lock Mode
+
+   锁定模式
+
+Default Period (0 -> 65534)
+
+   默认周期
+
+|image15|
+
+|image16|
+
+
+初始化和调度
+---------------------------------------------------------------------
+TO/DO
+
+时序图
+---------------------------------------------------------------------
+
+**Initialization**
+
+|image17|
+
+**De-initialization**
+
+|image18|
+
+**Setting the duty cycle**
+
+|image19|
+
+**Setting the period and the duty**
+
+|image20|
+
+**Setting the PWM output to idle**
+
+|image21|
+
+**Getting the PWM Output state**
+
+|image22|
+
+**Using the PWM notifications**
+
+|image23|
+
+
+Memmap
+---------------------------------------------------------------------
++---------------------------------------+---------------+-------------------------+
+| **Section name**                      | **Type of     | **Description**         |
+|                                       | section**     |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | Start of Memory Section |
+| Pwm_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data         |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | End of Memory Section   |
+| Pwm_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data         |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+| Pwm_START_SEC_CODE                    | Code          | Start of memory Section |
+|                                       |               | for Code                |
++---------------------------------------+---------------+-------------------------+
+| Pwm_STOP_SEC_CODE                     | Code          | End of memory Section   |
+|                                       |               | for Code                |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| Pwm_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with zero   |
+|                                       |               | after every reset.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| Pwm_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | Start of Memory Section |
+| Pwm_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data       |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | End of Memory Section   |
+| Pwm_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data       |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| Pwm_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with        |
+|                                       |               | certain values after    |
+|                                       |               | every reset.            |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| Pwm_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
++---------------------------------------+---------------+-------------------------+
+
+多核支持
+---------------------------------------------------------------------
+None
+
+其它
+---------------------------------------------------------------------
+None
+
+
+.. |image1| image:: media/image1.png
+   :width: 4.72917in
+   :height: 1.51042in
+.. |image2| image:: media/image2.png
+   :width: 4.59375in
+   :height: 2.34375in
+.. |image3| image:: media/image3.png
+   :width: 5.75in
+   :height: 4.34375in
+.. |image4| image:: media/image4.png
+   :width: 4.28125in
+   :height: 2.47917in
+.. |image5| image:: media/image5.png
+   :width: 5.75in
+   :height: 1.5625in
+.. |image6| image:: media/image6.png
+   :width: 4.17708in
+   :height: 1.89583in
+.. |image7| image:: media/image7.png
+   :width: 5.75in
+   :height: 1.97917in
+.. |image8| image:: media/image8.png
+   :width: 5.75in
+   :height: 1.625in
+.. |image9| image:: media/image9.png
+   :width: 5.75in
+   :height: 1.21875in
+.. |image10| image:: media/image10.png
+   :width: 5.75in
+   :height: 2.01042in
+.. |image11| image:: media/image11.png
+   :width: 4.72917in
+   :height: 2.21875in
+.. |image12| image:: media/image12.png
+   :width: 5.75in
+   :height: 4.33333in
+.. |image13| image:: media/image13.png
+   :width: 4.26042in
+   :height: 4.23958in
+.. |image14| image:: media/image14.png
+   :width: 5.75in
+   :height: 4.5625in
+.. |image15| image:: media/image15.png
+   :width: 4.52083in
+   :height: 1.86458in
+.. |image16| image:: media/image16.png
+   :width: 5.75in
+   :height: 2.46875in
+.. |image17| image:: media/image17.png
+   :width: 4.75in
+   :height: 3.96875in
+.. |image18| image:: media/image18.png
+   :width: 5.75in
+   :height: 3.61458in
+.. |image19| image:: media/image19.png
+   :width: 5.75in
+   :height: 3.59375in
+.. |image20| image:: media/image20.png
+   :width: 5.75in
+   :height: 3.9375in
+.. |image21| image:: media/image21.png
+   :width: 5.75in
+   :height: 4.21875in
+.. |image22| image:: media/image22.png
+   :width: 5.75in
+   :height: 3.53125in
+.. |image23| image:: media/image23.png
+   :width: 5.75in
+   :height: 3.22917in
+

@@ -1,0 +1,354 @@
+J6X安全存储方案使用手册
+===========================
+
+引言
+-------------
+
+简言
+~~~~~~~~~~~~~
+
+本文主要介绍J6X安全存储方案的使用方法，主要涉及Acore侧基于rpmb和mcu侧基于keyimage的安全存储方案的整体介绍，着重介绍该方案如何在客户的方案里进行适配，包括接口库使用、密钥更新替换等。
+
+术语约束
+~~~~~~~~~~~~~~~~~
+
+========================= =================================================
+ 术语/缩写(Term/Acronym)    定义 & 缩写术语(Definition & Abbreviated Terms)
+========================= =================================================
+ TEE                       Trust Execution Environment
+ REE                       Rich Execution Environment
+ HSM                       Hardware Security Module
+ EL0                       Exception Level 0
+ SMC                       Secure Monitor Call
+ CA                        Client Application
+ TA                        Trusted Application
+ PTA                       Pseudo Trusted Application
+ AES                       Advanced Encryption Standard
+ TRNG                      True Random Number Generator
+ ECB                       Electronic Codebook Book
+ CBC                       Cipher Block Chaining
+ CTR                       Counter
+ CFB                       Cipher Feedback
+ OFB                       Output Feedback
+ GCM                       Galois/Counter Mode
+ PKCS                      The Public-Key Cryptography Standards
+ AEAD                      Authenticated Encryption with Associated Data
+ ECC                       Elliptic Curve Cryptography
+========================= =================================================
+
+方案描述
+----------------
+
+J6X 信息安全整体架构
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+|image0|
+
+Acore在REE中提供安全存储的对外库，客户可以直接使用安全存储、加解密等信息安全相关接口。
+
+Acore在SEL0提供安全存储的TA，客户可不需要二次开发；客户也可以定制自己的TA，完成自身定制化功能。
+
+MCU侧支持AutoSar标准接口。
+
+MCU侧通过keyimage进行安全存储，keyimage暂时只能通过ota升级，不支持MCU运行过程中动态存储、更新密钥。
+
+Acore安全存储方案
+--------------------------
+
+整体方案
+~~~~~~~~~~~~~~~~~
+
+J6X
+Acore安全存储方案，通过libsecure_storage库对外提供API，完成密钥注入、导出、生成等功能。密钥明文保存在hsm或optee里，用户可通过openssl接口，以keyid方式使用密钥进行密码学相关运算。
+
+|image1|
+
+详解：
+
+========================= =========================================== ================================= =================================================
+ 模块名                     作用                                         描述                             使用方法
+========================= =========================================== ================================= =================================================
+ libsecure_storage         安全存储对外接口                                密钥生成、销毁、导入、导出等        用户可以直接参考api介绍文档进行使用
+ openssl                   密码学算法对外接口                            aes/sm4/rsa/ecc等                   用户可以直接参考api介绍文档进行使用
+ libhb_crypto              密码学算法对外接口(openssl不支持)              sm9/ecies/gmac                      用户可以直接参考api介绍文档进行使用
+ hb_secure_save TA         安全存储TA，包含定制化功能。                     用户定制业务的TA                  用户可以直接使用，也可以在此基础增加自己的定制业务
+ hb_secure_storage TA       安全存储TA，提供基本的文件读、写等操作          安全存储文件系统基本操作              用户可直接使用，一般不需要修改
+ Keymanager pta                                                         密钥管理pta，不对外开放              用户不需要修改
+ Keymanager driver                                                      Optee kernel代码，不对外开放          用户不需要修改
+ Crypto driver                                                          Optee kernel代码，不对外开放         用户不需要修改
+========================= =========================================== ================================= =================================================
+
+举例说明：
+
+密钥存储过程：通过hb_secure_save
+TA对密钥进行解密、验签等操作，通过后，再将密钥通过hb_secure_storage
+TA存储到rpmb，用户了解即可，安全存储api内部已经实现该过程。
+
+密钥导入过程：J6X开机后通过hb_secure_storage TA从rpmb读取密钥，通过
+hb_secure_save TA
+将密钥注入到hsm，并返回keyid，用户了解即可，安全存储api内部已经实现该过程。
+
+hb_secure_save TA
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+hb_secure_save
+TA中实现的密钥注入流程，用户可以根据自身业务需求，灵活定制
+hb_secure_save TA。
+
+|image2|
+
+详解：
+
+===================== ================ ====================================================================================== ====================
+ 密钥                     密钥类型                                     密钥作用                                                     来源
+===================== ================ ====================================================================================== ====================
+ root_pub_key            RSA2048          根公钥：负责验签二级公钥servicePub                                                      TA代码中定义
+ security_pri_key       RSA4096           解密二级kek (encryptedAeskey) 的密钥，二级公钥验签二级kek(AesKey)明文签名(sha256)         KeyImage中定义
+ Cloud_Rsa_Pub           RSA2048           加密Reset_Aes_Key                                                                    TA代码中定义
+ servicePub&sig          RSA              二级公钥，验签外部注入密钥的密钥                                                         外部注入
+ encryptedAeskek         AES              二级kek，解密外部注入密钥的密钥                                                          外部注入
+ encryptedAeskey        AES               外部注入的密钥，经过二级kek加密                                                          外部注入
+===================== ================ ====================================================================================== ====================
+
+OPTEE安全存储方案
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+使用说明：J6X直接使用开源Optee的安全存储方案，用户了解即可，不需要二次开发。
+
+|image3|
+
+密文密钥与一机一密
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+使用说明：如果用户使用地平线方案，这部分了解即可，不需要二次开发。
+
+为了确保密钥的唯一性与安全性，通常在实际的产品中不会使用明文形式的密钥，会有泄漏的风险。在产品量产时，一般会利用HSM模块结合芯片唯一的chip
+id等信息派生出一个密钥，在产线上将其烧写到emmc
+rpmb分区中。该种方式生成的密钥如下特性：
+
+一机一密：key本身是hsm 通过HUK（Hardware Unique Key）结合chip
+id等信息派生而成，保证每颗芯片都有不同的密钥。
+
+密文性：在芯片host端本身不存储该派生密钥，而是在使用时再次由hsm派生出来。这样可以保证外部攻击者无法直接获取到该密钥信息。
+
+|image4|
+
+密钥更新
+~~~~~~~~~~~~~~~~
+
+用户可以替换如下密钥
+
+==================== ============ ============================================================================================ ================================
+  密钥                 密钥类型              密钥作用                                                                                    来源
+==================== ============ ============================================================================================ ================================
+ root_pub_key          RSA2048        根公钥：负责验签二级公钥servicePub                                                                  TA代码中定义
+ security_pri_key     RSA4096        解密二级kek (encryptedAeskey) 的密钥，二级公钥验签二级kek(AesKey)明文签名(sha256)                       KeyImage中定义
+ Cloud_Rsa_Pub        RSA2048        加密Reset_Aes_Key                                                                                    TA代码中定义
+ servicePub&sig       RSA            二级公钥，验签外部注入密钥的密钥                                                                       外部注入
+ encryptedAeskek      AES            二级kek，解密外部注入密钥的密钥                                                                        外部注入
+ encryptedAeskey      AES            外部注入的密钥，经过二级kek加密                                                                       外部注入
+==================== ============ ============================================================================================ ================================
+
+安全存储API
+~~~~~~~~~~~~~~~~~~~~~~
+
+libsecure_storage库接口
+**********************************
+
+详见：J6X平台底层软件接口手册 :ref:`SecureStorage API <securestorage_api>`
+
+KeyImage
+-----------------
+
+定义
+~~~~~~~~~~~~~~~
+
+J6X flash分区中，专门划分出keyimage分区，用于保存用户密钥，
+当前keyimage中包含如下密钥。
+
+===== =========== ================ =============== ================= ========================================================
+ NO.   所属          KeyType         KeySize(bit)    业务范围           功能描述
+===== =========== ================ =============== ================= ========================================================
+ 1     KeyImage    SM4              128             secureboot        secureboot过程hsm使用该密钥对sbl镜像进行解密认证(sm4-gcm)
+ 2     KeyImage    AES              256             NA                暂未使用
+ 3     KeyImage    AES              256             BPU                 解密bpu镜像，暂未使用。
+ 4     KeyImage    ecdsa-p256证书   ecdsa-p256      Secure debug       Secure debug使用，若无需求，可以忽略
+ 5     KeyImage    ecdsa-p256公钥   ecdsa-p256      secureboot         secureboot过程sbl使用该密钥对下一级镜像进行验签。
+ 6     KeyImage    ecdsa-p256       256             NA                 暂未使用
+ 7     KeyImage    RSA4096私钥      4096            secure storage     兼容J5 客户需求；解密导入的加密的客户root key；Acore私钥
+ 8     KeyImage    ecdsa-p256       256             NA                 暂未使用
+ 9     KeyImage    AES256           256             TA密文加载          加密TA的密钥，用户如果不需要加密TA，可以忽略。
+===== =========== ================ =============== ================= ========================================================
+
+如上keyimage中的密钥保存在sdk软件包的build_tools工具目录。
+
+|image5|
+
+打包
+~~~~~~~~~~~~~~
+
+地平线发布的sdk中，有打包keyimage的DEMO。
+
+|image6|
+
+软件包介绍
+*********************
+
+keyimage.bin.header
+++++++++++++++++++++++++++++++++++
+
+keyimage.bin头部信息，可以通过build_tools中json文件进行配置，一般情况，客户直接使用默认配置即可。
+
+keyimage_tool编译过程自动生成。
+
+============== ================== ========================= ==========
+Address offset Size(bytes)        Name                      value
+============== ================== ========================= ==========
+C0h            4                  Magic                     0x51525354
+C4h            4                  Key Count                 8
+C8h            4                  KeyMaterial Header Offset E0h
+CCh            4                  KeyMaterial Header Len    32
+D0h            16                 Reserve                   0
+Total          32                                           
+E0h            KeyMaterial Header                           
+============== ================== ========================= ==========
+
+keymaterial.header
++++++++++++++++++++++++++++++++++
+
+keyimage.bin头部信息，可以通过build_tools中json文件进行配置，一般情况，客户直接使用默认配置即可。
+
+keyimage_tool编译过程自动生成。
+
+============== =========== ============ =======================
+Address offset Size(bytes) Name         value
+============== =========== ============ =======================
+E0h            4           KeyNo        1,2,3
+E4h            4           KeyVersion   0
+E8h            1           KeyType      Hsm_KeyType
+E9h            1           CurveType    Hsm_EccCurveType
+Eah            2           KeyBitLen    KeyBitLen
+Ech            2           KeyElmLen[0] RSA_N/ECC_PUB/Symmetric
+EEh            2           KeyElmLen[1] RSA_E/ECC_PRIV
+F0h            2           KeyElmLen[2] RSA_P/Q/DP/DQ/QINV
+F2h            2           KeyUsage     Hsm_KeyUsageType
+F4h            2           KeyFlags     Hsm_KeyFlagType
+F6h            2           KeyOwner     Hsm_CoreTypeType
+F8h            8           Reserve      0
+Total          32                       
+100h           KeyMaterial              
+============== =========== ============ =======================
+
+keyimage.img.header
++++++++++++++++++++++++++++++++++++
+
+使用地平线sdk编译系统可以直接生成，不需要改动。
+
+keyimage.img加密
+++++++++++++++++++++++++++++++
+
+keyimage.img输出镜像是经过ktk加密的密文(SM4-GCM算法)，ktk见 第4.2.3.3
+ktk管理 章节介绍。
+
+注意：keyimage加密是打包过程中自动完成的，不需要客户修改，但是需要客户管理ktk密钥。
+
+客户需要用自己的密钥替换sdk包中的ktk密钥。
+
+客户需要将ktk密钥烧录到对应customer efuse bank。
+
+注意：ktk密钥类型选择SM4或者AES需要烧录efuse控制bit，这个efuse是在地平线产线烧录，需要客户提前确定好，同步到地平线，默认选择sm4算法。
+
+密钥更新
+********************
+
+密钥替换
+++++++++++++++++++++++++
+
+用户在build软件包过程，可以直接替换keyimage_tools中所述密钥文件。
+
++---------------------------------------------------------------------+
+| 举例：替换secure_storage TA安全存储的私钥。                         |
+| 用户将自己的密钥文件替换掉如下密钥文件即可：                        |
+| build_tools/hob                                                     |
+| ot_tools/keyimage_tools/rsa/RSA_4096_priv_for_securestorageTest.pem |
++---------------------------------------------------------------------+
+
+如果用户需要新增密钥，可以通过修改key_image_oscca.json文件实现，如sbl加密密钥的描述：
+
+|image8|
+
+ktk管理
+++++++++++++++++++++
+
+ktk定义 : Customer keyimage transport key。
+
+ktk作用：因为keyimage.img包中保存的是用户密钥，所有需要对其进行机密性保护。
+J6X keyimage方案使用ktk对软件包中的keyimage.img 进行机密性保护。
+
+ktk烧录：需要用户在efuse(bank73-bank76)烧录一把128bit的对称密钥，地平线提供ProvisionTool工具进行efuse烧录，后续会提供ProvisionTool使用说明。
+
+|image9|
+
+sdk包中的ktk密钥替换。
+
+替换路径：build_tools/hobot_tools/keys/header_keyimage_sm4.key
+
+打包命令
+********************
+
+密钥替换完成后，可以在图示目录中使用如下步骤重新打包：
+
+|image10|
+
+编译keyimage.bin。
+
+编译命令./key_image.sh key_image_oscca.json
+
+生成镜像：keyimage.bin
+
+用新生成的keyimage.bin替换 hbbin/keyimage/keyimage.bin文件。
+
+重新打包J6X镜像，即可生成keyimage.img
+
+升级
+~~~~~~~~~~~~~
+
+Keyimage升级介绍，这部分了解即可，用户可以直接复用地平线方案，不需要修改软件，只需替换4.2.2节所涉及的密钥。
+
+值得注意的是，产线第一次裸板升级，需要使用地平线提供的ProvisionTool工具升级keyimage及ktk，之后可以使用Ota升级。
+
+|image11|
+
+.. |image0| image:: media/image1.png
+   :width: 5.48in
+   :height: 2.56in
+.. |image1| image:: media/image2.png
+   :width: 5.75in
+   :height: 5.05208in
+.. |image2| image:: media/image3.png
+   :width: 7.86in
+   :height: 3.2in
+.. |image3| image:: media/image4.png
+   :width: 5.75in
+   :height: 3.625in
+.. |image4| image:: media/image5.png
+   :width: 5.75in
+   :height: 1.82292in
+.. |image5| image:: media/image6.png
+   :width: 4.03125in
+   :height: 1.96875in
+.. |image6| image:: media/image7.png
+   :width: 5.75in
+   :height: 2.45833in
+.. |image8| image:: media/image9.png
+   :width: 5.75in
+   :height: 3.45833in
+.. |image9| image:: media/image10.png
+   :width: 5.75in
+   :height: 2.70833in
+.. |image10| image:: media/image6.png
+   :width: 4.03125in
+   :height: 1.96875in
+.. |image11| image:: media/image11.png
+   :width: 5.75in
+   :height: 3.125in

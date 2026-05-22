@@ -1,0 +1,1347 @@
+MCU代码编译指南
+===============
+
+基础信息
+---------
+
+1. MCU编译工具链目前仅支持GreenHills工具链，目前地平线内部使用测试过2021.01.04及2022.01.04版本；原则上支持ARMV8-R Cortex-R52的Greenhills版本均可使用；
+2. MCAL开发遵循AUTOSAR 4.4标准；
+3. MCU核为ARM R52+，可以用ARM R52 technical reference manual文档作为参考，请至ARM官网查询；
+4. 关于MCU域的其他模块资料，可咨询地平线对接人员获取；
+
+MCU编译环境安装说明
+-------------------
+   
+1. 如果是在windows环境：
+
+	请先安装Python2.7及pip，这部分请根据自己的PC系统参考网上相关说明；
+   
+	再安装scons，执行如下命令：
+   
+	.. code:: bash
+
+		python -m pip install pywin32
+
+		python -m pip install wheels
+
+		python -m pip install scons=3.0.0
+
+	同时请保证将工具链路径也在环境变量中导出：
+
+		.. image:: ./media/windows_env.png
+
+2. 如果是在ubuntu系统上，请保证ubuntu上有python3.x版本，然后执行如下命令：
+
+	.. code:: bash
+
+		sudo apt install scons
+
+	同时请保证将工具链路径也在环境变量中导出：
+
+	.. code:: bash
+
+		export GHS_PATH="工具链路径"
+
+3. 如果 **拿到地平线的源码** ，即可通过scons进行MCU镜像编译和生成：
+
+        * 编译product（product镜像是指完整的AUTOSAR产品镜像，需要您根据自己的工程场景自行补充BSW/RTE/SWC等相关源码）
+
+        .. code:: bash
+
+               # 进入Build/Autosar目录
+               python build_autosar.py product_matrix_A # 硬件板或者项目名，比如这个的product_matrix_A表示地平线Matrix板
+
+        * 编译lite的ETAS镜像版本（假如您已有RTA-OS源码）
+
+        .. code:: bash
+
+               # 进入Build/Autosar目录
+               python build_lite.py matrix_A # 硬件板或者项目名，比如这个的matrix_A表示地平线Matrix板
+
+        * 编译lite的FreeRtos镜像版本
+
+        .. code:: bash
+
+               # 进入Build/FreeRtos目录
+               python build_freertos.py matrix_A # 硬件板或者项目名，比如这个的matrix_A表示地平线Matrix板
+
+4. 如果拿到的是非scons构建环境的SDK，那么SDK目录中一般会有 `build`，该目录下会有 `build.bat` ，运行它即可：
+
+	.. image:: ./media/other_sdk.png
+
+5. 生成成功会有类似如下的打印：
+
+	.. image:: ./media/build_success.png
+
+.. note::
+
+	生成的代码一般在源码包的output路径，或者在build/output路径下。
+
+MCU编译及集成说明
+-------------------
+
+.. attention::
+
+	下面的代码目录可能会因为不同的SDK路径有所不同。同时因为Autosar的部分(包括OS和中间件)会有授权等原因，请咨询相关对接人员确定。
+
+	下面的目录说明仅供参考，用于理解功能划分。
+
+.. code:: bash
+
+	MCU
+	├── Autosar              # Autosar 中间件部分
+	├── BootLoader           # SBL相关代码
+	├── Build                # Build系统，包含编译/链接脚本
+	├── Config               # 针对各种不同board的McalCdd模块配置
+	├── Library              # Power管理相关闭源库
+	├── McalCdd              # 各种模块驱动代码
+	├── Os                   # 各种OS的源码，针对不同板子配置生成不同OS源码
+	├── output               # 编译/链接生成文件的所在目录
+	├── Platform             # 平台配置相关，比如基础数据定义，各个模块的Memmap配置
+	|   ├── Compiler         # 平台配置和编译器相关的定义
+	|   ├── Memmap           # 模块的memmap配置
+	|   ├── Schm             # 模块驱动中可能涉及到exclusive区域定义，可能需要客户选择填充
+	├── qualitytest          # 包括OS和McalCdd模块的测试代码
+	├── SafetyLib            # Fchm相关代码
+	├── Service              # 包含Log/Shell等服务类功能的源码
+	├── Target               # 目录名称可能Target_xxx，xxx通常是board，这里在OS上跑的应用代码及适配代码
+	└── Tools                # 工具类目录，比如MCU调试用的劳德巴赫脚本
+
+
+当拿到SDK后用户需要集成自己的功能，通常会遵循如下大致步骤：
+
+1. 修改 `Build` 目录下脚本中的工具链路径为自身环境中的路径：
+
+	- 如果拿到的是基于scons构建工具的包，设置 `GHS_PATH` 这个环境变量即可；
+	- 如果拿到的是其他形式的包，通常会在Build下附带build.bat文件，设置这个文件中工具链对应路径即可；
+
+2. 如果想替换Os，请修改Build下：
+
+	- SConstruct文件中指定OS相关目录；
+	- 如果是其他形式包，通常可以在build.bat替换os代码指定路径；
+
+3. 如果用到了McalCdd相关模块，需要根据实际板子的情况，修改Config下对应模块的PBcfg等文件。比如使用了哪个Uart、波特率是多少等。如果有不确定，可以提供硬件相关信息后咨询地平线对接人员。
+
+4. 一些McalCdd模块会有临界区配置要求，请在 `Platform/Schm` 路径下找到对应模块的文件，在其中添加实现。比如在多个核上都使用Adc，那么Adc的临界区通常需要使用spinlock；如果只有单核上使用Adc并且只有一个task使用，那么Adc的临界区实现就可以留空。总之，要根据自己的集成情况，确认临界区代码应该用什么实现方式。
+
+	.. image:: ./media/schm_example.png
+
+5. 同理如果使用的McalCdd模块中，比如全局的变量/代码等，想根据自身项目的情况安排在不同镜像区域，那么可以修改 `Platform/Memmap` 下对应模块的memmap配置。比如改模块代码所在section，可以改：
+
+	.. image:: ./media/memmap_example.png
+
+6. 如果是Autosar os，通常配置生成os之后，task/中断/callback等需要用户填充代码实现。这一部分逻辑我们通常放在 `Target` 目录，如下是一个典型的文件及其功能：
+
+	.. code:: bash
+
+		.
+		├── HorizonCbk.c		# 需要填充的os callback函数
+		├── HorizonHook.c		# 需要填充的os Hook函数
+		├── HorizonISR.c		# 需要填充的中断处理实现
+		├── HorizonTask.c		# 需要填充任务处理实现
+		├── main.c				# SoC相关配置逻辑，通常在此函数中启动OS
+		├── startup.s			# 基于J6X MCU的启动代码，保护对R52 MPU/栈指针等的初始化
+		├── Target.c			# J6X上与SoC相关的设置，其函数通常由main.c在启动OS之前调用
+		└── Target.h
+
+	更多与MCU启动相关的细节，可以参考 :ref:`最小系统开发 <MCU最小系统开发>` 章节。
+
+
+.. _MCU镜像烧写指南:
+
+MCU镜像烧写指南
+===============
+
+整体的镜像烧写流程(包括main域镜像)可以参考 :doc:`镜像烧写工具使用 <../../j6_dvb_user/j6_dvb_user_image_burning>` 。
+
+本小节更关注MCU的镜像烧写，提供MCU镜像快速烧写方法以及空片烧写/救砖方法。
+
+软件工具包括dfu工具与fastboot工具。fastboot工具可以用来做uboot+fastboot的重量级刷机，也可以刷Acore相关镜像，但是需要预先做打包镜像打包等操作，较为繁琐。
+如果调试或使用仅涉及MCU，推荐dfu工具。它可以用来做轻量级MCU镜像刷机，适合只刷MCU镜像，步骤简单。
+
+.. attention::
+
+	如下的下载形式都是non-secure烧写方式，如果板子是需要secure烧写方式，请咨询地平线相关支持人员
+
+DFU加载MCU镜像(调试常用)
+-------------------------
+
+1. 调整开发板的拨码到USB烧录模式，参考 :doc:`J6X开发板系统软件用户手册 <../../j6_dvb_user/j6_dvb_user_quick_start>` 的 :ref:`拨码设置 <section-8>` 章节；
+
+2. 板子重启之后，确认一下dfu工具是否识别到：
+
+	.. image::  ./media/dfu_list.png
+
+	上图红色中 `name="Device Fireware Upgreade"` 即表示正确识别到；
+
+3. 加载相关镜像并自动运行加载到sram中的MCU镜像：
+
+	.. code:: bash
+
+		# 加载sbl镜像并运行
+		dfu-util -d,3652:6610  -a 0 -D cmd_load_sbl
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D sbl.pkg
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D cmd_exit
+		timeout /T 5
+
+		dfu-util -d,3652:6620  -a 0 -D scp.bin -R
+		timeout /T 5
+
+		# 加载ddr镜像并运行，ddr之后可用
+		dfu-util -d,3652:6620  -a 0 -D ddrc_init_r52.bin -R
+		timeout /T 5
+
+		dfu-util -d,3652:6620  -a 0 -D u-boot-spl.bin -R
+		timeout /T 3
+
+		# 加载MCU镜像到sram并跳转到MCU镜像运行，请将文件改成对应你使用的
+		dfu-util -d,3652:6620  -a 0 -D [你的MCU镜像bin文件] -R
+		timeout /T 3
+
+4. 最后一条命令执行完，MCU这边就能正常跑起来MCU镜像
+
+.. attention::
+
+	这个方式的MCU镜像是加载到sram中，断电或者reset镜像就消失了。重启之后重复上面的过程，可以重新加载MCU镜像并运行。
+
+	通常我们在调试MCU的时候会通过这个方式，效率比较高，更换镜像方便
+
+
+DFU烧写flash中的MCU镜像
+------------------------
+
+该模式利用dfu工具把MCU的bin镜像烧写到flash的指定位置。
+
+烧写MCU.bin依赖 flash.py，在交付物文件夹MCU相关目录下可以找到 flash.py。
+
+1. 调整开发板的拨码到USB烧录模式，参考 :doc:`J6X开发板系统软件用户手册 <../../j6_dvb_user/j6_dvb_user_quick_start>` 的 :ref:`拨码设置 <section-8>` 章节；
+
+2. 板子重启之后，确认一下dfu工具是否识别到：
+
+	.. image::  ./media/dfu_list.png
+
+	上图红色中 `name="Device Fireware Upgreade"` 即表示正确识别到；
+
+3. 下载SBL镜像:
+   
+	.. code:: bash
+
+		# 每执行一条命令都看一下uart的串口是否有Download OK，OK之后再执行其他命令
+		dfu-util -d,3652:6620 -a 0 -D cmd_load_sbl
+		dfu-util -d,3652:6620 -a 0 -D sbl.pkg
+		dfu-util -d,3652:6620 -a 0 -D cmd_exit
+
+	每一次下载成功都会有这个打印：
+
+	.. image:: ./media/download_sbl.png
+
+	下载完后SBL会自动运行起来；
+
+4. 烧写MCU镜像
+   
+	.. code:: bash
+
+		# 注意需要将 J6_MCU_DEBUG.bin放在flash.py同级目录
+		# 将J6_MCU_DEBUG.bin烧写到flash对应MCU镜像位置
+		python flash.py
+
+5. 之后将拨码切换回flash启动，启动加载的就会是新的MCU镜像
+
+空片下载或者救砖
+----------------
+
+1. 调整开发板的拨码到USB烧录模式，参考 :doc:`J6X开发板系统软件用户手册 <../../j6_dvb_user/j6_dvb_user_quick_start>` 的 :ref:`拨码设置 <section-8>` 章节；
+
+2. 板子重启之后，确认一下dfu工具是否识别到：
+
+	.. image::  ./media/dfu_list.png
+
+	上图红色中 `name="Device Fireware Upgreade"` 即表示正确识别到；
+
+3. 此时我们通过usb加载包括MCU镜像、Acore uboot等镜像：
+
+	.. code:: bash
+
+		dfu-util -d,3652:6610  -a 0 -D cmd_load_sbl
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D sbl.pkg
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D cmd_exit
+		timeout /T 5
+		dfu-util -d,3652:6620  -a 0 -D scp.bin -R
+		timeout /T 5
+		dfu-util -d,3652:6620  -a 0 -D ddrc_init_r52.bin -R
+		timeout /T 5
+		dfu-util -d,3652:6620  -a 0 -D u-boot-spl.bin -R
+		timeout /T 3
+		dfu-util -d,3652:6620  -a 0 -D J6_MCU_DEBUG.bin -R
+		timeout /T 3
+
+		# 加载Acore uboot相关镜像
+		dfu-util -d,3652:6625  -a 0 -D Acore_cfg.bin
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 1 -D bl31.bin
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 2 -D optee.bin
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 3 -D uboot.bin -R
+		timeout /T 3
+
+4. 上述流程执行完，从Acore的串口就可以看到uboot启动，在Acore串口 `CTRL+C` 可以进入命令行。
+   
+5. 在Acore串口命令行中输入：
+
+	.. code:: bash
+
+		dcache off
+		fastboot 0
+
+6. 此时Acore会进入fastboot模式，接着找到发布版本中的整镜像包(包含了MCU和Acore镜像)，在img_packages目录中：
+
+	.. image:: ./media/all_flash.png
+
+执行红框的脚本即可自动完整烧写flash镜像。
+
+   
+7. 烧写完成后断电，切换拨码回flash启动模式，然后上电即可正常从flash加载镜像并启动。
+
+MCU调试器使用说明
+=================
+
+如下是在地平线J6X Matrix板上的调试器连接示例：
+
+.. image:: ./media/debugger_connector.png
+
+
+在拿到的源码或者SDK包中，会有一个Tools目录，如下有这三份劳德巴赫脚本：
+
+	.. code:: bash
+
+		Tools
+		├── Lauterbach_Script
+		│   ├── j6e_hsm_auth.cmm
+		│   ├── j6e_attatch_mcu.cmm
+		│   └── j6e_direct_attatch_mcu_master_core.cmm
+
+MCU已经运行起来
+------------------
+
+针对这种情况，调试器连接不能影响当前MCU的运行，需要通过 `j6e_hsm_auth.cmm` 和 `j6e_attatch_mcu.cmm` 两个脚本完成：
+
+1. 先让trace32软件和调试器硬件连上，这一部分不涉及到和J6X MCU的连接：
+
+	.. image:: ./media/debugger_step1.png
+
+2. 运行 `j6e_hsm_auth.cmm` 进行前期准备：
+   
+	.. image:: ./media/debugger_step2.png
+
+	trace32软件状态栏会有如下显示：
+
+	.. image:: ./media/debugger_step3.png
+
+3. 再运行 `j6e_attatch_mcu.cmm` 让调试器和MCU连接：
+   
+	会有如下状态显示：
+
+	.. image:: ./media/debugger_step4.png
+
+	这表示此时调试器已经和MCU连上，接下来就可以正常进行调试了。
+
+4. 一般调试，我们可能会需要人习惯阅读的代码或者符号，可以在调试器窗口输入如下命令：
+   
+	.. code:: bash
+
+		# 表示让调试器只加载elf中的符号表
+		data.load.elf [bin对应的elf] /nocode /noregister
+
+MCU还未运行起来
+--------------------
+
+这种情况，也是可以通过调试器运行脚本直接加载MCU镜像运行，可以不依赖DFU下载镜像，也是一个调试时候的补充手段。
+
+.. attention::
+
+	该方式由于没有运行SBL，MCU一些外设模块可能是未上电的。此方式只适用于调试MCU R52+ core本身相关一些功能，比如OS代码调试这种不依赖外部模块的情况。
+
+1. 先让trace32软件和调试器硬件连上，这一部分不涉及到和J6X MCU的连接：
+
+	.. image:: ./media/debugger_step1.png
+
+2. 运行 `j6e_hsm_auth.cmm` 进行前期准备：
+   
+	.. image:: ./media/debugger_step2.png
+
+	trace32软件状态栏会有如下显示：
+
+	.. image:: ./media/debugger_step3.png
+
+3. 再运行 `j6e_direct_attatch_mcu_master_core.cmm` 直接让MCU进入可运行状态：
+
+	运行该脚本后，调试会有如下显示，表示MCU连接OK：
+
+	.. image:: ./media/debugger_step5.png
+
+4. 此时我们可以直接通过调试加载elf并运行：
+
+	.. code:: bash
+
+		# 在调试器软件窗口输入
+
+		data.load.elf [对应的elf]
+
+5. 接下来用户就可以根据自己的需求调试MCU。
+
+
+.. note::
+
+	当MCU运行起来之后，`j6e_attatch_mcu.cmm` 这个脚本可以随时重新运行，它不会影响MCU本身的运行。这个脚本能够自动识别当前启动的core并连接，从而可以进行多核调试。
+
+MCU运行状态查询
+=================
+
+如果是使用 *地平线发布的镜像版本* ，那么可以利用remoteproc，通过Acore侧查询MCU的运行状态。在Acore Linux系统上，查询节点目录位于： `/sys/class/remoteproc/remoteproc0/` 。
+
+1. 判断MCU各核是否正常：
+
+	.. code:: bash
+	
+		cat alive
+
+	查看各核 counter计数，可得到各核的10ms任务计数，每10ms，计数自增1。连续两次执行 cat alive，如果计数增加，则表示MCU对应的核正常运行。如果计数没有增加，则表示MCU对应的核没有正常工作。
+
+	.. image:: ./media/read_mcu_alive.png
+	
+2. CPU负载：
+   
+	.. code:: bash
+	
+		cat cpuloads # 依次显示各cpu的loads和最大loads
+	
+	.. image:: ./media/read_mcu_load.png
+
+3. taskcounter节点：
+   
+	.. code:: bash
+	
+		cat taskcounter # 获取各task的计数。
+
+	.. image:: ./media/read_mcu_taskcounter.png
+
+.. _MCU最小系统开发:
+
+MCU最小系统开发
+===============
+
+
+MCU启动过程
+-------------------
+如下是简化版本的MCU启动过程：
+
+.. image:: ./media/simplified_mcu_boot.png
+
+*蓝色框表示MCU核上运行，浅黄框表示HSM核上运行。*
+
+.. attention::
+
+	这里说的最小系统开发，通常指的是MCU镜像部分的开发。
+
+启动代码说明
+------------
+MCU的启动主要代码startup.s，启动代码主要进行MCU CPU必要的初始化。
+
+硬件注意事项
+~~~~~~~~~~~~~
+1. J6E上的MCU核是ARM R52+核，默认上电处于ARM状态；
+2. MCU的地址空间，包括GIC等寄存器区域，和ARM默认的MPU background region属性不同，需要重配，否则访问寄存器空间可能会导致异常；
+3. 支持硬件单精度浮点，不支持SIMD指令；
+
+功能说明
+~~~~~~~~~~~~~
+1. 启动代码第一条指令是A32指令，然后通过跳转指令切换到T32指令；
+
+	.. code:: text
+
+		.section ".os_boot", "ax"
+		.arm
+
+		.global os_test_target_arm_start
+		.global os_test_target_thumb_start
+		.align   32 ; Necessary alignment seen on first hardware
+		os_test_target_arm_start:
+		ldr	lr, .L1
+		bx  lr
+		.L1:
+		.data.w os_test_target_thumb_start + 1
+
+2. 在做其他操作前，通过MPU配置后续可能用到的各个地址空间，在 ``MPU_Init`` 这个标号；
+
+	.. code:: text
+
+		MPU_Init:
+			//.....其他省略
+
+			/*-----region 1 MCU sram示例配置，根据自己需求修改-------*/
+			/* normal memory attribute */
+			ldr r0, =1                /* Region 1 */
+			mcr p15, 4, r0, c6, c2, 1 /* Write HPRSELR */
+			mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+			ldr r0, =0x0C800000       /* Start address */
+			orr r0, r0, #0x2          /* SH=0, AP=1, XN=0*/
+			mcr p15, 4, r0, c6, c3, 0 /* Write HPRBAR */
+			mcr p15, 0, r0, c6, c3, 0 /* Write PRBAR */
+
+			ldr r0, =0x0CDFFFFF      /* End address */
+			and r0, r0, #0xFFFFFFC0
+			orr r0, r0, #0x3          /* AttrIndex=1, non-cacheable, enable region */
+			mcr p15, 4, r0, c6, c3, 1 /* Write HPRLAR */
+			mcr p15, 0, r0, c6, c3, 1 /* Write PRLAR */
+
+			/*------region 5 internal gic & peripheral，寄存器地址空间配置示例-------*/
+			/* device memory attribute            */
+			ldr r0, =5                /* Region 5 */
+			mcr p15, 4, r0, c6, c2, 1 /* Write HPRSELR */
+			mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+			ldr r0, =0x22000000       /* Start address */
+			orr r0, r0, #0x13         /* SH=2, AP=1, XN=1*/
+			mcr p15, 4, r0, c6, c3, 0 /* Write HPRBAR */
+			mcr p15, 0, r0, c6, c3, 0 /* Write PRBAR */
+
+			ldr r0, =0x223FFFFF       /* End address */
+			sub r0, r0, #1
+			and r0, r0, #0xFFFFFFC0
+			orr r0, r0, #0x7          /* AttrIndex=3, device memory, enable region */
+			mcr p15, 4, r0, c6, c3, 1 /* Write HPRLAR */
+			mcr p15, 0, r0, c6, c3, 1 /* Write PRLAR */
+
+3. MPU region1是MCU sram区域， **用户可以按照自己的需求，切分sram，并配置各个切分区域的属性** ，比如sharebility/non-cache等等；启动代码对这一部分的配置仅供参考；
+
+4. 其他区域都是寄存器的地址空间，MPU配置时， **寄存器所在区域必须配置成device memory** ；
+
+5. 启动代码接下来做了 ``enable_prefetch/enable_peri_secure/使能VFP/配置SYSCNT寄存器`` 等操作，建议客户保留这些代码；
+
+6. 接下来是做栈的初始化，每个core都有自己的一段栈区域。 **启动代码只初始化了R52+上abort/undefined/system mode的栈寄存器** ，并没有初始化配置irq/fiq mode的栈寄存器。客户需要根据自己OS的情况，确定R52+各个模式的栈寄存器是否需要初始化；
+
+	.. code:: asm
+
+		dostack:
+			msr     sp_abt, r2                  ; Allow 256 bytes for abort stack
+			sub     r2, r2, #0x100
+
+			msr     sp_und, r2                  ; Allow 256 bytes for undef stack
+			sub     r2, r2, #0x100              ; prepare stack starting point for hyp context
+
+			mov     sp, r2                      ; set stack pointer for hyp
+
+7. 紧接着让当前core从hyper模式跳转到el1的system mode，对应关键代码在 ``enter_el1_mode`` ；
+
+	.. code:: asm
+
+		enter_el1_mode:
+			mrs     r0, cpsr    ; read cpsr
+			mov     r1, #0x3f
+			bfi     r0, r1, #0, #6 ; svc bits,AIF mask
+			msr     spsr_hyp, r0
+
+			// location to branch to when leaving hypervisor
+			adr     r0, continue_in_el1_mode
+			msr     elr_hyp, r0
+
+			mov     r0, r13
+			dsb
+			isb
+			eret
+
+			; note this must be 16byte boundray or cpu will run in problem
+			.balign 32
+		continue_in_el1_mode:
+			mov     r13, r0
+
+8. 之后对于主核，会跳转到greenhills工具链的 ``_start`` 函数，区域对应.bss这样段的清零；对于从核，直接跳转到main。 **用户也可以自己实现清零区域的操作，从而减少对工具链的函数的依赖** ；
+
+	.. code:: asm
+
+		finalize_crt0:
+			; Ensure all writes to system registers have taken place
+				dsb
+				isb
+			
+			; Check if master core or slave core
+			cmp   r5, #0
+			beq   crt_start
+
+		.need main
+			b     main
+
+		crt_start:
+		.need _start
+			b _start  ; CRT startup - initializes memory. Master core only
+
+		.end
+
+
+9. 主核启动后，就可以通过主核来启动从核，这个要符合一定的流程，详细解释在 :ref:`从核启动 <从核启动>` 章节。
+
+.. _从核启动:
+
+从核启动
+---------
+
+以J6E为例，cluster1上有两个核，这两个核可以配置成split模式，此时呈现出来就是两个核；也可以配置成lock-step模式，此时呈现出来就是一个核。 **硬件上电默认是split模式。**
+
+split模式启动从核
+~~~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+    uint32 i = 0;
+    uint32 flag = 0;
+    // let saftyboot，ramproten keep as default as 1
+    // *(volatile uint32 *)(0x230f0078) &= ~(0x00000380);
+
+    // we set slave core's vectortable
+    // core 2 and core 3
+    // core 2
+    *(volatile uint32 *)(0x230f0070) = (uint32)&os_test_target_arm_start;
+    // core 3
+    *(volatile uint32 *)(0x230f0074) = (uint32)&os_test_target_arm_start;
+    OS_DMB();
+    OS_ISB();
+
+    // enable cluster1 clk ,set cmg_cluster1_en bit, bit15=1
+    i = *(volatile uint32 *)(0x23100020);
+    i = i | 0x8000; // set bit15=1
+    *(volatile uint32 *)(0x23100020) = i;
+    OS_DMB();
+    OS_ISB();
+    //wakeup req en, bit7
+    // core 2
+    *(volatile uint32 *)(0x22241374) |= 0x80;
+    // core 3
+    *(volatile uint32 *)(0x22241378) |= 0x80;
+    OS_DMB();
+    OS_ISB();
+
+    // wakeup req, bit0
+    // core 2
+    *(volatile uint32 *)(0x22241374) |= 0x01;
+    // core 3
+    *(volatile uint32 *)(0x22241378) |= 0x01;
+    OS_DMB();
+    OS_ISB();
+
+    // check power status,
+    // bit5:9 for c1c0, bit10:14 for c1c1
+    i = *(volatile uint32 *)(0x22241384);
+    // check core 2 and core 3 are in runmode before change clk to 1.2G
+    while (flag == 0)
+    {
+        if ((i & 0x1080) == 0x1080)
+        {
+            // c1c0 and c1c1 in run mode
+            flag = 1;
+        }
+        i = *(volatile uint32 *)(0x22241384);
+    }
+
+    // relase slave cores halt
+    // core 2 and core 3 will run code
+    *(volatile uint32 *)(0x230f0078) &= ~(0x03);
+    OS_DMB();
+    OS_ISB();
+
+    // change cpu clk to 1.2G
+    // set bit0=1, bit4=0
+    i = *(volatile uint32 *)(0x23100020);
+    i = i | 0x01; // bit0=1
+    i = i & 0xFFFFFFEF; // bit4=0
+    *(volatile uint32 *)(0x23100020) = i;
+    OS_DMB();
+    OS_ISB();
+
+lock-step模式启动从核
+~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+	uint32 i = 0;
+	uint32 flag = 0;
+	// cfg as lock-step, change bit6 to 0
+	*(volatile uint32 *)(0x230f0078) &= ~(0x00000040);
+	// we set slave core's vectortable
+	// core 2 and core 3
+	// core 2
+	*(volatile uint32 *)(0x230f0070) = (uint32)&os_test_target_arm_start;
+	OS_DMB();
+	OS_ISB();
+	// enable cluster1 clk ,set cmg_cluster1_en bit, bit15=1
+	i = *(volatile uint32 *)(0x23100020);
+	i = i | 0x8000; // set bit15=1
+	*(volatile uint32 *)(0x23100020) = i;
+	OS_DMB();
+	OS_ISB();
+	//wakeup req en, bit7
+	// core 2
+	*(volatile uint32 *)(0x22241374) |= 0x80;
+	OS_DMB();
+	OS_ISB();
+	while (i < 10000) i++;
+	// wakeup req, bit0
+	// core 2
+	*(volatile uint32 *)(0x22241374) |= 0x01;
+	OS_DMB();
+	OS_ISB();
+	// check power status,
+	// bit5:9 for c1c0, bit10:14 for c1c1
+	i = *(volatile uint32 *)(0x22241384);
+	// check core 2 and core 3 are in runmode before change clk to 1.2G
+	while (flag == 0) {
+	if ((i & 0x0080) == 0x0080) {
+		// c1c0 and c1c1 in run mode
+		flag = 1;
+	}
+	i = *(volatile uint32 *)(0x22241384);
+	}
+	// relase slave cores halt
+	// core 2 will run code
+	*(volatile uint32 *)(0x230f0078) &= ~(0x02);
+	OS_DMB();
+	OS_ISB();
+	// change cpu clk to 1.2G
+	// set bit0=1, bit4=0
+	i = *(volatile uint32 *)(0x23100020);
+	i = i | 0x01; // bit0=1
+	i = i & 0xFFFFFFEF; // bit4=0
+	*(volatile uint32 *)(0x23100020) = i;
+	OS_DMB();
+	OS_ISB();
+
+
+MCU镜像layout
+-------------
+
+.. code:: bash
+
+	MEMORY {
+		FLASH_STARTUP       : org = 0x0C800000, len = 16K   # OS/APP etc.
+		FIXVARADDR_Reserved : org = 0x0C804000, len = 24K   # for debug
+		FLASH               : org = 0x0C80A000, len = 3818K # OS/APP etc.
+		APP_HEAP_Reserved   : org = 0x0CBC4800, len = 32K   # for app malloc
+		SCP_Reserved        : org = 0x0CBCC800, len = 512K  # for scp img
+		SCMI_IPC_Reserved   : org = 0x0CC4C800, len = 12K   # for scmi
+		DDR_PARAM           : org = 0x0CC4F800, len = 64K   # for ddr parameter
+		DDR_Reserved        : org = 0x0CC5F800, len = 512K  # for ddr
+		SBIST_Reserved      : org = 0x0CCDF800, len = 300K  # for sbit test
+		PMCFG_Reserved      : org = 0x0CD2A800, len = 2K    # for partionmanagement
+		IPC_Reserved        : org = 0x0CD2B000, len = 256K  # for ipc
+		CRYPTO_Reserved     : org = 0x0CD6B000, len = 32K   # for crypto
+		HSM_Reserved        : org = 0x0CD73000, len = 20K   # for hsm
+		LOG_HSM_Reserved    : org = 0x0CD7C000, len = 8K    # for hsm log
+		LOG_SHARE_Reserved  : org = 0x0CD7E000, len = 8K    # for MCU log
+		SBL_Reserved        : org = 0x0CD80000, len = 512K  # for sbl
+	}
+
+各个区域的作用如下：
+
+**SBL_Reserved** ：启动过程中，SBL镜像占用的地址空间。MCU镜像中该区域需要是noload属性，否则可能会加载镜像时此区域被清。*当控制权转换到MCU镜像执行时，此区域可以任意使用，例如用来作为栈/堆空间等*；
+
+**LOG_SHARE_Reserved** ：用于MCU log保存区域，请勿使用；
+
+**LOG_HSM_Reserved** ：用于HSM log保存区域，请勿使用；
+
+**HSM_Reserved** ：HSM占用区域，请勿使用；
+
+**CRYPTO_Reserved**：crypto占用区域，请勿使用；
+
+**IPC_Reserved**：IPC占用区域，请勿使用；
+
+**PMCFG_Reserved**：cfg数据占用区域，请勿使用；
+
+**DDR_Reserved**：ddr占用区域，请勿使用；
+
+**DDR_PARAM**：ddr占用区域，请勿使用；
+
+**SCMI_IPC_Reserved**：SCMI占用区域，请勿使用；
+
+**SCP_Reserved**：scp占用区域，请勿使用；
+
+**其他区域**：可根据自己的实际需求使用；
+
+
+.. attention:: 0x0C800000是MCU SRAM的起始地址，MCU镜像启动代码第一条指令(startup.s文件中)会放在该地址。请保证该位置为MCU启动第一条指令位置，否则从SBL跳转到MCU镜像运行时会有异常。如果想修改MCU镜像的启动第一条指令所在位置，需要同时修改SBL代码中跳转MCU运行的地址，编译出新的SBL镜像，再配合自己修改过MCU启动地址的镜像运行。
+
+Cache使用说明
+-----------------
+
+R52+上对于一段内存空间的instruction cache和data cache属性，受到多个MPU配置参数影响，本小节主要总\
+结都有哪些参数会对cache属性造成哪些影响。相关内容来自ARM文档，具体细节可查询ARM对应R52+的technical reference manual文档。
+
+1. SCTLR寄存器
+
+SCTLR寄存器的第2位对应全局d-cache的配置，第12位对应全局i-cache的配置，配置为1使能cache。
+
+.. code:: asm
+
+	mrc p15, 0, r0, c1, c0, 0 
+	orr r0, r0, #(0x1 << 12)    /*i-cache enable*/
+	orr r0, r0, #(0x1 << 2)     /*d-cache enable*/
+	mcr p15, 0, r0, c1, c0, 0 
+
+2. PRBAR寄存器
+
+PRBAR(Protection Region Base Address Register)，即基地址设置寄存器，为32位寄存器。提供\
+直接(PRBARn)和间接(PRBAR)两种访问机制，其中间接访问需要PRSELR寄存器配合使用。
+
+**使用方法：**
+
+直接访问：
+
+.. code:: asm
+
+	MRC p15, 0, <Rt>, c6, c8+n[3:1], 4n[0] ; Read PRBARn into Rt
+	MCR p15, 0, <Rt>, c6, c8+n[3:1], 4*n[0] ; Write Rt into PRBARn
+
+间接访问：
+
+首先设置PRSELR寄存器：
+
+.. code:: asm
+
+	ldr r0, =0                /* Region 0 */
+	mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+接着写PRLAR寄存器：
+
+.. code:: asm
+
+	MRC p15, 0, <Rt>, c6, c3, 1 ; Read PRLAR into Rt
+	MCR p15, 0, <Rt>, c6, c3, 1 ; Write Rt to PRLAR
+
+**寄存器各位的定义**
+
++--------+---------+------------------------------------------------------------------+
+| Bits   | Name    | Function                                                         |
++========+=========+==================================================================+
+| [31:6] | BASE    | 对应区域开始地址的前26位，后6位地址默认为0，无法设置             |
++--------+---------+------------------------------------------------------------------+
+| [5]    | None    | 保留位                                                           |
++--------+---------+------------------------------------------------------------------+
+| [4:3]  | SH[1:0] | sharebility属性设置位                                            |
++--------+---------+------------------------------------------------------------------+
+| [2:1]  | AP[2:1] | 访问权限设置位                                                   |
++--------+---------+------------------------------------------------------------------+
+| [0]    | XN      | 是否永远不执行                                                   |
++--------+---------+------------------------------------------------------------------+
+
+normal memory下SH的编码含义
+
++---------+-----------------+---------------------------------------------------------+
+| SH[1:0] | Normal memory   | Node                                                    |
++=========+=================+=========================================================+
+| 0b00    | Non-shareable   | 不可共享                                                |
++---------+-----------------+---------------------------------------------------------+
+| 0b01    | UNPREDICTABLE   | 保留位                                                  |
++---------+-----------------+---------------------------------------------------------+
+| 0b10    | Outer Shareable | 此内存可以被Inner Shareable和Outer Shareable域共享      |
++---------+-----------------+---------------------------------------------------------+
+| 0b11    | Inner Shareable | 只可以在此域共享                                        |
++---------+-----------------+---------------------------------------------------------+
+
+对于任何类型的Device memory或normal Non-cacheable memory，SH的字段被忽略。
+
+.. attention:: 对于d-cache，对应的内存属性只有配置为Non-shareable才可以被d-cache访问，否则其属性为non-cacheable，这是r52内存的默认性质。
+
+3. PRLAR寄存器
+
+PRLAR(Protection Region Limit Address Register)，即限制地址设置寄存器，与PRBAR类似，也有直\
+接和间接访问两种方式访问机制。
+
+**使用方法**
+
+直接访问：
+
+.. code:: asm
+
+	MRC p15, 0, <Rt>, c6, c8+n[3:1], 4n[0]+1 ; Read PRLARn into Rt
+	MCR p15, 0, <Rt>, c6, c8+n[3:1], 4*n[0]+1 ; Write Rt into PRLARn
+
+间接访问：
+
+首先设置PRSELR寄存器：
+
+.. code:: asm
+
+	ldr r0, =0                /* Region 0 */
+	mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+接着写PRLAR寄存器：
+
+.. code:: asm
+
+	MRC p15, 0, <Rt>, c6, c3, 1 ; Read PRLAR into Rt
+	MCR p15, 0, <Rt>, c6, c3, 1 ; Write Rt to PRLAR
+
+**寄存器各位的定义**
+
++--------+---------------+----------------------------------------------------------+
+| Bits   | Name          | Function                                                 |
++========+===============+==========================================================+
+| [31:6] | LIMIT         | 对应区域结束地址的前26位，后6位地址默认为1，无法设置     |
++--------+---------------+----------------------------------------------------------+
+| [5:4]  | None          | 保留位                                                   |
++--------+---------------+----------------------------------------------------------+
+| [3:1]  | AttrIndx[2:0] | 设置一个区域号，对应MAIRx寄存器的区域地址                |
++--------+---------------+----------------------------------------------------------+
+| [0]    | EN            | 区域使能位                                               |
++--------+---------------+----------------------------------------------------------+
+
+4. MAIR寄存器
+
+MAIR(Memory Attribute Indirection Register)，即内存属性间接设置寄存器，包括MAIR0与MAIR1，其位示意图为：
+
+.. image:: ./media/MAIR_bit_assignments.png
+
+**使用方法**
+
+设置MAIR0：
+
+.. code:: asm
+
+	MRC p15, 0, <Rt>, c10, c2, 0 ; Read MAIR0 into Rt
+	MCR p15, 0, <Rt>, c10, c2, 0 ; Write Rt to MAIR0
+
+设置MAIR1：
+
+.. code:: asm
+
+	MRC p15, 0, <Rt>, c10, c2, 1 ; Read MAIR1 into Rt
+	MCR p15, 0, <Rt>, c10, c2, 1 ; Write Rt to MAIR1
+
+**Attr<n>[7:4]的定义**
+
++-------------------+----------------------------------------------------------------------+
+| Bits              | Name                                                                 |
++===================+======================================================================+
+| 0b0000            | Device memory. See The following table for the type of Device memory |
++-------------------+----------------------------------------------------------------------+
+| 0b00RW, RW not 00 | Normal Memory, Outer Write-Through transient                         |
++-------------------+----------------------------------------------------------------------+
+| 0b0100            | Normal Memory, Outer Non-Cacheable                                   |
++-------------------+----------------------------------------------------------------------+
+| 0b01RW, RW not 00 | Normal Memory, Outer Write-Back transient                            |
++-------------------+----------------------------------------------------------------------+
+| 0b10RW            | Normal Memory, Outer Write-Through non-transient.                    |
++-------------------+----------------------------------------------------------------------+
+| 0b11RW            | Normal Memory, Outer Write-Back non-transient                        |
++-------------------+----------------------------------------------------------------------+
+
+**Attr<n>[3:0]的定义**
+
++-------------------+---------------------------------------+----------------------------------------------------------+
+| Bits              | Description when Attr<n>[7:4] is 0000 | Description when Attr<n>[7:4] is not 0000                |
++===================+=======================================+==========================================================+
+| 0b0000            | Device-nGnRnE memory                  | UNPREDICTABLE                                            |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b00RW, RW not 00 | UNPREDICTABLE                         | Normal Memory, Inner Write-Through transient             |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b0100            | Device-nGnRnE memory                  | Normal memory, Inner Non-Cacheable                       |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b01RW, RW not 00 | UNPREDICTABLE                         | Normal Memory, Inner Write-Back transient                |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b1000            | Device-nGnRnE memory                  | Normal Memory, Inner Write-Through non-transient (RW=00) |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b10RW, RW not 00 | UNPREDICTABLE                         | Normal Memory, Inner Write-Through non-transient         |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b1100            | Device-nGnRnE memory                  | Normal Memory, Inner Write-Back non-transient (RW=00)    |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b11RW, RW not 00 | UNPREDICTABLE                         | Normal Memory, Inner Write-Back non-transient            |
++-------------------+---------------------------------------+----------------------------------------------------------+
+
+.. attention:: 所有cacheable时的内存配置都为write-through，不存在Write-Back属性，这是r52内存的默认性质。
+
+5. 将一段内存设置为cacheable或non-cacheable
+
+.. code:: asm
+
+	/*---------------SET MAIR/HMAIR-------------------*/
+    ldr r0, =0x44FF            /* attr0(FF): normal memory, write-back non-transient */
+                               /* attr1(44): normal memory, non-cacheable */
+                               /* attr2~3(00): Device-nGnRnE memory */
+    mcr p15, 4, r0, c10, c2, 0 /* Write HMAIR0 */
+    mcr p15, 0, r0, c10, c2, 0 /* Write MAIR0 */
+
+    ldr r0, =0x04              /* attr4~7(04/00): Device-nGnRnE memory */
+    mcr p15, 4, r0, c10, c2, 1 /* Write HMAIR1 */
+    mcr p15, 0, r0, c10, c2, 1 /* Write MAIR1 */
+
+以上代码将attr0设置为normal memory, write-back non-transient，将attr1设置为normal memory, non-cacheable，其余区域设置为Device-nGnRnE memory。
+
+.. code:: asm
+
+	/*---------------region 2 mcu sram---------------*/
+    /* normal memory attribute */
+    ldr r0, =2                /* Region 2 */
+    mcr p15, 4, r0, c6, c2, 1 /* Write HPRSELR */
+    mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+    ldr r0, =__COMMON_TEXT_END/* Start address */
+    sub r0, r0, #0x1
+    add r0, r0, #0x40         /* Align it 64 bit*/
+    and r0, r0, #0xFFFFFFC0
+    orr r0, r0, #0x2          /* SH=0, AP=1, XN=0*/
+    mcr p15, 4, r0, c6, c3, 0 /* Write HPRBAR */
+    mcr p15, 0, r0, c6, c3, 0 /* Write PRBAR */
+
+    ldr r0, =__STACK_CORE00_START      /* End address */
+    sub r0, r0, #0x40         /* Align it 64 bit*/
+    and r0, r0, #0xFFFFFFC0
+    orr r0, r0, #0x3          /* AttrIndex=1, non-cacheable, enable region */
+    mcr p15, 4, r0, c6, c3, 1 /* Write HPRLAR */
+    mcr p15, 0, r0, c6, c3, 1 /* Write PRLAR */
+
+    /*---------------region 3 mcu sram---------------*/
+    /* normal memory attribute */
+    ldr r0, =3                /* Region 3 */
+    mcr p15, 4, r0, c6, c2, 1 /* Write HPRSELR */
+    mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+    ldr r0, =__STACK_CORE00_START       /* Start address */
+    and r0, r0, #0xFFFFFFC0
+    orr r0, r0, #0x2          /* SH=0, AP=1, XN=0*/
+    mcr p15, 4, r0, c6, c3, 0 /* Write HPRBAR */
+    mcr p15, 0, r0, c6, c3, 0 /* Write PRBAR */
+
+    ldr r0, =__STACK_CORE21_END      /* End address */
+    sub r0, r0, #0x1
+    and r0, r0, #0xFFFFFFC0
+    orr r0, r0, #0x1          /* AttrIndex=0, cacheable, enable region */
+    mcr p15, 4, r0, c6, c3, 1 /* Write HPRLAR */
+    mcr p15, 0, r0, c6, c3, 1 /* Write PRLAR */
+
+以上代码将region2的属性设置为Non-shareable，并将属性对齐为attr1的属性，因此是non-cacheable的，该区\
+域任何情况下都不会被d-cache访问，将region3的属性设置为Non-shareable，并将属性对齐为attr0的属性，当SCTLR寄\
+存器的d-cache使能时，该区域将会被d-cache访问。
+
+TCM使用说明
+-----------
+
+J6X上MCU各个core都有一段TCM空间，以J6E来说：
+
++-------------+---------------------+------+
+| TCM         | 外部访问地址        | size |
++=============+=====================+======+
+| clu0c0 ATCM | 0x09000000          | 64KB |
++-------------+---------------------+------+
+| clu0c0 BTCM | 0x09100000          | 32KB |
++-------------+---------------------+------+
+| clu0c0 CTCM | 0x09200000          | 32KB |
++-------------+---------------------+------+
+| clu1c0 ATCM | 0x0A000000          | 64KB |
++-------------+---------------------+------+
+| clu1c0 BTCM | 0x0A100000          | 32KB |
++-------------+---------------------+------+
+| clu1c0 CTCM | 0x0A200000          | 32KB |
++-------------+---------------------+------+
+| clu1c1 ATCM | 0x0A400000          | 64KB |
++-------------+---------------------+------+
+| clu1c1 BTCM | 0x0A500000          | 32KB |
++-------------+---------------------+------+
+| clu1c1 CTCM | 0x0A600000          | 32KB |
++-------------+---------------------+------+
+
+举例来说，对于cluster0 core0，假设它配置了寄存器让TCM映射从0地址开始。那么core0访问0地址就是访问自己的ATCM，此时如果cluster1 core1访问0x09000000这个外部访问地址，也访问的是cluster0 core0的ATCM区域。
+
+使用TCM请遵循如下步骤：
+
+1. 配置IMP_ATCMREGIONR, IMP_BTCMREGIONR, and IMP_CTCMREGIONR这三个R52+寄存器；这三个寄存器主要是设置core看到自己TCM地址，是core自己私有的访问地址。这样配置之后core就可以直接通过私有地址来访问TCM：
+
+.. code:: asm
+
+	// 请参考ARM文档了解这些寄存器的含义
+	MRC p15, 0, <Rt>, c9, c1, 0 ; Read IMP_ATCMREGIONR into Rt
+	MCR p15, 0, <Rt>, c9, c1, 0 ; Write Rt to IMP_ATCMREGION
+
+	MRC p15, 0, <Rt>, c9, c1, 1 ; Read IMP_BTCMREGIONR into Rt
+	MCR p15, 0, <Rt>, c9, c1, 1 ; Write Rt to IMP_BTCMREGIONR
+
+	MRC p15, 0, <Rt>, c9, c1, 2 ; Read IMP_CTCMREGIONR into Rt
+	MCR p15, 0, <Rt>, c9, c1, 2 ; Write Rt to IMP_CTCMREGIONR
+
+2. 配置IMP_MEMPROTCTLR寄存器，最低bit设置成0，关闭ram protection功能；
+
+.. code:: asm
+
+	// 请参考ARM文档了解寄存器的含义
+	MRC p15, 1, <Rt>, c9, c1, 2 ; Read IMP_MEMPROTCTLR into Rt
+	MCR p15, 1, <Rt>, c9, c1, 2 ; Write Rt to IMP_MEMPROTCTLR
+
+.. attention::
+
+	如果不想关闭ram protection功能用TCM，请参考ARM technical reference manual中的”Preloading TCMs with ECC“，需要进行一些额外的配置，不在此赘述。
+
+核间中断使用说明
+------------------
+
+在J6X上，对于多cluster的MCU，不同cluster之间GICD是独立的，所以如果需要跨cluster发中断，就需要通过SoC上的Int Router模块。如下是一个多cluster的示意图：
+
+.. image:: ./media/int_router.png
+
+*蓝色部分表示R52+上Arm的设置，绿色部分为Int router*
+
+从上图可以看到，MCU这边有部分SPI中断是接到Int Router上的，可以通过配置Int Router触发中断递给不同Cluster里的core，从而达成核间中断的功能。
+
+以J6E举例，我们预留了如下中断给核间中断使用：
+
++--------+----------------------+-----------------------------------+------------------------------+
+|中断ID  | INT_ROUTER_SELx addr | INT_ROUTER_SELx寄存器需写入的值   |INT_ROUTER_SW_TRIGx addr      |
++========+======================+===================================+==============================+
+| 234    | 0x23151300U          |    512                            |    0x23154000U               |
++--------+----------------------+-----------------------------------+------------------------------+
+| 235    | 0x23151304U          |    513                            |    0x23154004U               |
++--------+----------------------+-----------------------------------+------------------------------+
+| 236    | 0x23151308U          |    514                            |    0x23154008U               |
++--------+----------------------+-----------------------------------+------------------------------+
+| 237    | 0x2315130CU          |    515                            |    0x2315400CU               |
++--------+----------------------+-----------------------------------+------------------------------+
+| 238    | 0x23151310U          |    516                            |    0x23154010U               |
++--------+----------------------+-----------------------------------+------------------------------+
+| 239    | 0x23151314U          |    517                            |    0x23154014U               |
++--------+----------------------+-----------------------------------+------------------------------+
+| 240    | 0x23151318U          |    518                            |    0x23154018U               |
++--------+----------------------+-----------------------------------+------------------------------+
+
+.. attention::
+
+	不推荐使用其他模块共用的中断用于核间中断。比如Uart的中断在Uart模块通信时可能会使用，如果用于核间中断会导致功能冲突。
+
+	通过INT_ROUTER_SW_TRIGx触发的中断， **会同时传递给所有cluster的GICD** 。所以如果对应中断不是core需要响应的，请在GICD中屏蔽对应中断。
+
+使用步骤：
+
+1. 往INT_ROUTER_SELx寄存器中写入值；
+2. 写入之后，中断ID和INT_ROUTER_SW_TRIGx就绑定了，往INT_ROUTER_SW_TRIGx写入1就表示触发对应ID的中断；写入0表示清除触发的对应中断；
+3. 每个core响应自己需要的中断；
+
+
+如下是配置和触发中断的代码示例：
+
+.. code:: c
+
+	#define OS_J6E_INT_ROUTER_BASE  0x23150000U
+	#define OS_J6E_INT_ROUTER_SEL0  0x23151000U
+	#define OS_J6E_INT_ROUTER_SEL192  *((volatile uint32 *)(OS_J6E_INT_ROUTER_SEL0 + 0x0300U))
+	#define OS_J6E_INT_ROUTER_SEL193  *((volatile uint32 *)(OS_J6E_INT_ROUTER_SEL0 + 0x0304U))
+	#define OS_J6E_INT_ROUTER_SEL194  *((volatile uint32 *)(OS_J6E_INT_ROUTER_SEL0 + 0x0308U))
+	#define OS_J6E_INT_ROUTER_SW_TRIG_INT0  *((volatile uint32 *)(OS_J6E_INT_ROUTER_BASE + 0x4000U))
+	#define OS_J6E_INT_ROUTER_SW_TRIG_INT1  *((volatile uint32 *)(OS_J6E_INT_ROUTER_BASE + 0x4004U))
+	#define OS_J6E_INT_ROUTER_SW_TRIG_INT2  *((volatile uint32 *)(OS_J6E_INT_ROUTER_BASE + 0x4008U))
+
+	// 初始化core对应的核间中断，主要是配置sel寄存器，把trig寄存器和ID绑定
+	void InitializeCrossCoreISR(int core) {
+		switch (core) {
+			case 0: /* Logical core 0, physical core 0, INTID237 */
+				OS_J6E_INT_ROUTER_SEL192 = 512U;
+				break;
+			case 1: /* Logical core 1, physical core 2, INTID238 */
+				OS_J6E_INT_ROUTER_SEL193 = 513U;
+				break;
+			case 2: /* Logical core 2, physical core 3, INTID239 */
+				OS_J6E_INT_ROUTER_SEL194 = 514U;
+				break;
+			default:
+				/* Core not in use */
+				break;
+		}
+	}
+
+	// 触发一个核间中断
+	void RaiseCrossCoreISR(int core) {
+		switch (core) {
+			case 0: /* Logical core 0, physical core 0, INTID237 */
+				OS_J6E_INT_ROUTER_SW_TRIG_INT0 = 0x1;
+				break;
+			case 1: /* Logical core 1, physical core 2, INTID238 */
+				OS_J6E_INT_ROUTER_SW_TRIG_INT1 = 0x1;
+				break;
+			case 2: /* Logical core 2, physical core 3, INTID239 */
+				OS_J6E_INT_ROUTER_SW_TRIG_INT2 = 0x1;
+				break;
+			default:
+				/* Core not in use */
+				break;
+		}
+		OS_DSB();
+	}
+
+	// 清除对应中断
+	void ClearCrossCoreISR0(void) 
+	{
+		OS_J6E_INT_ROUTER_SW_TRIG_INT0 = 0x0;
+		OS_DSB();
+	}
+
+	void ClearCrossCoreISR1(void) 
+	{
+		OS_J6E_INT_ROUTER_SW_TRIG_INT1 = 0x0;
+		OS_DSB();
+	}
+
+	void ClearCrossCoreISR2(void) 
+	{
+		OS_J6E_INT_ROUTER_SW_TRIG_INT2 = 0x0;
+		OS_DSB();
+	}
+
+定时器使用说明
+--------------
+
+Arm R52+ timer使用
+~~~~~~~~~~~~~~~~~~
+
+R52+每个core本身都有一个generic timer，针对于只需要一个定时器的场景，比如OS的调度tick，建议使用该定时器便于提高代码可移植性。
+
+如下参考代码将会启动generic timer，并每隔1ms发出一个中断：
+
+.. code:: c
+
+	#define SYSCNT_BASE                     (0x23110000U) /**< May vary on different SoCs and needs to be confirmed */
+	#define SYSCNT                          ((SYSCNT_Type *)SYSCNT_BASE)
+	#define SYSCNT_CTRL_OSCON_MASK          (0x1U)
+	#define SYSCNT_CTRL_OSCON_SHIFT         (0U)
+	#define SYSCNT_CTRL_OSCON_WIDTH         (1U)
+	#define SYSCNT_CTRL_OSCON(x)            (((uint32_t)(((uint32_t)(x)) << SYSCNT_CTRL_OSCON_SHIFT)) & SYSCNT_CTRL_OSCON_MASK)
+	#define SYSCNT_CTRL_HALTONDEBUG_MASK    (0x2U)
+	#define SYSCNT_CTRL_HALTONDEBUG_SHIFT   (1U)
+	#define SYSCNT_CTRL_HALTONDEBUG_WIDTH   (1U)
+	#define SYSCNT_CTRL_HALTONDEBUG(x)      (((uint32_t)(((uint32_t)(x)) << SYSCNT_CTRL_OSCON_SHIFT)) & SYSCNT_CTRL_OSCON_MASK)
+	#define SOC_TYPE_SYSCNT_CLK             (40000000U) /**< syscnt clk 40M Hz, May vary on different SoCs and needs to be confirmed */
+	#define SYSCNT_FID0_FREQUENCY           SOC_TYPE_SYSCNT_CLK
+	#define configTICK_RATE_HZ              ((1000U )) // every tick is 1ms
+	#define TICK_INTERVAL                   ((SYSCNT_FID0_FREQUENCY / configTICK_RATE_HZ ) - 1)
+
+	#define OS_CORE_ID_MASTER (0U)
+
+	/** SYSCNT - Register Layout Typedef */
+	typedef struct {
+		volatile uint32 SYSCNT_CTRL;    /**< SYSCNT Control Register, offset: 0x0 */
+		volatile uint32 SYSCNT_STAT;    /**< Oscillator Status Register, offset: 0x4 */
+		volatile uint32 SYSCNT_CNTCVL;  /**< Oscillator Status Register, offset: 0x4 */
+		volatile uint32 SYSCNT_CNTCVU;  /**< Oscillator Status Register, offset: 0x4 */
+		uint8 Reserved[16];
+		volatile uint32 SYSCNT_CNTFID0;
+	} SYSCNT_Type;
+
+	static inline uint64 SYSTIMER_Read_CNTPCT(void)
+	{
+		uint32 Rd, Rd2;
+		uint64 retVal;
+
+		__asm(" mrrc p15, 0, %0, %1, c14 ": "=r"(Rd), "=r"(Rd2): );
+		retVal = ((uint64)Rd2);
+		retVal = (retVal << 32);
+		retVal |= Rd;
+		return retVal;
+	}
+
+	static inline void SYSTIMER_Write_CNTP_CVAL(uint32 val, uint32 val2)
+	{
+		__asm(" mcrr p15, 2, %0, %1, c14 ": : "r"(val), "r"(val2));
+	}
+
+	static inline void SYSTIMER_Write_CNTP_CTL(uint32 val)
+	{
+		__asm(" mcr p15, 0, %0, c14, c2, 1 ": : "r"(val));
+	}
+
+	// Enable the core's generic timer
+	void InitAndRunGenericTimer(void)
+	{
+		uint32 val, val2;
+		uint64 cnt_val;
+
+		// syscnt is all core share, master core configure only
+        // OS API to get current coreid, needs to be confirmed with your os vendor*/
+		if (GetCoreID() == OS_CORE_ID_MASTER)
+		{
+			SYSCNT->SYSCNT_CNTFID0 = SYSCNT_FID0_FREQUENCY;
+			SYSCNT->SYSCNT_CTRL |= SYSCNT_CTRL_OSCON_MASK;
+		}
+		cnt_val = SYSTIMER_Read_CNTPCT();
+		cnt_val += (uint64)TICK_INTERVAL;
+		val = cnt_val;
+		val2 = (cnt_val >> 32);
+		SYSTIMER_Write_CNTP_CVAL(val, val2);
+		SYSTIMER_Write_CNTP_CTL(ENABLE);
+	}
+
+	// reload compare value
+	void ReloadGenericTimer(void)
+	{
+		uint64 cnt_val = SYSTIMER_Read_CNTPCT();
+		uint32 val, val2;
+		cnt_val += (uint64)TICK_INTERVAL;
+		val = cnt_val;
+		val2 = (cnt_val >> 32);
+		SYSTIMER_Write_CNTP_CVAL(val, val2);
+	}
+
+J6X外设timer使用
+~~~~~~~~~~~~~~~~~~
+
+J6X上MCU会有多个外设定时器可供使用，这里将以J6E举例说明外设定时器如何使用。
+
+.. attention::
+	
+	这里提供寄存器读写的方式配置。如果拿到带McalCdd的SDK，可以参考 :doc:`GPT用户手册 <../../mcu_mcalcdd/gpt/index>` 中提供的接口。
+
+	GPT的时钟可能不同项目有不同配置，如有疑问可咨询相关对接人员。
+
+目前J6E有6个instance，每个instance有4个32bit的channel，可用于定时等功能。
+
+由于Autosar的predef timer需求，因此instance0的channel0和channel1被占用， **因此建议从instance1开始用**。
+
+instance1的channel0中断ID为83，channel1中断ID为84，依次类推。寄存器计算一般可以使用如下的宏：
+
+.. code:: c
+
+    /* 每个instance的大小 */
+    #define GPT_LLD_INSTANCE_SIZE                 0x10000
+
+    /* 每个channel的大小 */
+    #define GPT_LLD_CHANNEL_SIZE                  (0x14U)
+
+    /* 每个instance的起始地址 */
+    #define GPT_LLD_BASE_OFFSET(n)                (0X22310000 + GPT_LLD_INSTANCE_SIZE * n)
+
+    /* 每个channel的起始地址 */
+    #define GPT_LLD_CHANNEL_OFFEST(n, m)          (GPT_LLD_BASE_OFFSET(n) + GPT_LLD_CHANNEL_SIZE * m)
+
+可以通过直接写寄存器的方式进行配置，如下是使用instance1 channel0的示例：
+
+.. code:: c
+
+    // 设置计数时长
+    write(0X22320000, tick_value); // 假设每隔tick是5ns时间，这里设置定时时间为tick_value*5ns
+    
+    // 设置工作模式及启动
+    // BIT0：置1打开timer
+    // BIT1：置1开启user-defined模式（否则将从0XFFFFFFFF往下计数）
+    // BIT2：置0打开中断（否则将无法上报中断）
+    write(0X22320008, value); // value是上面的bit组合
+
+    // BIT0：置0关闭timer
+    write(0X22320008, value); // value需要bit0指令
+
+    // 在中断函数中读清中断状态，否则下一次中断无法上报
+    read(0x2232000c)
+
+
+**默认工作在continue模式下** ，即每次都会自动重装tick_value；
+
+如果需要one-shot的形式，则需要在中断函数中停止timer，然后自己根据需要重配tick_value；
+
+

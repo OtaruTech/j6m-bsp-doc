@@ -1,0 +1,24 @@
+使用示例
+=====================================================================
+
+示例1：
+
+通过RTC接口读取RTC时间
+
+.. code:: c
+
+    Rtc_BinaryTime RtcBinTime;
+    Rtc_ReadBinTime(0, &RtcBinTime);
+
+示例2：
+
+通过RTC接口设置RTC时间
+
+.. code:: c
+
+    Rtc_BinaryTime RtcBinTime;
+    RtcBinTime.sec = 1000;
+    RtcBinTime.nsec = 1000;
+    Rtc_SoftTimeSet (0, &RtcBinTime);
+
+更多示例可以参考qualitytest示例代码

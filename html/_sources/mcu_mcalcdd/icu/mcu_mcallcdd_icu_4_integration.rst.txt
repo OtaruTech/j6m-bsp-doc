@@ -1,0 +1,144 @@
+集成指导
+=====================================================================
+
+时序图
+---------------------------------------------------------------------
+下面显示了使用Icu模块的一些时序图:
+
+如下序列图来自 AUTOSAR_SWS_IcuDriver.pdf。
+
+**Icu_Init**
+
+|init|
+
+**Icu_DeInit**
+
+|deinit|
+
+**Icu_SetActivationCondition**
+
+|setactivation|
+
+**Icu_DisableNotification**
+
+|disablenotification|
+
+**Icu_EnableNotification**
+
+|enablenotification|
+
+|setactivation1|
+
+**Icu_GetInputState**
+
+|getinputstate|
+
+**Icu Timestamping**
+
+|starttimestamp|
+
+|timestamps|
+
+**Icu Edge Counting**
+
+|enableedgecount|
+
+**Icu_GetTimeElapsed**
+
+|gettimeelapsed|
+
+**Icu_GetDutyCycleValues**
+
+|gettimeelapsed1|
+
+
+Memmap
+---------------------------------------------------------------------
++----------------------------------------+---------------+-------------------------+
+| **Section name**                       | **Type of     | **Description**         |
+|                                        | section**     |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        |               | Start of Memory Section |
+| ICU_START_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data         |
+|                                        | Data          |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        |               | End of Memory Section   |
+| ICU_STOP_SEC_CONFIG_DATA_UNSPECIFIED   | Configuration | for Config Data         |
+|                                        | Data          |                         |
++----------------------------------------+---------------+-------------------------+
+| ICU_START_SEC_CODE                     | Code          | Start of memory Section |
+|                                        |               | for Code                |
++----------------------------------------+---------------+-------------------------+
+| ICU_STOP_SEC_CODE                      | Code          | End of memory Section   |
+|                                        |               | for Code                |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | Used for variables,     |
+| ICU_START_SEC_VAR_CLEARED_UNSPECIFIED  |               | structures, arrays.     |
+|                                        |               | These variables are     |
+|                                        |               | initialized with zero   |
+|                                        |               | after every reset.      |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | End of above section.   |
+| ICU_STOP_SEC_VAR_CLEARED_UNSPECIFIED   |               |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        | Constant      | Start of Memory Section |
+| ICU_START_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data       |
++----------------------------------------+---------------+-------------------------+
+|                                        | Constant      | End of Memory Section   |
+| ICU_STOP_SEC_VAR_CONST_UNSPECIFIED     |               | for Constant Data       |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | Used for variables,     |
+| ICU_START_SEC_VAR_INIT_UNSPECIFIED     |               | structures, arrays.     |
+|                                        |               | These variables are     |
+|                                        |               | initialized with        |
+|                                        |               | certain values after    |
+|                                        |               | every reset.            |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | End of above section.   |
+| ICU_STOP_SEC_VAR_INIT_UNSPECIFIED      |               |                         |
++----------------------------------------+---------------+-------------------------+
+
+Multicore
+---------------------------------------------------------------------
+无。
+
+Other
+---------------------------------------------------------------------
+无。
+
+.. |init| image:: media/init.png
+   :width: 5.75in
+   :height: 3.33333in
+.. |deinit| image:: media/deinit.png
+   :width: 5.75in
+   :height: 3.14583in
+.. |setactivation| image:: media/setactivation.png
+   :width: 5.75in
+   :height: 6.32292in
+.. |disablenotification| image:: media/disablenotification.png
+   :width: 5.75in
+   :height: 5.72917in
+.. |enablenotification| image:: media/enablenotification.png
+   :width: 5.75in
+   :height: 6.96875in
+.. |setactivation1| image:: media/setactivation1.png
+   :width: 5.75in
+   :height: 8.23958in
+.. |getinputstate| image:: media/getinputstate.png
+   :width: 5.75in
+   :height: 5in
+.. |starttimestamp| image:: media/starttimestamp.png
+   :width: 5.75in
+   :height: 5.51042in
+.. |timestamps| image:: media/timestamps.png
+   :width: 5.75in
+   :height: 4.92708in
+.. |enableedgecount| image:: media/enableedgecount.png
+   :width: 5.75in
+   :height: 6.77083in
+.. |gettimeelapsed| image:: media/gettimeelapsed.png
+   :width: 5.75in
+   :height: 5.22917in
+.. |gettimeelapsed1| image:: media/gettimeelapsed1.png
+   :width: 5.75in
+   :height: 5.20833in

@@ -1,0 +1,9 @@
+.. generated toc file
+
+CPUSYS用户手册
+===============
+
+.. toctree::
+   :caption: Contents:
+
+   ./api_cdd_cpusys_gic.rst

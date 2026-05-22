@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>15.2. Firewall实例说明</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=babeb00e"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/custom.js?v=1e663d6f"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="15.3. 应用程序接口" href="mcu_mcalcdd_firewall_api.html" />
+    <link rel="prev" title="15.1. 简介" href="mcu_mcalcdd_firewall_introduction.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#mcu_mcalcdd/cdd_firewall/mcu_mcalcdd_firewall_instance" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 15.2. Firewall实例说明 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.5.1" href="">v0.5.1</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X MCU MCAL/CDD开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">15. </span>Firewall用户手册</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X MCU MCAL/CDD开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">1. ADC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can/index.html" class="md-nav__link">2. CAN用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3. DIO用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">4. ETH用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">5. PWM用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">6. FLS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">7. GPT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">8. ICU用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">9. Mcu用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">10. PORT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">11. SPI用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">12. WDG用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">13. CPUSYS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">14. Resource及EcuC模块配置指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">15. Firewall用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_firewall_introduction.html" class="md-nav__link">15.1. 简介</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 15.2. Firewall实例说明 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">15.2. Firewall实例说明</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#mcu-mcalcdd-cdd-firewall-mcu-mcalcdd-firewall-instance--page-root" class="md-nav__link">15.2. Firewall实例说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#axi-firewall" class="md-nav__link">15.2.1. AXI Firewall</a>
+        </li>
+        <li class="md-nav__item"><a href="#apb-firewall" class="md-nav__link">15.2.2. APB Firewall</a>
+        </li>
+        <li class="md-nav__item"><a href="#ahb-firewall" class="md-nav__link">15.2.3. AHB Firewall</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#axi-firewall" class="md-nav__link">15.2.1. AXI Firewall</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#apb-firewall" class="md-nav__link">15.2.2. APB Firewall</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ahb-firewall" class="md-nav__link">15.2.3. AHB Firewall</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_firewall_api.html" class="md-nav__link">15.3. 应用程序接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_firewall_usage.html" class="md-nav__link">15.4. 集成指导</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">16. PVT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">17. IPC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">18. UAR用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">19. RTC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">20. I2C用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">21. CRC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">22. J6 EB 安装指导[对外]</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../sbl_bootloader/index.html" class="md-nav__link">23. SBL 用户手册</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_gpu/index.html" class="md-nav__link">J6X GPU模块开发和调试指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#mcu-mcalcdd-cdd-firewall-mcu-mcalcdd-firewall-instance--page-root" class="md-nav__link">15.2. Firewall实例说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#axi-firewall" class="md-nav__link">15.2.1. AXI Firewall</a>
+        </li>
+        <li class="md-nav__item"><a href="#apb-firewall" class="md-nav__link">15.2.2. APB Firewall</a>
+        </li>
+        <li class="md-nav__item"><a href="#ahb-firewall" class="md-nav__link">15.2.3. AHB Firewall</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="firewall">
+<h1 id="mcu-mcalcdd-cdd-firewall-mcu-mcalcdd-firewall-instance--page-root"><span class="section-number">15.2. </span>Firewall实例说明<a class="headerlink" href="#mcu-mcalcdd-cdd-firewall-mcu-mcalcdd-firewall-instance--page-root" title="此标题的永久链接">¶</a></h1>
+<section id="axi-firewall">
+<h2 id="axi-firewall"><span class="section-number">15.2.1. </span>AXI Firewall<a class="headerlink" href="#axi-firewall" title="此标题的永久链接">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Firewall名称</p></th>
+<th class="head"><p>Region数量</p></th>
+<th class="head"><p>region编号/功能</p></th>
+<th class="head"><p>保护范围</p></th>
+<th class="head"><p>ID remap</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MCU_APB1_AXI0_FW</p></td>
+<td><p>12</p></td>
+<td><p>XSPI/PDMA_SRAM访问权限控制</p></td>
+<td><p>XSPI     :0x1800_0000共128M</p>
+<p>PDMA_SRAM:0x0E00_0000共256K</p>
+</td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCU_APB0_AXI1_FW</p></td>
+<td><p>12</p></td>
+<td><p>MCU SRAM访问权限控制</p></td>
+<td><p>SRAM:0x0C80_0000共6M</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>MCU_APB0_AXI3_FW</p></td>
+<td><p>1</p></td>
+<td><p>cluster0/1 TCM区域</p></td>
+<td><p>clu0 TCM:0x0000_0000 64K+32K+32K</p>
+<p>clu1 TCM:0x0100_0000 64K+32K+32K</p>
+</td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+<p>MCU侧有如上3个AXI Firewall。AXI Firewall的配置是最灵活的，region的数量决定了Firewall能将保护的地址空间切成几块从而配置不同的权限。同时，上面的三个Firewall 的master id都必须remap， <strong>默认所有的master id都是remap到REMAP_ID31的</strong> 。</p>
+<p>如下是一个AXI Firewall的使用示例：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 给secure master对mcu sram读、写权限打开</span>
+<span class="c1">// 将non-secure master对mcu sram读、写权限关闭</span>
+<span class="n">Firewall_RegionInfo</span><span class="w"> </span><span class="n">region0_cfg</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Firewall_Init</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"SRAM Firewall already initialized</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"Firewall_region_full_set_test failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">E_NOT_OK</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">region0_cfg</span><span class="p">.</span><span class="n">RegionStartAddr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
+<span class="n">region0_cfg</span><span class="p">.</span><span class="n">RegionStartAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xCD80000</span><span class="p">;</span>
+<span class="n">region0_cfg</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
+<span class="n">region0_cfg</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xCDFF000</span><span class="p">;</span><span class="w"> </span><span class="c1">//4K align, actual is 0xCDFFFFF</span>
+
+<span class="c1">// all master default map to REMAP_ID31, bit31 for REMAP_ID31 has read access</span>
+<span class="n">region0_cfg</span><span class="p">.</span><span class="n">ReadAttr</span><span class="p">.</span><span class="n">ID_Attr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x7FFFFFFF</span><span class="p">;</span>
+<span class="c1">// bit31 for REMAP_ID31 has write access</span>
+<span class="n">region0_cfg</span><span class="p">.</span><span class="n">WriteAttr</span><span class="p">.</span><span class="n">ID_Attr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x7FFFFFFF</span><span class="p">;</span>
+
+<span class="c1">// disable non-secure master access</span>
+<span class="n">region0_cfg</span><span class="p">.</span><span class="n">NoneSecureAccessAttr</span><span class="p">.</span><span class="n">NonSecure_AccessAttr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NONSECURE_WR_DISABLE</span><span class="o">|</span><span class="n">NONSECURE_RD_DISABLE</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Firewall_ConfigureRegion</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">region0_cfg</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"configure region0 failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"Firewall_region_full_set_test failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">E_NOT_OK</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="apb-firewall">
+<h2 id="apb-firewall"><span class="section-number">15.2.2. </span>APB Firewall<a class="headerlink" href="#apb-firewall" title="此标题的永久链接">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Firewall名称</p></th>
+<th class="head"><p>Region数量</p></th>
+<th class="head"><p>region功能/编号</p></th>
+<th class="head"><p>保护范围</p></th>
+<th class="head"><p>ID remap</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MCU_APB0_APB4_FW</p></td>
+<td><p>1</p></td>
+<td><p><strong>main域访问mcu域</strong> 的基础权限</p></td>
+<td><p>整个MCU域地址空间</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCU_APB2_APB2_FW</p></td>
+<td><p>10</p></td>
+<td><p>region0</p></td>
+<td><p>该Firewall本身空间</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region1</p></td>
+<td><p>硬件SPINLOCK</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region2</p></td>
+<td><p>MDMA0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region3</p></td>
+<td><p>MDMA1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region4</p></td>
+<td><p>PMU</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region5</p></td>
+<td><p>APB_ISO</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region6</p></td>
+<td><p>AXI_ISO</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region7</p></td>
+<td><p>ASILB_S</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region8</p></td>
+<td><p>APBDEC3</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region9</p></td>
+<td><p>TOP配置</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCU_APB0_APB0_FW</p></td>
+<td><p>24</p></td>
+<td><p>region0</p></td>
+<td><p>该Firewall本身</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region1</p></td>
+<td><p>MCU_APB0_APB4_FW</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region2</p></td>
+<td><p>MCU_APB0_AHB0_FW</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region3</p></td>
+<td><p>MCU_APB0_AXI1_FW</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region4</p></td>
+<td><p>MCU_APB0_AXI3_FW</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region5</p></td>
+<td><p>PLL0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region6</p></td>
+<td><p>PLL1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region7</p></td>
+<td><p>CMM0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region8</p></td>
+<td><p>L2_FCHM</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region9</p></td>
+<td><p>L2_FCHM</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region10</p></td>
+<td><p>LITEMMU</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region11</p></td>
+<td><p>SYS_REG0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region12</p></td>
+<td><p>CLK_TOP0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region13</p></td>
+<td><p>SYSCNT</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region14</p></td>
+<td><p>STCU</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region15</p></td>
+<td><p>CRC</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region16</p></td>
+<td><p>PVT</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region17</p></td>
+<td><p>INT Router</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region18</p></td>
+<td><p>WWDT0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region19</p></td>
+<td><p>WWDT1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region20</p></td>
+<td><p>WWDT2</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region21</p></td>
+<td><p>AON_CFG</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region22</p></td>
+<td><p>HSM_CFG</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region23</p></td>
+<td><p>CORESIGHT_CFG</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCU_APB1_APB1_FW</p></td>
+<td><p>38</p></td>
+<td><p>region0</p></td>
+<td><p>MCU UART0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region1</p></td>
+<td><p>MCU UART1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region2</p></td>
+<td><p>MCU UART2</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region3</p></td>
+<td><p>ADC</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region4</p></td>
+<td><p>I2C0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region5</p></td>
+<td><p>I2C1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region6</p></td>
+<td><p>I2C2</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region7</p></td>
+<td><p>I2C3</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region8</p></td>
+<td><p>GPIO0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region9</p></td>
+<td><p>GPIO1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region10</p></td>
+<td><p>GPIO2</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region11</p></td>
+<td><p>IOMUX_CFG</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region12</p></td>
+<td><p>IO_MCU_CFG</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region13</p></td>
+<td><p>BIF_SPI</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region14</p></td>
+<td><p>MCU_APB1_APB1_FW</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region15</p></td>
+<td><p>MCU_APB1_AHB1_FW</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region16</p></td>
+<td><p>OTF_CRC0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region17</p></td>
+<td><p>XSPI</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region18</p></td>
+<td><p>EMAC</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region19</p></td>
+<td><p>EMAC_CTRL</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region20</p></td>
+<td><p>CAN0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region21</p></td>
+<td><p>CAN1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region22</p></td>
+<td><p>CAN2</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region23</p></td>
+<td><p>CAN3</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region24</p></td>
+<td><p>LIN0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region25</p></td>
+<td><p>LIN1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region26</p></td>
+<td><p>LIN2</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region27</p></td>
+<td><p>SYS_REG</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region28</p></td>
+<td><p>CMM1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region29</p></td>
+<td><p>PERI_L2_FCHM</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region30</p></td>
+<td><p>MCU_APB1_AXI0_FW</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region31</p></td>
+<td><p>CLK_RF</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region32</p></td>
+<td><p>CAN4</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region33</p></td>
+<td><p>CAN5</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region34</p></td>
+<td><p>CAN6</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region35</p></td>
+<td><p>CAN7</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region36</p></td>
+<td><p>CAN8</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region37</p></td>
+<td><p>CAN9</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCU_APB3_APB3_FW</p></td>
+<td><p>9</p></td>
+<td><p>region0</p></td>
+<td><p>MCU_APB3_APB3_FW</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region1</p></td>
+<td><p>TIMER0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region2</p></td>
+<td><p>TIMER1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region3</p></td>
+<td><p>TIMER2</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region4</p></td>
+<td><p>TIMER3</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region5</p></td>
+<td><p>TIMER4</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region6</p></td>
+<td><p>TIMER5</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region7</p></td>
+<td><p>PWM0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region8</p></td>
+<td><p>PDMA0</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>AON_FIREWALL</p></td>
+<td><p>16</p></td>
+<td><p>region0</p></td>
+<td><p>AON_APB_REG</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region1</p></td>
+<td><p>AON_CLK_TOP</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region2</p></td>
+<td><p>Reserved</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region3</p></td>
+<td><p>Reserved</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region4</p></td>
+<td><p>AON_APB_REG2</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region5</p></td>
+<td><p>AON_GPIO</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region6</p></td>
+<td><p>AON_PMU</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region7</p></td>
+<td><p>AON_RTC</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region8</p></td>
+<td><p>AON_IO_GROUP</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region9</p></td>
+<td><p>AON_EXT_FUSA_REG</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region10</p></td>
+<td><p>AON_RESERVED2</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region11</p></td>
+<td><p>AON_SECURE_REG</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region12</p></td>
+<td><p>AON_WAKEUP_GPIO</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region13</p></td>
+<td><p>AON_FIREWALL</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region14</p></td>
+<td><p>AON_SRAM1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region15</p></td>
+<td><p>AON_SRAM2</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+<p>MCU侧有如上6个APB Firewall。每个APB Firewall都有一个或者多个region，每个region分别表示了该APB Firewall所保护的地址区域， <strong>region 对应的保护区域起止地址不可配置，通常都是各种外设的寄存器地址范围</strong> 。</p>
+<p>如下是一个APB Firewall的使用示例：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 让timer0对应区域non-secure master可以访问</span>
+<span class="n">Firewall_RegionNonSecureAccessAttr</span><span class="w"> </span><span class="n">attr</span><span class="p">;</span>
+<span class="n">attr</span><span class="p">.</span><span class="n">NonSecure_AccessAttr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NONSECURE_RD_ENABLE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">NONSECURE_WR_ENABLE</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Firewall_Init</span><span class="p">(</span><span class="n">MCU_APB3_APB3_FW</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"APB3 Firewall already initialized</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">E_NOT_OK</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">Firewall_SetRegionNonSecureAccess</span><span class="p">(</span><span class="n">MCU_APB3_APB3_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">attr</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>可以看到，对比AXI Firewall，APB Firewall使用上不用配置region起止地址，直接配置region需要的属性即可。</p>
+</section>
+<section id="ahb-firewall">
+<h2 id="ahb-firewall"><span class="section-number">15.2.3. </span>AHB Firewall<a class="headerlink" href="#ahb-firewall" title="此标题的永久链接">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Firewall名称</p></th>
+<th class="head"><p>Region数量</p></th>
+<th class="head"><p>region编号/功能</p></th>
+<th class="head"><p>保护范围</p></th>
+<th class="head"><p>ID remap</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MCU_APB0_AHB0_FW</p></td>
+<td><p>4</p></td>
+<td><p>region0</p></td>
+<td><p>IPC</p></td>
+<td><p>YES</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region1</p></td>
+<td><p>PMC0</p></td>
+<td><p>YES</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region2</p></td>
+<td><p>PMC1</p></td>
+<td><p>YES</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region3</p></td>
+<td><p>AHBDEC3</p></td>
+<td><p>YES</p></td>
+</tr>
+<tr class="row-even"><td><p>MCU_APB1_AHB1_FW</p></td>
+<td><p>6</p></td>
+<td><p>region0</p></td>
+<td><p>SPI0</p></td>
+<td><p>YES</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region1</p></td>
+<td><p>SPI1</p></td>
+<td><p>YES</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region2</p></td>
+<td><p>SPI2</p></td>
+<td><p>YES</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region3</p></td>
+<td><p>SPI3</p></td>
+<td><p>YES</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>region4</p></td>
+<td><p>SPI4</p></td>
+<td><p>YES</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>region5</p></td>
+<td><p>SPI5</p></td>
+<td><p>YES</p></td>
+</tr>
+</tbody>
+</table>
+<p>MCU侧有如上2个AHB Firewall。每个AHB Firewall有多个region，每个region分别表示了该AHB Firewall所保护的地址区域， <strong>region 对应的保护区域起止地址不可配置，通常都是各种外设的寄存器地址范围</strong> 。</p>
+<p>如下是一个AHB Firewall的使用示例：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 让SPI0对应区域non-secure master可以访问</span>
+<span class="n">Firewall_RegionNonSecureAccessAttr</span><span class="w"> </span><span class="n">attr</span><span class="p">;</span>
+<span class="n">attr</span><span class="p">.</span><span class="n">NonSecure_AccessAttr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NONSECURE_RD_ENABLE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">NONSECURE_WR_ENABLE</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Firewall_Init</span><span class="p">(</span><span class="n">MCU_APB1_AHB1_FW</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"APB3 Firewall already initialized</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">E_NOT_OK</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">Firewall_SetRegionNonSecureAccess</span><span class="p">(</span><span class="n">MCU_APB1_AHB1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">attr</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>可以看到，对比AXI Firewall，AHB Firewall使用上不用配置region起止地址，直接配置region需要的属性即可。</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcalcdd_firewall_introduction.html" title="15.1. 简介"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">15.1. </span>简介 </span>
+              </div>
+            </a>
+          
+          
+            <a href="mcu_mcalcdd_firewall_api.html" title="15.3. 应用程序接口"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">15.3. </span>应用程序接口 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

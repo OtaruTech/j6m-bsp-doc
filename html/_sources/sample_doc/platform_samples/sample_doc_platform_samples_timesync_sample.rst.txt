@@ -1,0 +1,209 @@
+timesync sample
+================================
+
+概述
+---------
+本文主要介绍基于matrix6板子的时间同步方案的sample 。
+
+时间同步框图
+---------------
+时间同步的整体框图如下图所示 ：
+
+.. image:: ./media/timesync_sample/timesyn_sample1.png
+
+* gptp master作为整个J6X的时间源 ；
+* gptp master的时间会首先同步给MCU的StbmPhc，这个同步是持续进行的 ；
+* gptp master的时间同步给StbmPhc之后，软件会将StbmPhc的时间同步给Rtc，这个同步过程只进行一次 ；
+* 接下来Rtc作为时间源，Rtc在MCU侧，但是Acore也有一个Rtc shadow，从Rtc shadow读取的时间和从Rtc读取的时间是一样的，这个是由硬件保证的 ；
+* 软件将Rtc的时间同步给Acore的PHC时间和系统时间，到这一步，时间同步完成 ；
+* Rtc支持给图中的CIM和CAN打硬件时间戳 ；
+* Rtc支持在整秒发出PPS，trigger Lpwm ；
+
+
+MCU时间同步说明
+---------------
+MCU时间同步操作步骤如下：
+
+* gptp master从ETH1-1000T1-Slave接入 。
+* 启动gptp master（ gptp master必须在MCU启动之前就能正常工作 ） 。
+* 启动MCU , 如果时间同步成功 , 可以看到MCU串口打印出正确的RTC时间 ：
+ 
+MCU时间同步软件组件说明 ：
+
+* AUTOSAR EthTsync Slave属于AUTOSAR BSW的组件，需要通过isola正确配置 。
+* Hobot_TimeSync属于地平线自研的时间同步软件，Hobot_TimeSync会调用AUTOSAR BSW里面的Stbm模块的接口获取Stbm(PHC)时间，然后调用CDD RTC的接口，设置RTC时间。
+
+.. code:: bash
+
+    [0165.201800 0]****************************Rtc Time : 1649359781s 12695488ns
+
+
+Acore时间同步说明
+---------------------
+
+时间同步功能
+~~~~~~~~~~~~~~~
+
+前文MCU时间同步将外部时间同步到MCU侧RTC，接下来需要使用Acore时间同步方案将RTC时间同步给Acore网卡和Linux系统时间，从而实现双核时间保持一致。
+
+时间同步原理
+~~~~~~~~~~~~~~~
+
+.. image:: ./media/timesync_sample/acore_timesync.png
+
+* MCU侧RTC每秒发出一个PPS秒脉冲，该秒脉冲在芯片内部接入RTC、Acore 网卡和GIC中断
+* 时间同步程序通过vRTC驱动、网卡驱动、pps驱动分别读出同一时刻(pps上升沿时)的RTC、网卡和Linux系统时间，此处假设分别为ts1、ts2、ts3。
+* 时间同步程序计算出同一时刻网卡、Linux系统时间分别与RTC之间的时间差：offset1 = ts2 - ts1， offset2 = ts3 - ts1，
+* 时间同步程序调用网卡和系统时间接口，校正时间误差，从而保持网卡时间、系统时间与RTC时间一致。
+
+
+时间同步验证
+~~~~~~~~~~~~~~~~
+
+准备工作：
+
+1）由于MCU上电后RTC从0开始计时，而Acore Linux系统不允许将系统时间设置为RTC的上电时间，因此需要先完成MCU与外部的时间同步后才能执行Acore时间同步操作。
+
+2）为了防止操作系统自带时间同步服务产生干扰，需要执行如下命令关闭Linux自带时间同步服务。
+
+.. code:: bash
+
+    systemctl stop systemd-timesyncd
+
+
+执行时间同步：
+
+执行如下命令，第一条命令设置log等级，允许输出打印到控制台。第二条命令设置动态库目录，后续会优化免除此步骤。第三条命令启动时间同步程序，将MCU RTC时间同步到Acore系统时间和网卡时间。
+
+.. code:: bash
+
+    export LOGLEVEL=15
+
+    export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E10_Timesync/timesync_sample/bin:$LD_LIBRARY_PATH
+
+    /app/sample/S83_Sample/S83E10_Timesync/timesync_sample/bin/timesync_sample -p 1 -e 1 -s 1 -w 1000000
+
+
+关键参数说明：
+
+-s 1：同步系统时间(默认)；       -s 0：不同步系统时间
+
+-e 1：使用调频机制(默认)；       -e 0：使用调相机制
+
+-p 1：同步网卡1的时间；          -p 0：同步网卡0的时间(默认)
+
+-w : 设置报警误差阈值(默认值1000000，单位：ns)
+
+-h : 查看命令使用方法
+
+-l : 设置日志等级
+
+时间同步log如下：
+
+.. code:: shell
+
+    [INFO][][timesync_sample.c:444] Find pps path:/dev/pps0 succeed
+    [INFO][][timesync_sample.c:461] Open pps:/dev/pps0 succeed
+    [INFO][][timesync_sample.c:473] Open ptp0 succeed
+    [INFO][][timesync_sample.c:480] Open sys clock succeed
+    [INFO][][timesync_sample.c:487] Open rtc clock  succeed
+    [DEBUG][][timesync_sample.c:114] sync interval 1.000 kp 0.700 ki 0.300000
+    [DEBUG][][timesync_sample.c:114] sync interval 1.000 kp 0.700 ki 0.300000
+    [INFO][][timesync_sample.c:523] ************************************************
+    [INFO][][timesync_sample.c:542] current time:
+    [INFO][][timesync_sample.c:543] ptp0: sec = 1713324401, nsec = 691956800
+    [INFO][][timesync_sample.c:544] rtc: sec = 1713324401, nsec = 1049054625
+    [INFO][][timesync_sample.c:545] sys: sec = 1713324401, nsec = 691861100
+    [INFO][][timesync_sample.c:548] PPS fetch infobuf time: second = 1713324401, nanosecond = 714869650
+    [INFO][][timesync_sample.c:556] rtc snapshort: sec = 1713324402, nsec = 0
+    [INFO][][timesync_sample.c:563] ptp0 snapshort sec = 1713324401, nsec = 714963820
+    [INFO][][timesync_sample.c:586] rtc - sys offset: 285130350 ns
+    [WARNING][][timesync_sample.c:592] systime offset warning:285130350 ns
+    [INFO][][timesync_sample.c:614] rtc - ptp0  offset 285036180 ns
+    [WARNING][][timesync_sample.c:621] ptp0 offset warning:285036180 ns
+    [INFO][][timesync_sample.c:523] ************************************************
+    [INFO][][timesync_sample.c:542] current time:
+    [INFO][][timesync_sample.c:543] ptp0: sec = 1713324401, nsec = 715003365
+    [INFO][][timesync_sample.c:544] rtc: sec = 1713324402, nsec = 32768
+    [INFO][][timesync_sample.c:545] sys: sec = 1713324401, nsec = 714904950
+    [INFO][][timesync_sample.c:548] PPS fetch infobuf time: second = 1713324402, nanosecond = 714877500
+    [INFO][][timesync_sample.c:556] rtc snapshort: sec = 1713324403, nsec = 0
+    [INFO][][timesync_sample.c:563] ptp0 snapshort sec = 1713324402, nsec = 714970985
+    [INFO][][timesync_sample.c:586] rtc - sys offset: 285122500 ns
+    [WARNING][][timesync_sample.c:592] systime offset warning:285122500 ns
+    [INFO][][timesync_sample.c:614] rtc - ptp0  offset 285029015 ns
+    [WARNING][][timesync_sample.c:621] ptp0 offset warning:285029015 ns
+    [INFO][][timesync_sample.c:523] ************************************************
+    [INFO][][timesync_sample.c:542] current time:
+    [INFO][][timesync_sample.c:543] ptp0: sec = 1713324403, nsec = 89480
+    [INFO][][timesync_sample.c:544] rtc: sec = 1713324403, nsec = 65537
+    [INFO][][timesync_sample.c:545] sys: sec = 1713324403, nsec = 83650
+    [INFO][][timesync_sample.c:548] PPS fetch infobuf time: second = 1713324404, nanosecond = 4675
+    [INFO][][timesync_sample.c:556] rtc snapshort: sec = 1713324404, nsec = 0
+    [INFO][][timesync_sample.c:563] ptp0 snapshort sec = 1713324404, nsec = 7165
+    [INFO][][timesync_sample.c:586] rtc - sys offset: -4675 ns
+    [INFO][][timesync_sample.c:589] sys clock sync done. rtc - sys offset:-4675 ns
+    [INFO][][timesync_sample.c:614] rtc - ptp0  offset -7165 ns
+    [INFO][][timesync_sample.c:617] phc0 sync done. rtc - phc offset:-7165 ns
+    [INFO][][timesync_sample.c:523] ************************************************
+    [INFO][][timesync_sample.c:542] current time:
+    [INFO][][timesync_sample.c:543] ptp0: sec = 1713324404, nsec = 83550
+    [INFO][][timesync_sample.c:544] rtc: sec = 1713324404, nsec = 65537
+    [INFO][][timesync_sample.c:545] sys: sec = 1713324404, nsec = 76774
+    [INFO][][timesync_sample.c:548] PPS fetch infobuf time: second = 1713324405, nanosecond = 1350
+    [INFO][][timesync_sample.c:556] rtc snapshort: sec = 1713324405, nsec = 0
+    [INFO][][timesync_sample.c:563] ptp0 snapshort sec = 1713324405, nsec = 5
+    [INFO][][timesync_sample.c:586] rtc - sys offset: -1350 ns
+    [INFO][][timesync_sample.c:614] rtc - ptp0  offset -5 ns
+
+
+
+全局时间源配置
+~~~~~~~~~~~~~~~~~
+
+
+由于当前系统中存在多个timeline，比如systime、phc、rtc 等，而各个模块支持选择不同的timeline来打印各自的时间戳，为了统一各个模块的日志中时间戳的timeline，添加了一个hb_systime的模块，来统一系统各个模块的timeline的选择。该模块实现的具体功能如下：
+
+1. 解析dts里默认的timeline的配置，如下：
+
+.. code::
+
+    globaltime: globaltime {
+        compatible = "hobot,globaltime";
+        globaltime = <2>;         /* 0-systime, 1-phc, 2-rtc */
+        status = "okay";
+    };
+    
+
+其中dts中 globaltime 属性表示系统默认用的全局timeline，J6X 默认使用RTC时间。对应关系如下：
+
+.. code::
+
+    0:systime
+    1:phc
+    2:rtc
+
+2. 向应用层提供/sys接口用来设置/获取当前系统全局的timeline的选择，命令如下：
+
+查看当前系统全局的timeline的配置：
+
+.. code::
+
+    cat /sys/devices/platform/soc/soc:globaltime/globaltime
+
+设置系统全局timeline的选项：
+
+.. code::
+
+    echo 0 >/sys/devices/platform/soc/soc:globaltime/globaltime
+    或
+    echo 1 >/sys/devices/platform/soc/soc:globaltime/globaltime
+    或
+    echo 2 >/sys/devices/platform/soc/soc:globaltime/globaltime
+
+3. 向内核其他模块提供接口，查看当前系统用的哪个timeline，如下：
+
+.. code::
+
+    int32_t hobot_get_global_time_type(uint32_t *global_time_type);
+

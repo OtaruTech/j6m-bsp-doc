@@ -1,0 +1,25 @@
+PC端工具使用方法
+====================
+
+使用前请配置板端ip为192.168.1.10。
+
+PC端工具使用
+----------------
+
+1. 配置acore串口和mcu串口
+
+.. image:: ./media/factory_2.png
+
+2. 输入sn码。sn码通过板子上标签获取，或者用扫码枪扫描。
+
+.. image:: ./media/factory_3.png
+
+3. demo结果展示
+
+.. image:: ./media/factory_4.png
+
+4. 日志文件
+
+日志文件存在 resources\\app\\artifacts\\x86_64-win64\\hbfactory\\outfiles\\{sn}_out_{time}中
+
+.. image:: ./media/factory_5.png

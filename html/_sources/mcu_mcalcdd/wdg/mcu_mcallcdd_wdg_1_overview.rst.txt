@@ -1,0 +1,69 @@
+概览
+=====================================================================
+
+假设和限制
+---------------------------------------------------------------------
+- 在使用EB配置WDGIF_SLOW_MODE和WDGIF_FAST_MODE时，需保持WDGIF_SLOW_MODE和WDGIF_FAST_MODE对应的硬件模式相同，即是否使能中断和配置成窗口模式两个选项在WDGIF_SLOW_MODE和WDGIF_FAST_MODE下需要保持一致。
+- 在开启WdgEnableFlushByself的情况下，Wdg_SetMode及Wdg_SetTriggerConditon接口的使用与AUTOSAR标准的使用方式有所不同，具体请参考集成指导的 :ref:`config-details` 章节。
+
+依赖
+---------------------------------------------------------------------
+- COMMON：COMMON模块包含所有MCAL模块所需的通用文件或者定义。
+- DET：DET 模块用于启用开发错误检测。使用的 API 函数是 Det_ReportError()。开发错误检测的激活或者停用可使用Wdg Dev Error Detection配置参数进行配置。
+- RESOURCE：RESOURCE模块用于选择微控制器衍生产品。
+- Os：Os模块用于操作系统配置。RTD模块需要Os来检索应用信息。
+- MCU：MCU 驱动程序为其他 RTD 软件模块所需的基本微控制器初始化、关断功能、复位和微控制器特定功能提供服务。在使用 WDG 驱动程序之前，需要初始化时钟
+- GPT: GPT驱动程序可以为其他RTD软件模块提供定时器功能。当使用外部定时器喂狗的模式时，需要调用GPT模块的相关接口。
+
+文件结构
+---------------------------------------------------------------------
+
+文件列表
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+- McalCdd\\Wdg\\inc\\Wdg.h
+- McalCdd\\Wdg\\inc\\Wdg_Lld.h
+- McalCdd\\Wdg\\src\\Wdg.c
+- McalCdd\\Wdg\\src\\Wdg_Lld.c
+- Config\\McalCdd\\gen\\inc\\Wdg_Cfg_Defines.h
+- Config\\McalCdd\\gen\\inc\\Wdg_Cfg.h
+- Config\\McalCdd\\gen\\inc\\Wdg_PBCfg.h
+- Config\\McalCdd\\gen\\src\\Wdg_Cfg.c
+- Config\\McalCdd\\gen\\src\\Wdg_PBcfg.c
+
+文件关系
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Lowlevel接口
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+这些是 watchdog 底层驱动的实现，一般用户不需要直接关注：
+
+- McalCdd\\Wdg\\inc\\Wdg_Lld.h
+- McalCdd\\Wdg\\src\\Wdg_Lld.c
+
+Highlevel接口
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+这些是用于用户调用的 API 实现：
+
+- McalCdd\\Wdg\\src\\Wdg.c
+- McalCdd\\Wdg\\inc\\Wdg.h
+
+EB配置项生成的文件
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+以下文件由配置工具自动生成，用于定义各个宏的开关等配置信息：
+
+- Config\\McalCdd\\gen\\inc\\Wdg_Cfg_Defines.h
+- Config\\McalCdd\\gen\\inc\\Wdg_Cfg.h
+- Config\\McalCdd\\gen\\inc\\Wdg_PBCfg.h
+- Config\\McalCdd\\gen\\src\\Wdg_Cfg.c
+- Config\\McalCdd\\gen\\src\\Wdg_PBcfg.c
+
+描述
+---------------------------------------------------------------------
+Wdg驱动提供符合AUTOSAR标准的API接口和配置数据类型，同时，也会调用lowlevel driver提供的接口实现对WDG的操作。Wdg STL服务于功能安全需求，为Safetylib提供Fusa接口。
+
+.. image:: media/image1.png
+    :align: center
+
